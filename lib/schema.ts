@@ -1,4 +1,4 @@
-import { mainSkills, moreSkills, profile, SITE_URL } from '@/lib/profile'
+import { mainSkills, moreSkills, profile, questions, SITE_URL } from '@/lib/profile'
 
 const personId = `${SITE_URL}/#person`
 
@@ -72,3 +72,20 @@ export const projectWork = (p: { name: string; what: string; path: string; image
   creator: { '@id': personId },
   ...(p.link && { sameAs: p.link }),
 })
+
+export const profilePage = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  url: `${SITE_URL}/about`,
+  mainEntity: { '@id': personId },
+}
+
+export const faqPage = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: questions.map(({ q, a }) => ({
+    '@type': 'Question',
+    name: q,
+    acceptedAnswer: { '@type': 'Answer', text: a },
+  })),
+}

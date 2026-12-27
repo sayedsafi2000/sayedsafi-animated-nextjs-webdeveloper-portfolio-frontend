@@ -1,85 +1,148 @@
-'use client'
-
-import { useEffect, useState } from 'react'
-import { motion } from 'framer-motion'
-import { usePathname } from 'next/navigation'
+import type { Metadata } from 'next'
 import Link from 'next/link'
-import { ArrowLeft } from 'lucide-react'
-import Header from '@/components/Header'
-import StructuredData from '@/components/StructuredData'
-import ScrollProgress from '@/components/ScrollProgress'
-import SmoothScroll from '@/components/SmoothScroll'
-import LoadingScreen from '@/components/LoadingScreen'
-import About from '@/components/About'
-import Experience from '@/components/Experience'
+import Numbers from '@/components/about/Numbers'
 import Footer from '@/components/Footer'
-import FloatingElements from '@/components/FloatingElements'
+import Header from '@/components/Header'
+import Timeline from '@/components/home/Timeline'
+import JsonLd from '@/components/JsonLd'
+import LoadMotion from '@/components/motion/LoadMotion'
+import Shot from '@/components/Shot'
+import Closing from '@/components/site/Closing'
+import { getProjects } from '@/lib/content'
+import { pageMeta } from '@/lib/meta'
+import { mainSkills, moreSkills, portrait, profile } from '@/lib/profile'
+import { breadcrumbs, profilePage } from '@/lib/schema'
+import { projectTags } from '@/lib/skills'
+import s from './about.module.css'
 
-export default function AboutPage() {
-  const pathname = usePathname()
-  const [isInitialLoad, setIsInitialLoad] = useState(true)
+export const revalidate = 3600
 
-  useEffect(() => {
-    // Only show loading on initial page load, not on client-side navigation
-    if (typeof window !== 'undefined') {
-      const hasVisited = sessionStorage.getItem('hasVisited')
-      if (hasVisited) {
-        setIsInitialLoad(false)
-        return
-      }
-      sessionStorage.setItem('hasVisited', 'true')
-      
-      const timer = setTimeout(() => {
-        setIsInitialLoad(false)
-      }, 800)
-      return () => clearTimeout(timer)
-    }
-  }, [])
+export const metadata: Metadata = pageMeta({
+  title: 'About me, my experience and education',
+  description:
+    'Sayed MD Safiuddin Safi is a full-stack web developer from Sylhet, Bangladesh: work, education, skills and contact details.',
+  path: '/about',
+  type: 'profile',
+})
+
+export default async function AboutPage() {
+  const projects = await getProjects()
+  const used = (match: readonly string[]) => projects.filter((p) => projectTags(p).some((t) => match.includes(t))).length
 
   return (
     <>
-      {isInitialLoad && <LoadingScreen />}
-      <motion.main
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ 
-          duration: 0.5,
-          ease: [0.25, 0.46, 0.45, 0.94]
-        }}
-        style={{ willChange: 'opacity' }}
-        className="min-h-screen bg-white dark:bg-gray-900 transition-colors duration-500 relative"
-      >
-        <StructuredData />
-        <ScrollProgress />
-        <SmoothScroll />
-        <FloatingElements />
-        <Header />
-        
-        {/* Page Header */}
-        <section className="py-12 pt-24 md:pt-28">
-          <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-            <Link
-              href="/"
-              className="inline-flex items-center gap-2 text-blue-600 dark:text-blue-400 font-semibold hover:text-blue-700 dark:hover:text-blue-300 transition-colors mb-8"
-            >
-              <ArrowLeft size={18} />
-              <span>Back to Home</span>
-            </Link>
-
-            <h1 className="text-5xl md:text-6xl font-bold mb-4 text-gray-900 dark:text-white">
-              About Me
-            </h1>
-            <p className="text-sm md:text-base text-gray-600 dark:text-gray-400 mb-12">
-              Learn more about my background, skills, and journey in web development
+      <Header />
+      <main id="main">
+        <div className={s.rail}>
+          <div className={s.photo}>
+            <Shot
+              picture={portrait}
+              alt="Sayed Safi in a maroon panjabi, sitting on a sofa in front of a peach curtain"
+              sizes="(min-width: 860px) 40vw, 100vw"
+              fill
+              eager
+              priority="high"
+            />
+          </div>
+          <div className={s.board}>
+            <h1 className="heading">About me</h1>
+            <p className={s.lead}>
+              I’m {profile.fullName}, a full-stack web developer from {profile.city}, {profile.country}.
+            </p>
+            <p>
+              I work at Asad Snapper on Musafir Store, an <span className={s.whole}>e-commerce</span> platform, and I study
+              Computer Science and Engineering at Metropolitan University in Sylhet.
+            </p>
+            <p>
+              I specialise in modern web applications, online stores and responsive websites, built with Next.js, React,
+              Node.js, MedusaJS, MongoDB and WordPress. I take a project from the first idea to deployment.
+            </p>
+            <p className={s.actions}>
+              <Link href="/projects" className={`btn ${s.main}`}>
+                See my work
+              </Link>
+              {profile.cv && (
+                <a href={profile.cv} className="btn" download>
+                  Download CV
+                </a>
+              )}
             </p>
           </div>
-        </section>
+        </div>
+        <p className={s.numbers}>
+          <Numbers />
+        </p>
 
-        <About />
-        <Experience />
-        <Footer />
-      </motion.main>
+        <Timeline />
+
+        <div className={s.pair}>
+          <section aria-labelledby="skills-title">
+            <h2 id="skills-title" className="heading">
+              Skills
+            </h2>
+            <ul className={`${s.skills} lettering`}>
+              {mainSkills.map((skill) => (
+                <li key={skill.name}>
+                  {skill.name}
+                  <span>
+                    {used(skill.match)} <span className="sr-only">of {projects.length} projects</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <p className={s.note}>The numbers show in how many of my {projects.length} projects here I used it.</p>
+            <p>
+              I also work with {moreSkills.slice(0, -1).join(', ')} and {moreSkills[moreSkills.length - 1]}.
+            </p>
+          </section>
+
+          <section aria-labelledby="details-title">
+            <h2 id="details-title" className="heading">
+              Details
+            </h2>
+            <dl className={s.details}>
+              <div>
+                <dt>Full name</dt>
+                <dd>{profile.fullName}</dd>
+              </div>
+              <div>
+                <dt>Address</dt>
+                <dd>
+                  {profile.address} {profile.postalCode}
+                </dd>
+              </div>
+              <div>
+                <dt>Languages</dt>
+                <dd>{profile.languages.join(' and ')}</dd>
+              </div>
+              <div>
+                <dt>Email</dt>
+                <dd>
+                  <a href={`mailto:${profile.email}`} className="tap">
+                    {profile.email}
+                  </a>
+                </dd>
+              </div>
+              <div>
+                <dt>Find me on</dt>
+                <dd className={s.social}>
+                  {profile.social.map((x) => (
+                    <a key={x.href} href={x.href} rel="me noopener" className="tap">
+                      {x.label}
+                    </a>
+                  ))}
+                </dd>
+              </div>
+            </dl>
+          </section>
+        </div>
+
+        <Closing title="Want to work with me?" />
+      </main>
+      <Footer />
+      <LoadMotion scene="about" />
+      <JsonLd data={profilePage} />
+      <JsonLd data={breadcrumbs([{ name: 'Home', path: '/' }, { name: 'About', path: '/about' }])} />
     </>
   )
 }
-

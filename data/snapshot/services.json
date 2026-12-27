@@ -1,38 +1,98 @@
 [
- {
-  "_id": "69456d3e12a365d19065272b",
-  "title": "MERN Stack Development",
-  "description": "Full-stack development using MongoDB, Express, React, and Node.js to build scalable and modern web applications.",
-  "active": true
- },
- {
-  "_id": "69456d3e12a365d19065272e",
-  "title": "WordPress Development",
-  "description": "Custom WordPress development, theme customization, and plugin development for dynamic and content-rich websites.",
-  "active": true
- },
- {
-  "_id": "69456d3e12a365d190652731",
-  "title": "Graphic Design",
-  "description": "Creative graphic design services including UI/UX design, branding, and visual identity for your digital presence.",
-  "active": true
- },
- {
-  "_id": "694570e94ac6fa253e0e231d",
-  "title": "SEO Services",
-  "description": "Comprehensive Search Engine Optimization services to improve your website's visibility, rankings, and organic traffic through proven SEO strategies and techniques.",
-  "active": true
- },
- {
-  "_id": "694570e94ac6fa253e0e2320",
-  "title": "Content Writing",
-  "description": "Professional content writing services including blog posts, articles, web content, and copywriting to engage your audience and drive conversions.",
-  "active": true
- },
- {
-  "_id": "694570ea4ac6fa253e0e2323",
-  "title": "Digital Marketing",
-  "description": "End-to-end digital marketing services including social media marketing, email campaigns, PPC advertising, and marketing automation to grow your business online.",
-  "active": true
- }
+  {
+    "_id": "69456d3e12a365d19065272b",
+    "title": "MERN Stack Development",
+    "description": "Full-stack development using MongoDB, Express, React, and Node.js to build scalable and modern web applications.",
+    "features": [
+      "RESTful API Development",
+      "Real-time Applications",
+      "Database Design & Optimization",
+      "Authentication & Authorization",
+      "Cloud Deployment",
+      "Performance Optimization"
+    ],
+    "price": "Custom",
+    "active": true
+  },
+  {
+    "_id": "69456d3e12a365d19065272e",
+    "title": "WordPress Development",
+    "description": "Custom WordPress development, theme customization, and plugin development for dynamic and content-rich websites.",
+    "features": [
+      "Custom Theme Development",
+      "Plugin Development",
+      "WooCommerce Integration",
+      "Performance Optimization",
+      "Security Hardening",
+      "Migration & Maintenance"
+    ],
+    "price": "Custom",
+    "active": true
+  },
+  {
+    "_id": "69456d3e12a365d190652731",
+    "title": "Graphic Design",
+    "description": "Creative graphic design services including UI/UX design, branding, and visual identity for your digital presence.",
+    "features": [
+      "UI/UX Design",
+      "Brand Identity",
+      "Logo Design",
+      "Web Graphics",
+      "Social Media Graphics",
+      "Print Design"
+    ],
+    "price": "Custom",
+    "active": true
+  },
+  {
+    "_id": "694570e94ac6fa253e0e231d",
+    "title": "SEO Services",
+    "description": "Comprehensive Search Engine Optimization services to improve your website's visibility, rankings, and organic traffic through proven SEO strategies and techniques.",
+    "features": [
+      "Keyword Research & Analysis",
+      "On-Page SEO Optimization",
+      "Technical SEO Audits",
+      "Link Building Strategies",
+      "Content Optimization",
+      "Local SEO Services",
+      "SEO Reporting & Analytics",
+      "Competitor Analysis"
+    ],
+    "price": "Custom",
+    "active": true
+  },
+  {
+    "_id": "694570e94ac6fa253e0e2320",
+    "title": "Content Writing",
+    "description": "Professional content writing services including blog posts, articles, web content, and copywriting to engage your audience and drive conversions.",
+    "features": [
+      "Blog Post Writing",
+      "Article Writing",
+      "Web Content Creation",
+      "Copywriting Services",
+      "SEO-Optimized Content",
+      "Content Strategy",
+      "Content Editing & Proofreading",
+      "Social Media Content"
+    ],
+    "price": "Custom",
+    "active": true
+  },
+  {
+    "_id": "694570ea4ac6fa253e0e2323",
+    "title": "Digital Marketing",
+    "description": "End-to-end digital marketing services including social media marketing, email campaigns, PPC advertising, and marketing automation to grow your business online.",
+    "features": [
+      "Social Media Marketing",
+      "Email Marketing Campaigns",
+      "PPC & Google Ads",
+      "Marketing Automation",
+      "Analytics & Reporting",
+      "Conversion Optimization",
+      "Brand Strategy",
+      "Marketing Consultation"
+    ],
+    "price": "Custom",
+    "active": true
+  }
 ]

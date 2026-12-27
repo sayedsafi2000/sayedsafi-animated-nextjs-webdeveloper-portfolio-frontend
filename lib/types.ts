@@ -14,7 +14,14 @@ export type ApiProject = {
   updatedAt?: string
 }
 
-export type ApiService = { _id: string; title: string; description: string; active?: boolean }
+export type ApiService = {
+  _id: string
+  title: string
+  description: string
+  features?: string[]
+  price?: string
+  active?: boolean
+}
 
 export type ApiPost = {
   _id: string

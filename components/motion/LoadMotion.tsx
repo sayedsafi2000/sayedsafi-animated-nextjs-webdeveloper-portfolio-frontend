@@ -7,6 +7,8 @@ const scenes = {
   home: dynamic(() => import('./HomeMotion'), { ssr: false }),
   wall: dynamic(() => import('./WallMotion'), { ssr: false }),
   project: dynamic(() => import('./ProjectMotion'), { ssr: false }),
+  about: dynamic(() => import('./TimelineStrips'), { ssr: false }),
+  slides: dynamic(() => import('./SlideMotion'), { ssr: false }),
 }
 
 /**

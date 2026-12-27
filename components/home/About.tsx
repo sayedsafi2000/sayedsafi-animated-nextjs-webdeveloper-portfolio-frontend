@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import Numbers from '@/components/about/Numbers'
 import Shot from '@/components/Shot'
 import { portrait, profile } from '@/lib/profile'
 import s from './About.module.css'
@@ -28,8 +29,7 @@ export default function About() {
           WordPress, and I take them from the first idea to deployment. I speak {profile.languages.join(' and ')}.
         </p>
         <p className={s.numbers}>
-          <b>5+ years</b> of experience, <b>50+ projects</b> and <b>30+ happy clients</b> so far. On GitHub:{' '}
-          <b>57 repositories</b> and <b>26 stars</b>.
+          <Numbers />
         </p>
         <p>
           <Link href="/about" className="link tap">

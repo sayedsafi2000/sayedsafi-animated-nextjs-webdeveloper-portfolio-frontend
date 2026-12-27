@@ -1,30 +1,22 @@
 'use client'
 
 import { gsap, MOTION, useGSAP } from '@/lib/gsap'
+import SlideMotion from './SlideMotion'
 
-/** Project page: the phone screen and the next project move along the rail with the scroll. */
+/** Project page: the phone screen scrolls a little inside its frame, and the next project slides in. */
 export default function ProjectMotion() {
   useGSAP(() => {
     const phone = document.querySelector<HTMLElement>('[data-phone] img')
-    const next = document.querySelector<HTMLElement>('[data-next]')
-    const nextShot = next?.querySelector<HTMLElement>('[data-next-shot]')
+    if (!phone) return
     const mm = gsap.matchMedia()
-
     mm.add(MOTION, () => {
-      if (phone)
-        gsap.fromTo(
-          phone,
-          { yPercent: 0 },
-          { yPercent: -6, ease: 'none', scrollTrigger: { trigger: phone, start: 'top 40%', end: 'bottom top', scrub: 0.3 } },
-        )
-      if (nextShot)
-        gsap.fromTo(
-          nextShot,
-          { xPercent: 26 },
-          { xPercent: 0, ease: 'none', scrollTrigger: { trigger: next, start: 'top bottom', end: 'top 45%', scrub: 0.3 } },
-        )
+      gsap.to(phone, {
+        yPercent: -6,
+        ease: 'none',
+        scrollTrigger: { trigger: phone, start: 'top 40%', end: 'bottom top', scrub: 0.3 },
+      })
     })
     return () => mm.revert()
   })
-  return null
+  return <SlideMotion />
 }

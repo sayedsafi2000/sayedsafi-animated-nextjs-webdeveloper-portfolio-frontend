@@ -175,13 +175,12 @@ export default async function ProjectPage({ params }: Props) {
           href={projectHref(next)}
           className={s.next}
           style={{ '--bg': next.board, '--on': next.on } as CSSProperties}
-          data-next
         >
           <span className={s.nextWords}>
             Next project
             <b className="lettering">{next.name}</b>
           </span>
-          <span className={s.nextShot} data-next-shot>
+          <span className={s.nextShot} data-slide={12}>
             <Shot picture={next.shot} alt="" fill sizes="(min-width: 1024px) 46vw, 50vw" />
           </span>
         </Link>

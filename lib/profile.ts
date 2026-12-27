@@ -26,6 +26,7 @@ export const profile = {
   postalCode: '3100',
   email: 'sayedmdsafiuddin@gmail.com',
   languages: ['Bengali', 'English'],
+  numbers: { years: '5+', projects: '50+', clients: '30+', repositories: '57', stars: '26' },
 
   /** Digits only, with country code, for example 8801XXXXXXXXX. The WhatsApp button shows up once this is filled in. */
   whatsapp: '',
@@ -140,6 +141,8 @@ export type ServiceArea = {
   name: string
   text: string
   examples: string[]
+  /** What it includes: a service in the backend whose points are shown, or a list written here. */
+  includes: { from: string } | string[]
 }
 
 /** The three things clients hire for most. `examples` are project slugs. */
@@ -149,20 +152,51 @@ export const mainServices: ServiceArea[] = [
     name: 'Online stores',
     text: 'E-commerce with WooCommerce, MedusaJS or a custom MERN stack, from the product catalogue to the checkout.',
     examples: ['musafir-store', 'cbecbd', 'sreemangal-tea-leaf'],
+    // every point is part of a store on the projects page
+    includes: [
+      'Product catalogue and search',
+      'Checkout without an account',
+      'Cash on delivery, bKash and Nagad',
+      'Payment integration and order management',
+      'Real-time stock and more than one currency',
+      'Dashboards for vendors',
+    ],
   },
   {
     id: 'business-websites',
     name: 'Business websites',
     text: 'Custom WordPress development, theme customization and plugin development for dynamic, content-rich websites.',
     examples: ['pristine-press', 'meiselman-registry', 'ragib-rabeya-degree-college'],
+    includes: { from: 'WordPress Development' },
   },
   {
     id: 'custom-software',
     name: 'Custom software',
     text: 'Full-stack development with MongoDB, Express, React and Node.js for scalable, modern web applications.',
     examples: ['gym-pro'],
+    includes: { from: 'MERN Stack Development' },
   },
 ]
 
 /** Titles of the smaller services, in the order they are shown. The texts come from the backend. */
 export const smallServices = ['SEO Services', 'Graphic Design', 'Content Writing', 'Digital Marketing']
+
+/** Shown on the services page and sent to search engines. */
+export const questions = [
+  {
+    q: 'What do you offer?',
+    a: 'Full-stack web development: MERN stack, Next.js, React, WordPress and MedusaJS development, and e-commerce solutions.',
+  },
+  {
+    q: 'What is the MERN stack?',
+    a: 'Four JavaScript tools that work together: MongoDB for the data, Express.js and Node.js on the server, and React in the browser. It suits fast, modern web applications that need to grow.',
+  },
+  {
+    q: 'Do you build WordPress websites?',
+    a: 'Yes. I build WordPress websites, customise themes and develop plugins.',
+  },
+  {
+    q: 'What does a project cost?',
+    a: 'There is no fixed price list. Every project gets its own price, so write a few lines about what you need.',
+  },
+]

@@ -14,6 +14,7 @@ import { selectedSlugs } from '@/data/projects'
 import { getPosts, getProjects, getServices } from '@/lib/content'
 import { projectHref } from '@/lib/links'
 import { mainSkills, moreSkills } from '@/lib/profile'
+import { projectTags } from '@/lib/skills'
 
 export const revalidate = 3600
 
@@ -29,7 +30,7 @@ export default async function Home() {
     href: projectHref(p),
     name: p.name,
     picture: p.shot,
-    tags: (p.tags ?? []).map((t) => t.toLowerCase().replace(/\.$/, '')).concat(p.isCustomCode ? [] : ['wordpress']),
+    tags: projectTags(p),
   }))
 
   return (

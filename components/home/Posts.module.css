@@ -2,7 +2,26 @@
 .section {
   padding: 0 var(--gut) var(--section);
   content-visibility: auto;
-  contain-intrinsic-size: auto 40rem;
+  /* close to the real height at each width, so nothing below moves when it is drawn */
+  contain-intrinsic-size: auto 48rem;
+}
+
+@media (max-width: 340px) {
+  .section {
+    contain-intrinsic-size: auto 56rem;
+  }
+}
+
+@media (min-width: 600px) {
+  .section {
+    contain-intrinsic-size: auto 43rem;
+  }
+}
+
+@media (min-width: 960px) {
+  .section {
+    contain-intrinsic-size: auto 38rem;
+  }
 }
 
 .heading {

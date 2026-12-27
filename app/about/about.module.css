@@ -1,0 +1,220 @@
+/* Two boards on one rail: the portrait and the introduction. */
+.rail {
+  position: relative;
+}
+
+.photo {
+  position: relative;
+  height: min(112vw, 34rem);
+  overflow: hidden;
+  background: var(--wall-deep);
+}
+
+.photo img {
+  object-fit: cover;
+  object-position: 30% 22%;
+}
+
+.board {
+  --focus: #fff;
+  padding: 2rem var(--gut) 2.5rem;
+  background: var(--board);
+  color: var(--on-board);
+}
+
+.board h1,
+.board p {
+  margin: 0;
+}
+
+.board p {
+  max-width: 37em;
+  margin-top: 1rem;
+  color: var(--on-board-soft);
+}
+
+.board .lead {
+  max-width: 17em;
+  color: #fff;
+  font-size: clamp(1.75rem, 1.1rem + 2.35vw, 3.1rem);
+  font-stretch: 90%;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.012em;
+}
+
+.whole {
+  white-space: nowrap;
+}
+
+.board .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+  color: #fff;
+}
+
+.main {
+  background: #fff;
+  border-color: #fff;
+  color: #16203a;
+}
+
+.numbers {
+  max-width: 62em;
+  margin: 0;
+  padding: 1.5rem var(--gut) var(--section);
+}
+
+.numbers b {
+  font-size: 1.65em;
+  font-stretch: 78%;
+  font-weight: 800;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.pair {
+  display: grid;
+  gap: 4rem;
+  padding: 0 var(--gut) clamp(3rem, 6vw, 6rem);
+}
+
+.pair h2 {
+  margin: 0 0 1.25rem;
+}
+
+.pair p {
+  max-width: 34em;
+  margin: 1.25rem 0 0;
+}
+
+.pair .note {
+  color: var(--ink-soft);
+}
+
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.08em 0.5em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: clamp(2.6rem, 12vw, 4.4rem);
+}
+
+.skills li {
+  display: flex;
+  align-items: flex-start;
+}
+
+.skills li > span {
+  margin: 0.32em 0 0 0.35em;
+  color: var(--ink-soft);
+  font-size: 0.3em;
+  font-stretch: 100%;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.details {
+  margin: 0;
+}
+
+.details div {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  align-items: center;
+  min-height: 3.4rem;
+  padding-block: 0.4rem;
+  border-top: 1px solid var(--line);
+}
+
+.details dt {
+  color: var(--ink-soft);
+}
+
+.details dd {
+  margin: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+}
+
+@media (min-width: 860px) {
+  .rail {
+    display: grid;
+    grid-template-columns: minmax(0, 40fr) minmax(0, 60fr);
+    gap: clamp(0.75rem, 1.4vw, 1.75rem);
+    margin-top: 1.75rem;
+  }
+
+  /* the tracks the boards run on */
+  .rail::before,
+  .rail::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: var(--rail);
+  }
+
+  .rail::before {
+    bottom: 100%;
+  }
+
+  .rail::after {
+    top: 100%;
+  }
+
+  .photo {
+    height: auto;
+    min-height: min(44rem, calc(100svh - var(--header) - 9rem));
+  }
+
+  .board {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 3rem var(--gut) 3rem clamp(2rem, 4.5vw, 5rem);
+  }
+
+  .numbers {
+    padding-top: calc(5px + 1.5rem);
+  }
+}
+
+@media (min-width: 1024px) {
+  .pair {
+    grid-template-columns: minmax(0, 52fr) minmax(0, 40fr);
+    gap: 8vw;
+  }
+
+  .skills {
+    font-size: clamp(3.8rem, 5.6vw, 6rem);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .board {
+    animation: push 900ms var(--ease-out) backwards;
+  }
+
+  .rail {
+    overflow-x: clip;
+    overflow-y: visible;
+  }
+}
+
+@keyframes push {
+  from {
+    transform: translateX(14vw);
+  }
+}

@@ -2,6 +2,7 @@
 
 import { useRef } from 'react'
 import { gsap, MOTION, PHONE_MOTION, SCENE, ScrollTrigger, useGSAP } from '@/lib/gsap'
+import TimelineStrips from './TimelineStrips'
 
 const headerHeight = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header')) || 64
 
@@ -89,29 +90,6 @@ function ProjectScene() {
           ease: 'none',
           scrollTrigger: { trigger: shot, start: 'top bottom', end: 'top 55%', scrub: 0.3 },
         })
-      })
-    })
-    return () => mm.revert()
-  })
-  return null
-}
-
-/** Timeline strips draw from left to right. The text is always there. */
-function TimelineStrips() {
-  useGSAP(() => {
-    const strips = gsap.utils.toArray<HTMLElement>('[data-timeline] [data-strip]')
-    const mm = gsap.matchMedia()
-    mm.add(MOTION, () => {
-      strips.forEach((strip) => {
-        gsap.fromTo(
-          strip,
-          { '--drawn': 0 },
-          {
-            '--drawn': 1,
-            ease: 'none',
-            scrollTrigger: { trigger: strip, start: 'top 96%', end: 'top 62%', scrub: 0.3 },
-          },
-        )
       })
     })
     return () => mm.revert()

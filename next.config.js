@@ -133,6 +133,17 @@ const nextConfig = {
         destination: '/blog',
         permanent: true,
       },
+      {
+        source: '/experience',
+        destination: '/about',
+        permanent: true,
+      },
+      // Temporary: the page can come back once the reviews are confirmed.
+      {
+        source: '/testimonials',
+        destination: '/about',
+        permanent: false,
+      },
     ]
   },
   
