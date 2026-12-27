@@ -1,0 +1,132 @@
+.section {
+  display: grid;
+  gap: 1.5rem;
+  padding: 0 var(--gut) var(--section);
+}
+
+.head h2,
+.head p {
+  margin: 0;
+}
+
+.head p {
+  margin-top: 0.5rem;
+  color: var(--ink-soft);
+}
+
+.names {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: clamp(2.4rem, 11.5vw, 4rem);
+}
+
+.names button {
+  min-height: 48px;
+  padding: 0.08em 0 0.02em;
+  border: 0;
+  background: none;
+  color: var(--ink-soft);
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  opacity: 0.8;
+  transition: opacity 160ms ease;
+}
+
+.names button[aria-pressed='true'] {
+  color: var(--ink);
+  opacity: 1;
+  text-decoration: underline;
+  text-decoration-color: var(--board);
+  text-decoration-thickness: 0.09em;
+  text-underline-offset: 0.11em;
+}
+
+:global(.dark) .names button[aria-pressed='true'] {
+  text-decoration-color: #4d86c9;
+}
+
+.count {
+  margin: 0 0 0.75rem;
+}
+
+.wall {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wall li {
+  position: relative;
+  aspect-ratio: 16 / 11;
+  background: var(--wall-deep);
+}
+
+.wall a {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.wall img {
+  object-fit: cover;
+  object-position: top;
+  transition:
+    opacity 260ms ease,
+    filter 260ms ease;
+}
+
+.wall .off img {
+  opacity: 0.2;
+  filter: grayscale(1);
+}
+
+.more {
+  max-width: 44em;
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+@media (min-width: 1024px) {
+  .section {
+    grid-template-columns: minmax(0, 36fr) minmax(0, 64fr);
+    column-gap: 3vw;
+    row-gap: 1.25rem;
+  }
+
+  .head {
+    grid-column: 1 / -1;
+  }
+
+  .names {
+    display: block;
+    font-size: clamp(3.6rem, 6.3vw, 6.4rem);
+  }
+
+  .wall {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .more {
+    grid-column: 2;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .names button:hover {
+    opacity: 1;
+  }
+
+  .wall .off a:hover img {
+    opacity: 1;
+    filter: none;
+  }
+}

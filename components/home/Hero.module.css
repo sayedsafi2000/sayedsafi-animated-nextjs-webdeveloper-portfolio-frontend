@@ -1,0 +1,298 @@
+/*
+  Safi stands still at the podium. Boards hang on a rail behind him: first the
+  blue one with his name, then his projects.
+*/
+.hero {
+  position: relative;
+}
+
+.stage {
+  position: relative;
+  overflow: hidden;
+  overflow: clip;
+}
+
+.nameBoard {
+  --focus: #fff;
+  background: var(--board);
+  color: var(--on-board);
+}
+
+.nameBoard h1,
+.nameBoard p {
+  margin: 0;
+}
+
+.nameBoard h1 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+.name,
+.role {
+  display: block;
+}
+
+.role {
+  font-stretch: 118%;
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.pitch {
+  max-width: 24em;
+  color: var(--on-board-soft);
+  line-height: 1.35;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.main {
+  background: #fff;
+  border-color: #fff;
+  color: #16203a;
+}
+
+.second {
+  color: #fff;
+}
+
+.boards {
+  display: flex;
+}
+
+.board {
+  flex: none;
+  margin: 0;
+}
+
+.screen {
+  position: relative;
+  overflow: hidden;
+  background: var(--wall-deep);
+}
+
+.screen img {
+  object-fit: cover;
+  object-position: top;
+}
+
+.person {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.person img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Phones and tablets: the name board on top, the projects on a rail behind Safi. */
+@media (max-width: 1023.98px) {
+  .stage {
+    --photo: min(104vw, 34rem);
+    padding-bottom: 1px;
+  }
+
+  .nameBoard {
+    padding: 1.25rem var(--gut) calc(var(--photo) * 0.52);
+  }
+
+  .name {
+    margin-left: -0.03em;
+    font-size: min(27.4vw, 13rem);
+  }
+
+  .role {
+    margin-top: 0.28em;
+    font-size: clamp(1.45rem, 6.6vw, 2.4rem);
+  }
+
+  .pitch {
+    margin-top: 0.75rem !important;
+    font-size: clamp(1.15rem, 4.9vw, 1.5rem);
+  }
+
+  .actions {
+    margin-top: 1.25rem;
+  }
+
+  .boards {
+    gap: 0.75rem;
+    height: calc(var(--photo) * 0.62);
+    padding: 0.75rem 0 0 var(--gut);
+  }
+
+  .board {
+    height: 100%;
+  }
+
+  .screen {
+    width: calc(var(--photo) * 0.72);
+    height: calc(var(--photo) * 0.45);
+  }
+
+  .phone .screen {
+    width: calc(var(--photo) * 0.21);
+  }
+
+  .board figcaption {
+    display: none;
+  }
+
+  .person {
+    right: 50%;
+    bottom: 0;
+    width: var(--photo);
+    transform: translateX(50%);
+  }
+
+  .place {
+    margin-top: 0.1rem !important;
+    font-size: clamp(1.15rem, 4.9vw, 1.5rem);
+  }
+}
+
+/* Computers: one long rail. --u keeps the poster in proportion at any size. */
+@media (min-width: 1024px) {
+  .stage {
+    --u: min(1vw, 1.6svh);
+    --h: max(calc(100svh - var(--header)), 560px);
+    --top: calc(var(--h) * 0.032);
+    --board-h: calc(var(--h) * 0.765);
+    --photo-h: calc(var(--h) * 0.935);
+    --photo-w: calc(var(--photo-h) * 0.867);
+    --photo-x: calc(var(--gut) + var(--u) * 53.4 - var(--photo-w) * 0.2);
+    height: var(--h);
+  }
+
+  .rail {
+    position: absolute;
+    top: var(--top);
+    left: 0;
+    display: flex;
+    gap: calc(var(--u) * 1.4);
+    will-change: transform;
+  }
+
+  /* the aluminium tracks the boards run on */
+  .stage::before,
+  .stage::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: var(--rail);
+  }
+
+  .stage::before {
+    top: calc(var(--top) - 5px);
+  }
+
+  .stage::after {
+    top: calc(var(--top) + var(--board-h));
+  }
+
+  .nameBoard {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex: none;
+    width: calc(var(--photo-x) + var(--photo-w) * 0.7);
+    height: var(--board-h);
+    padding: calc(var(--u) * 1.5) 0 calc(var(--u) * 2) var(--gut);
+  }
+
+  .name {
+    margin-left: -0.025em;
+    font-size: calc(var(--u) * 16.6);
+    white-space: nowrap;
+  }
+
+  .role {
+    margin-top: 0.4em;
+    font-size: max(1.75rem, calc(var(--u) * 3.35));
+    white-space: nowrap;
+  }
+
+  .pitch {
+    max-width: 19em;
+    margin-top: calc(var(--u) * 1.1) !important;
+    font-size: max(1.2rem, calc(var(--u) * 1.75));
+  }
+
+  .actions {
+    margin-top: calc(var(--u) * 1.9);
+  }
+
+  .boards {
+    gap: calc(var(--u) * 1.4);
+    padding-right: calc(var(--u) * 4);
+  }
+
+  .screen {
+    width: calc(var(--board-h) * 1.6);
+    height: var(--board-h);
+  }
+
+  .phone .screen {
+    width: calc(var(--board-h) * 0.462);
+  }
+
+  .board figcaption {
+    margin-top: calc(5px + var(--u) * 0.9);
+    font-size: max(1.1rem, calc(var(--u) * 1.5));
+    font-weight: 500;
+    line-height: 1.2;
+  }
+
+  .place {
+    position: absolute;
+    left: var(--gut);
+    top: calc(100% + 5px + var(--u) * 0.9);
+    color: var(--ink);
+    font-size: max(1.1rem, calc(var(--u) * 1.5));
+    font-weight: 500;
+    line-height: 1.2;
+  }
+
+  .person {
+    left: var(--photo-x);
+    top: calc(var(--h) - var(--photo-h));
+    width: var(--photo-w);
+  }
+}
+
+/* With JavaScript and enough room, the stage holds still while the rail runs. */
+@media (min-width: 1024px) and (min-aspect-ratio: 5 / 4) and (prefers-reduced-motion: no-preference) {
+  :global(.js) .hero {
+    height: calc(max(100svh - var(--header), 560px) + 175svh);
+  }
+
+  :global(.js) .stage {
+    position: sticky;
+    top: var(--header);
+  }
+}
+
+/* One push along the rail when the page opens. Pure CSS, so nothing waits for a script. */
+@media (prefers-reduced-motion: no-preference) {
+  .boards {
+    animation: push 1100ms var(--ease-out) backwards;
+  }
+}
+
+@keyframes push {
+  from {
+    transform: translateX(38vw);
+  }
+}

@@ -1,0 +1,258 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  height: var(--header);
+  padding-inline: var(--gut);
+  background: var(--wall);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 48px;
+  margin-right: auto;
+  font-stretch: 80%;
+  font-weight: 700;
+  font-size: 1.4rem;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.mark {
+  width: 40px;
+  height: 40px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.nav {
+  display: none;
+}
+
+.nav ul {
+  display: flex;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 0.75rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.nav a[aria-current] {
+  text-decoration: underline;
+  text-decoration-thickness: 0.14em;
+  text-underline-offset: 0.45em;
+}
+
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.lights {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 44px;
+  padding: 0 0.6rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+/* The rocker of a wall switch: the lit half is up when the lights are on. */
+.rocker {
+  position: relative;
+  width: 16px;
+  height: 26px;
+  border: 2px solid currentColor;
+  border-radius: 3px;
+}
+
+.rocker::before {
+  content: '';
+  position: absolute;
+  inset: 2px 2px 50%;
+  background: currentColor;
+  transition: transform 200ms var(--ease-out);
+}
+
+:global(.dark) .rocker::before {
+  transform: translateY(100%);
+}
+
+.whenDark,
+:global(.dark) .whenLight {
+  display: none;
+}
+
+:global(.dark) .whenDark {
+  display: inline;
+}
+
+.menuButton {
+  min-height: 44px;
+  padding: 0 0.6rem;
+  margin-right: -0.6rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Phone menu: the blue board slides in from the right, like every other board. */
+.menu {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--on-board);
+  overscroll-behavior: contain;
+}
+
+.menu::backdrop {
+  background: rgb(22 32 58 / 0.5);
+}
+
+.menuBoard {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  margin-left: auto;
+  padding: 0 var(--gut) max(1.5rem, env(safe-area-inset-bottom));
+  background: var(--board);
+}
+
+.menu a,
+.menu button {
+  --focus: #fff;
+}
+
+.menuTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header);
+}
+
+.menuHome {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.menuList {
+  margin: 1.5rem 0 2rem;
+  padding: 0;
+  list-style: none;
+  font-size: clamp(3.4rem, 17vw, 5.5rem);
+}
+
+.menuList a {
+  display: block;
+  padding: 0.09em 0 0.05em;
+  text-decoration: none;
+}
+
+.menuList a[aria-current] {
+  text-decoration: underline;
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.1em;
+}
+
+.menuContact {
+  display: grid;
+  margin: auto 0 0;
+}
+
+.menuContact a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .menu[open] .menuBoard {
+    animation: board-in 320ms var(--ease-drawer);
+  }
+
+  .menu[open]::backdrop {
+    animation: dim 200ms ease;
+  }
+}
+
+@keyframes board-in {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes dim {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 420px) {
+  .lights .whenLight,
+  .lights .whenDark {
+    font-size: 1rem;
+  }
+}
+
+@media (min-width: 860px) {
+  .nav {
+    display: block;
+  }
+
+  .tools .menuButton {
+    display: none;
+  }
+
+  .lights {
+    margin-right: -0.6rem;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nav a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 0.07em;
+    text-underline-offset: 0.45em;
+  }
+
+  .nav a[aria-current]:hover {
+    text-decoration-thickness: 0.14em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rocker::before {
+    transition: none;
+  }
+}

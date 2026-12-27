@@ -1,0 +1,76 @@
+.about {
+  display: grid;
+  gap: 2rem;
+  padding-bottom: var(--section);
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: 30% 20%;
+}
+
+.text {
+  padding-inline: var(--gut);
+}
+
+.text p {
+  max-width: 36em;
+  margin: 1.25rem 0 0;
+}
+
+.text .lead {
+  max-width: 17em;
+  margin-top: 1rem;
+  font-size: clamp(1.65rem, 1.1rem + 2.1vw, 2.9rem);
+  font-stretch: 92%;
+  font-weight: 500;
+  line-height: 1.14;
+  letter-spacing: -0.012em;
+}
+
+.whole {
+  white-space: nowrap;
+}
+
+.text .numbers {
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+
+.numbers b {
+  font-stretch: 78%;
+  font-size: 1.65em;
+  font-weight: 800;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+/* The portrait runs to the left edge of the window and up to the hero. */
+@media (min-width: 860px) {
+  .about {
+    grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
+    gap: 0;
+    align-items: stretch;
+  }
+
+  .photo {
+    position: relative;
+    min-height: 46rem;
+  }
+
+  .photo img {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    aspect-ratio: auto;
+    object-position: 35% 30%;
+  }
+
+  .text {
+    align-self: center;
+    padding: clamp(3rem, 7vw, 7rem) var(--gut) clamp(3rem, 7vw, 7rem) clamp(2rem, 6vw, 6rem);
+  }
+}

@@ -4,6 +4,8 @@
  * Respects Do Not Track header
  */
 
+const debug = process.env.NODE_ENV === 'development';
+
 // Generate a session ID (stored in memory only, not persisted)
 let sessionId: string | null = null;
 
@@ -50,7 +52,7 @@ function getTrackingAPIUrl(): string {
 export async function trackVisit(page: string, path: string) {
   // Respect Do Not Track
   if (hasDoNotTrack()) {
-    console.log('📊 Tracking skipped: Do Not Track enabled');
+    if (debug) console.log('Tracking skipped: Do Not Track enabled');
     return;
   }
 
@@ -58,10 +60,7 @@ export async function trackVisit(page: string, path: string) {
     const referrer = typeof document !== 'undefined' ? document.referrer : '';
     const apiUrl = getTrackingAPIUrl();
     
-    // Don't log API URL in production to keep it hidden
-    if (process.env.NODE_ENV === 'development') {
-      console.log('📊 Tracking visit:', { page, path });
-    }
+    if (debug) console.log('Tracking visit:', { page, path });
     
     const response = await fetch(`${apiUrl}/visit`, {
       method: 'POST',
@@ -78,25 +77,16 @@ export async function trackVisit(page: string, path: string) {
 
     if (response.ok) {
       const data = await response.json();
-      console.log('✅ Visit tracked successfully');
       // Update session ID if provided by server
       if (data.data?.sessionId) {
         sessionId = data.data.sessionId;
       }
-    } else {
-      console.warn('⚠️ Tracking failed:', response.status, response.statusText);
-      if (response.status === 404) {
-        console.warn('⚠️ Backend routes not found. Please deploy the new route files to production.');
-      }
-      // Don't log full error in production to avoid console spam
-      if (process.env.NODE_ENV === 'development') {
-        const errorText = await response.text();
-        console.error('Error details:', errorText);
-      }
+    } else if (debug) {
+      console.warn('Tracking failed:', response.status, await response.text());
     }
   } catch (error) {
-    // Log error for debugging
-    console.error('❌ Tracking error:', error);
+    // An ad blocker or a lost connection must not fill the visitor's console.
+    if (debug) console.error('Tracking error:', error);
   }
 }
 
@@ -130,8 +120,7 @@ export async function trackEvent(
       })
     });
   } catch (error) {
-    // Silently fail
-    console.error('Event tracking error:', error);
+    if (debug) console.error('Event tracking error:', error);
   }
 }
 

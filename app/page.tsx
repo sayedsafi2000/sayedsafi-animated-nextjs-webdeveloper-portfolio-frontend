@@ -1,116 +1,52 @@
-'use client'
-
-import { lazy, Suspense } from 'react'
-import { motion } from 'framer-motion'
+import type { Metadata } from 'next'
+import Footer from '@/components/Footer'
 import Header from '@/components/Header'
-import Hero from '@/components/Hero'
-import StructuredData from '@/components/StructuredData'
-import { Metadata } from 'next'
+import About from '@/components/home/About'
+import Contact from '@/components/home/Contact'
+import Hero from '@/components/home/Hero'
+import Posts from '@/components/home/Posts'
+import Selected from '@/components/home/Selected'
+import Services from '@/components/home/Services'
+import Skills from '@/components/home/Skills'
+import Timeline from '@/components/home/Timeline'
+import LoadMotion from '@/components/motion/LoadMotion'
+import { selectedSlugs } from '@/data/projects'
+import { getPosts, getProjects, getServices } from '@/lib/content'
+import { projectHref } from '@/lib/links'
+import { mainSkills, moreSkills } from '@/lib/profile'
 
-// Lazy load heavy components
-const About = lazy(() => import('@/components/About'))
-const Projects = lazy(() => import('@/components/Projects'))
-const Blog = lazy(() => import('@/components/Blog'))
-const Experience = lazy(() => import('@/components/Experience'))
-const Services = lazy(() => import('@/components/Services'))
-const Testimonials = lazy(() => import('@/components/Testimonials'))
-const CallToAction = lazy(() => import('@/components/CallToAction'))
-const Contact = lazy(() => import('@/components/Contact'))
-const Footer = lazy(() => import('@/components/Footer'))
-const FloatingElements = lazy(() => import('@/components/FloatingElements'))
-const ScrollProgress = lazy(() => import('@/components/ScrollProgress'))
-const SmoothScroll = lazy(() => import('@/components/SmoothScroll'))
+export const revalidate = 3600
 
-export default function Home() {
+export const metadata: Metadata = {
+  alternates: { canonical: '/' },
+}
+
+export default async function Home() {
+  const [projects, services, posts] = await Promise.all([getProjects(), getServices(), getPosts()])
+  const selected = selectedSlugs.flatMap((slug) => projects.find((p) => p.slug === slug) ?? [])
+  const boards = projects.map((p) => ({
+    slug: p.slug,
+    href: projectHref(p),
+    name: p.name,
+    picture: p.shot,
+    tags: (p.tags ?? []).map((t) => t.toLowerCase().replace(/\.$/, '')).concat(p.isCustomCode ? [] : ['wordpress']),
+  }))
+
   return (
     <>
-      <motion.main
-        initial={{ opacity: 1 }}
-        animate={{ opacity: 1 }}
-        style={{ willChange: 'auto' }}
-        className="min-h-screen bg-white dark:bg-gray-900 transition-colors duration-500 relative"
-        role="main"
-      >
-        <StructuredData />
-        <Suspense fallback={null}>
-          <ScrollProgress />
-        </Suspense>
-        <Suspense fallback={null}>
-          <SmoothScroll />
-        </Suspense>
-        <Suspense fallback={null}>
-          <FloatingElements />
-        </Suspense>
-        <Header />
-        
-        {/* Hero Section with H1 */}
-        <section aria-label="Hero introduction">
-          <Hero />
-        </section>
-        
-        {/* About Section */}
-        <section id="about" aria-label="About me">
-          <Suspense fallback={null}>
-            <About />
-          </Suspense>
-        </section>
-        
-        {/* Projects Section */}
-        <section id="projects" aria-label="Project portfolio">
-          <Suspense fallback={null}>
-            <Projects />
-          </Suspense>
-        </section>
-        
-        {/* Blog Section */}
-        <section id="blog" aria-label="Blog articles">
-          <Suspense fallback={null}>
-            <Blog />
-          </Suspense>
-        </section>
-        
-        {/* Experience Section */}
-        <section id="experience" aria-label="Work experience">
-          <Suspense fallback={null}>
-            <Experience />
-          </Suspense>
-        </section>
-        
-        {/* Services Section */}
-        <section id="services" aria-label="Web development services">
-          <Suspense fallback={null}>
-            <Services />
-          </Suspense>
-        </section>
-        
-        {/* Testimonials Section */}
-        <section id="testimonials" aria-label="Client testimonials">
-          <Suspense fallback={null}>
-            <Testimonials />
-          </Suspense>
-        </section>
-        
-        {/* Call to Action Section */}
-        <section aria-label="Call to action">
-          <Suspense fallback={null}>
-            <CallToAction />
-          </Suspense>
-        </section>
-        
-        {/* Contact Section */}
-        <section id="contact" aria-label="Contact information">
-          <Suspense fallback={null}>
-            <Contact />
-          </Suspense>
-        </section>
-        
-        {/* Footer */}
-        <footer>
-          <Suspense fallback={null}>
-            <Footer />
-          </Suspense>
-        </footer>
-      </motion.main>
+      <Header />
+      <main id="main">
+        <Hero projects={projects} />
+        <About />
+        <Timeline />
+        <Skills skills={mainSkills} boards={boards} more={moreSkills} />
+        <Selected projects={selected} total={projects.length} />
+        <Services projects={projects} services={services} />
+        <Posts posts={posts.slice(0, 3)} />
+        <Contact />
+      </main>
+      <Footer />
+      <LoadMotion scene="home" />
     </>
   )
 }

@@ -1,0 +1,385 @@
+[
+ {
+  "_id": "69e3a407639e816f98244afc",
+  "title": "Meiselman Registry – Architectural Archive & Community Platform for Desert Modernism",
+  "description": "A specialized digital archive and directory platform dedicated to Jack Meiselman's architectural legacy in Palm Springs. Featuring property registries, neighborhood mapping, expert service directories, and a secure community portal for preservationists.\n\n\n1. Project Overview\nThe Meiselman Registry is a high-end architectural preservation project. It serves as the definitive digital archive for Jack Meiselman's iconic mid-century modern homes in Palm Springs, California. The platform is designed to document, verify, and celebrate historical properties while connecting homeowners with specialized restoration experts.\n\n2. Technical Stack & Architecture\nTo handle the complex property database and high-resolution visual requirements, the following stack was utilized:\n\nEngine: WordPress (Custom CMS Configuration)\n\nDatabase Management: Advanced Custom Fields (ACF Pro) was used to build custom schemas for property data (e.g., Year Built, Square Footage, Neighborhood, Architect attribution).\n\nDynamic Filtering: FacetWP (or similar AJAX-based filtering) to allow users to search homes by neighborhood or status (For Sale/Rent) without page reloads.\n\nPage Builder: Elementor Pro for bespoke, high-performance UI components and dynamic theme building.\n\nLead Generation: WPForms integrated with custom workflows for \"Submit Your Home\" property verification.\n\nSEO Suite: Rank Math SEO with custom Schema Markup for Local Business and Professional Directories.\n\n3. Key Features\nVerified Property Directory: A robust database featuring hundreds of verified homes, each with dedicated galleries and architectural histories.\n\nNeighborhood Classification: Hierarchical organization of properties across 10+ specific Palm Springs enclaves like Sunrise Park and Racquet Club Estates.\n\nService Professional Network: A curated directory of architects, contractors, and preservationists specializing in mid-century modern restoration.\n\nEducational Hub: A dynamic blog/article system (Articles & Insights) providing maintenance tips and historical context.\n\nCommunity Portal: A secure area for homeowners and enthusiasts to access exclusive preservation resources.\n\n4. My Contributions (The Developer’s Role)\nCustom Data Modeling: Developed a custom post-type architecture to manage property registries, ensuring each listing is searchable via specific metadata.\n\nUI/UX Design: Implemented a minimalist, luxury aesthetic that reflects the \"Desert Modernism\" style—prioritizing clean lines and high-quality typography.\n\nPerformance Optimization: Configured advanced caching and image optimization to ensure fast load times despite the heavy use of high-resolution architectural photography.\n\nSEO Strategy: Implemented a silo-structure for neighborhoods to capture high-intent search traffic for \"Meiselman homes\" and \"Palm Springs MCM architecture.\"",
+  "category": "Community Based",
+  "image": "https://res.cloudinary.com/domn2k79e/image/upload/v1776526335/sayed-safi-portfolio/v0z7xouedpbkkudfu2rg.png",
+  "tags": [
+   "Architectural Directory Development",
+   "Custom WordPress Solutions",
+   "MCM Property Archive",
+   "Real Estate Database Web Design",
+   "Advanced Custom Fields Expert",
+   "Scalable Directory Platforms."
+  ],
+  "link": "https://meiselmanregistry.org/",
+  "featured": true,
+  "isCustomCode": false,
+  "order": 0,
+  "createdAt": "2026-04-18T15:32:23.735Z",
+  "updatedAt": "2026-04-18T15:32:38.206Z"
+ },
+ {
+  "_id": "69e3a355ea42dd7f2c8ac185",
+  "title": "Pristine Press - Premium Laundry & Dry Cleaning Service Web Platform",
+  "description": "A high-performance, responsive WordPress website developed for Pristine Press Kuwait. Featuring automated booking, commercial & individual service modules, and a bilingual (Arabic & English) user interface for a seamless laundry experience.\n\n\n1. Project Overview\nPristine Press holo Kuwait-e obosthito ekta professional laundry ebong dry cleaning service provider. Ei project-er uddeshyo chilo ekti clean, modern ebong user-friendly platform toiri kora jekhane clients (Individual ebong Commercial) khub shohojei tader service book korte pare.\n\n2. Technical Stack & Plugins Used\nSite-ti analyze kore nicher plugin ebong technology-gulo pawa geche:\n\nCMS: WordPress\n\nPage Builder: Elementor Pro (Design customization ebong responsive layout-er jonno).\n\nMultilingual: Polylang ba WPML (English ebong Arabic support-er jonno).\n\nContact & Booking: WPForms ba Contact Form 7 (Customer inquiry ebong booking-er jonno).\n\nSEO & Optimization: Yoast SEO ba Rank Math (Search Engine visibility-r jonno).\n\nSpeed Optimization: LiteSpeed Cache ba WP Rocket.\n\nSecurity: Wordfence Security.\n\n3. Key Features\nService Categorization: Business (Hotels, Clinics) ebong Individual-der jonno alada dedicated sections.\n\nWhatsApp Integration: Direct customer support-er jonno WhatsApp floating button.\n\nFully Responsive: Mobile, Tablet, ebong Desktop-e perfect vabe optimize kora.\n\nBilingual Support: Kuwait-er local market focus kore English ebong Arabic vashar support.\n\nProfessional UI/UX: Clean design layout ja brand trust build korte shahajjo kore.\n\n4. My Contributions\nFull website architecture design ebong development.\n\nCustom UI/UX implementation using Elementor.\n\nMultilingual setup ebong content management.\n\nOn-page SEO optimization ebong speed enhancement.",
+  "category": "E-commerce",
+  "image": "https://res.cloudinary.com/domn2k79e/image/upload/v1776526160/sayed-safi-portfolio/amsjabhsurcc7frjuqhy.png",
+  "tags": [
+   "Professional Laundry Service Kuwait",
+   "Dry Cleaning Web Design",
+   "WordPress Developer Portfolio",
+   "Responsive Web Development",
+   "Bilingual Website Development."
+  ],
+  "link": "https://pristinepresskw.com/",
+  "featured": true,
+  "isCustomCode": false,
+  "order": 0,
+  "createdAt": "2026-04-18T15:29:25.747Z",
+  "updatedAt": "2026-04-18T15:32:56.651Z"
+ },
+ {
+  "_id": "69e34465fedcd414c0dd9f18",
+  "title": "Online Piano Lessons — An Wordpress Client Project",
+  "description": "Project Overview\nA fully functional online music education platform built for a US-based client, where students can browse professional piano teachers, choose lesson packages, and book sessions directly through the website. The platform serves kids, teens, and adults of all skill levels.\nShort Description (for portfolio card)\nA full-featured online piano lesson booking platform built on WordPress. Includes a filterable teacher directory, multi-tier lesson packages, student login portal, booking forms with scheduling preferences, and Zoom-based lesson delivery. Designed and developed for a US-based music education business.\n\nKey Features\n\t•\tTeacher Directory — Filterable by music genre (Classical, Jazz, Pop) and language (English, Mandarin, Russian, Spanish), with individual teacher bio pages\n\t•\tLesson Packages & Pricing — Three-tier pricing: Individual lessons, 4-lesson package (5% off), and 12-lesson package (10% off)\n\t•\tBooking System — Multi-step booking form with student type, skill level, availability preferences, and trial lesson option\n\t•\tStudent Login Portal — Dedicated student panel for managing bookings and account\n\t•\tTeacher Application Flow — Separate 'Apply to Teach' page for instructor onboarding\n\t•\tTeacher Matching — 'Request a Piano Teacher' / Get Matched feature with age range slider filtering\n\t•\tTestimonials Section — Rotating student and parent reviews\n\t•\tFull Policy Pages — Terms of Service, Privacy Policy, Refund & Cancellation Policy, Teacher Agreement, Code of Conduct\n\t•\tContact & FAQ Pages\n\t•\tZoom Integration — Lessons conducted via Zoom; confirmation emails include Zoom links automatically\n\nTechnology Stack\nCMS - WordPress\nPage Builder- Elementor (custom sections, responsive layouts)\nBooking/Forms - Custom WordPress forms (Registration & Contact modals)\nHosting/Staging - Separate staging domain (piano.sayedsafi.me) used during development\nTheme - Custom / heavily customized WordPress theme\nPayment - Lesson package purchase pages (WooCommerce likely)\nAuthentication - WordPress member login for student panel\nDesign - Dark-themed branding with custom logo and consistent UI\n\nPages Built\nHome, Our Teachers, Individual Teacher Bios, Pricing/Package Pages, Trial Lesson, Student Panel, Meet the Founder, Apply to Teach, FAQ, Contact, Terms of Service, Privacy Policy, Refund Policy, Teacher Agreement, Code of Conduct",
+  "category": "SEO & Performance",
+  "image": "https://res.cloudinary.com/domn2k79e/image/upload/v1776501587/sayed-safi-portfolio/brr3wwsvp5cxovto4jm3.png",
+  "tags": [],
+  "link": "https://onlinepianolessons.com/",
+  "featured": true,
+  "isCustomCode": false,
+  "order": 0,
+  "createdAt": "2026-04-18T08:44:21.317Z",
+  "updatedAt": "2026-04-18T08:44:21.317Z"
+ },
+ {
+  "_id": "69456d31aca4aecc1d0fbce8",
+  "title": "Musafir Store",
+  "description": "Biggest Wholesale shop in South Africa. Modern e-commerce platform with advanced features, real-time inventory management, seamless user experience, and multi-currency support.",
+  "category": "E-commerce / Full-Stack",
+  "image": "https://res.cloudinary.com/domn2k79e/image/upload/v1765197681/Screenshot_2025-12-08_at_6.36.39_PM_jxncfu.png",
+  "tags": [
+   "Next.js",
+   "React",
+   "Node.js",
+   "Express",
+   "MongoDB",
+   "Redis",
+   "MedusaJS",
+   "TypeScript"
+  ],
+  "link": "https://musafir.co.za/",
+  "featured": true,
+  "isCustomCode": true,
+  "order": 0,
+  "createdAt": "2025-12-19T15:20:17.526Z",
+  "updatedAt": "2025-12-19T15:20:17.526Z"
+ },
+ {
+  "_id": "69456d32aca4aecc1d0fbcf2",
+  "title": "CBECBD - Multivendor E-commerce",
+  "description": "A comprehensive multivendor e-commerce platform with advanced features for vendors and customers. Includes payment integration, order management, vendor dashboard, and analytics.",
+  "category": "E-commerce / Full-Stack",
+  "image": "https://res.cloudinary.com/domn2k79e/image/upload/v1760981135/Screenshot_95_aiwi1t.png",
+  "tags": [
+   "React",
+   "Node.js",
+   "MongoDB",
+   "Express",
+   "MERN Stack"
+  ],
+  "link": "https://cbecbd.org/",
+  "featured": true,
+  "isCustomCode": true,
+  "order": 3,
+  "createdAt": "2025-12-19T15:20:18.050Z",
+  "updatedAt": "2025-12-19T15:20:18.050Z"
+ },
+ {
+  "_id": "6ab806249b323df5f6688f56",
+  "title": "RoofingBox – Roofing Company Website with Interactive Cost Calculator (WordPress + Elementor Pro)",
+  "description": "A bold, conversion-focused website for RoofingBox, an Austin, Texas roofing and exterior protection company. Built on WordPress with Elementor Pro, featuring a live roofing cost calculator, lead-capture estimate form, sticky stacking \"Why Us\" cards and a full services / process / reviews flow designed to turn visitors into free-inspection bookings.\n\n1. Project Overview\nRoofingBox is a local-service business site (demo build) for a roofing contractor serving Austin homeowners and property managers. The whole page is structured around one goal – getting a free estimate request – with trust signals (licensed & insured, 10-year workmanship warranty, 4.9★ Google rating, 2,400+ roofs completed) placed at every scroll depth.\n\n2. Technical Stack\nCMS: WordPress\nTheme: Hello Elementor + custom child theme (custom CSS, calculator logic, scroll-driven section transitions)\nPage Builder: Elementor Pro (Theme Builder header/footer, forms, motion effects)\nCustom JavaScript roofing cost calculator – roof size slider, material, pitch, stories and tear-off options with instant price range, per-sq-ft rate, lifespan and cost breakdown (materials, labour, tear-off, pitch adjustment)\nLead forms: Elementor Pro forms for free estimate / inspection requests with service selection\nPerformance: external CSS print method, font-display swap, SVG icons, optimised hero imagery\n\n3. Key Features\nTwo-row header – top bar with service area, hours and phone; sticky nav with Free Estimate CTA\nFull-screen hero (\"Built Above. Protected Below.\") with click-to-call button and inline Get a Free Estimate form\nStats band: 15+ years, 2,400+ roofs, 4.9★ rating, 10-year warranty\nServices grid: installation, replacement, repair, inspection, storm/insurance claims, commercial roofing\nSticky stacking-card \"Why RoofingBox\" section with scroll transition (honest assessments, skilled crews, storm & insurance experts)\nInteractive cost calculator with live estimate (e.g. $17,150 – $20,950) and \"lock in an exact quote\" CTA\n4-step process timeline, Google review carousel, 24/7 emergency leak banner, contact section\n\n4. My Contributions\nComplete UI/UX design and brand look (charcoal + gold palette, condensed display type)\nFull WordPress + Elementor Pro build with custom child theme\nDesigned and coded the roofing cost calculator and scroll-stacking card animation from scratch\nLead-capture flow, responsive QA and performance optimisation",
+  "category": "Business / Local Service",
+  "image": "https://res.cloudinary.com/domn2k79e/image/upload/v1790445083/sayed-safi-portfolio/euboancplamcvpdya61m.jpg",
+  "tags": [
+   "WordPress",
+   "Elementor Pro",
+   "Custom JavaScript",
+   "Cost Calculator",
+   "Lead Generation",
+   "Business Website"
+  ],
+  "link": "https://roofingbox.sayedsafi.me/",
+  "featured": false,
+  "isCustomCode": false,
+  "order": 0,
+  "createdAt": "2026-09-26T17:51:32.003Z",
+  "updatedAt": "2026-09-26T17:51:32.003Z"
+ },
+ {
+  "_id": "6ab805e29b323df5f6688f19",
+  "title": "BuyingPea – Clothing E-commerce Landing Site for Ladies, Gents & Babies (WooCommerce)",
+  "description": "A light, modern clothing e-commerce landing site – saree, kurti, panjabi, shirts, blazers and baby wear – built as a ready-to-launch store template for Bangladeshi Facebook-page sellers. One-page navigation, product-heavy layout, guest checkout and cash on delivery across Bangladesh.\n\n1. Project Overview\nBuyingPea targets F-commerce clothing sellers who take orders through Facebook and WhatsApp but have no website. The brief was a fashion-store feel rather than a \"software company\" look: bright, animated, product-first, with three collections (Ladies / Gents / Babies) and a checkout that finishes in 30 seconds without creating an account.\n\n2. Technical Stack\nCMS: WordPress on Hostinger\nTheme: Hello Elementor\nPage Builder: Elementor (free) + Ultimate Addons for Elementor Lite (header/footer builder)\nE-commerce: WooCommerce – BDT, Cash on Delivery + bKash/Nagad manual payment, guest checkout, direct Buy Now (checkout with add-to-cart in one click), shipping Dhaka ৳৬০ / outside ৳১২০\nSEO: Slim SEO – meta descriptions, Open Graph / Twitter cards, sitemap; custom 1200×630 share banner so Facebook & WhatsApp link previews work\nDesign system: green #1F6F5F + coral #E8734A, Poppins + Hind Siliguri; all custom CSS kept in a single header widget for easy maintenance\n\n3. Key Features\nHero with \"Style for the whole family\" headline, delivery-price card, stats (12k+ customers, 1–3 day Dhaka delivery, 7-day exchange) and Shop Now / How to order CTAs\nTrust row: cash on delivery, fast delivery, 7-day exchange, WhatsApp support\nThree collections with 3–4 products each (sale badges, original vs current price), Add to Cart + Buy Now on every card\nOne-page sticky navbar (Home, Ladies, Gents, Babies, Shop, Contact) with cart counter\nFooter pages: About, Shipping & Delivery, Return & Exchange, Privacy, Terms, Contact\nFully responsive product grid (4 → 3 → 2 columns), fixed WooCommerce cart/checkout overflow on phones, sticky blurred header, mobile dropdown menu\n\n4. My Contributions\nComplete concept, branding (logo, colours, fonts) and UI/UX design\nFull WordPress + WooCommerce build, product catalogue and content\nCustom responsive CSS, header/footer templates, Buy Now flow and share-preview/SEO setup\nStore configuration: payments, shipping zones, guest checkout",
+  "category": "E-commerce",
+  "image": "https://res.cloudinary.com/domn2k79e/image/upload/v1790445012/sayed-safi-portfolio/uo3jpk3nssse4cy5zmwq.jpg",
+  "tags": [
+   "WordPress",
+   "WooCommerce",
+   "Elementor",
+   "Fashion E-commerce",
+   "Landing Page",
+   "Cash on Delivery"
+  ],
+  "link": "https://buyingpea.skoolen.com/",
+  "featured": false,
+  "isCustomCode": false,
+  "order": 0,
+  "createdAt": "2026-09-26T17:50:26.713Z",
+  "updatedAt": "2026-09-26T17:50:26.713Z"
+ },
+ {
+  "_id": "6ab805a544b124e1bdae27b8",
+  "title": "Modhu – Pure Honey & Organic Superfood Store (WooCommerce, Bangla, COD)",
+  "description": "An amber-toned, premium-feel WooCommerce store for Modhu, a pure honey and organic superfood brand – Sundarban honey, black-seed & cold-pressed oils, chia seed, kalojira and honey nuts – with nationwide cash on delivery in Bangladesh.\n\n1. Project Overview\nModhu is the second site in a series of demo stores built for Bangladeshi Facebook-page sellers who need a real website. Honey is a trust-sensitive product (80% of market honey is adulterated), so the design leads with proof: lab-tested badge, \"ভেজাল হলে টাকা ফেরত\" money-back promise, 10,000+ customer social proof and a 30-second account-free checkout.\n\n2. Technical Stack\nCMS: WordPress on Hostinger\nTheme: Hello Elementor\nPage Builder: Elementor Pro (Theme Builder header/footer, custom hero, category and product sections)\nE-commerce: WooCommerce – BDT, Cash on Delivery + bKash/Nagad, guest checkout, direct Buy Now, free delivery over ৳১৫০০\nMinimal plugin stack (theme + Elementor Pro + WooCommerce only) for fast load times\n\n3. Key Features\nHero with rounded product imagery, floating rating card (4.9 / 10,000+ happy customers), trust chips (lab tested, COD, free delivery) and dual CTA\nFour-column trust bar: nationwide delivery (Dhaka 1–2 days, outside 2–4), cash on delivery, lab tested with refund guarantee, WhatsApp support hours\nThree categories – খাঁটি মধু (Sundarban, kalojira flower, litchi flower, mustard flower, comb honey), অর্গানিক তেল (ghani-pressed / cold-pressed), সিড ও নাটস (chia, kalojira, honey nut, almond, flaxseed, dry fruits) – with 4–5 products each\nBest-seller grid, \"Why Modhu\" section, how-to-order steps, FAQ, Messenger/WhatsApp/Instagram links\nInfo pages: About, Contact, Delivery & Shipping, Return & Refund, Privacy, Terms, My Orders\nBrand identity (Modhu wordmark & honey-drop logo, amber/brown palette, Poppins + Bangla type) created from scratch\nFully responsive; 404, search, order emails and store base settings all configured and tested\n\n4. My Contributions\nBranding, art direction and full UI/UX design\nComplete WordPress + WooCommerce build with Bangla product copy and catalogue\nCustom Elementor layouts, animations and responsive QA on phone, tablet and desktop\nStore configuration: payment gateways, shipping rules, guest checkout, emails and page speed",
+  "category": "E-commerce",
+  "image": "https://res.cloudinary.com/domn2k79e/image/upload/v1790444950/sayed-safi-portfolio/qloe5eiegal0pott17ij.jpg",
+  "tags": [
+   "WordPress",
+   "WooCommerce",
+   "Elementor Pro",
+   "Organic Food Store",
+   "Bangla E-commerce",
+   "Cash on Delivery"
+  ],
+  "link": "https://modhu.skoolen.com/",
+  "featured": false,
+  "isCustomCode": false,
+  "order": 0,
+  "createdAt": "2026-09-26T17:49:25.640Z",
+  "updatedAt": "2026-09-26T17:49:25.640Z"
+ },
+ {
+  "_id": "6ab8056244b124e1bdae27a4",
+  "title": "ঘরের আচার (Ghorer Achar) – Homemade Pickle Shop for Facebook Sellers (WooCommerce)",
+  "description": "A warm, food-focused WooCommerce landing site for a homemade pickle (achar) brand – mango, fruit, garlic, olive and hot & special pickles – selling across Bangladesh with cash on delivery. Built entirely in Bangla as a ready-to-use store template for Facebook-page sellers.\n\n1. Project Overview\nMost Bangladeshi F-commerce sellers run their business from a Facebook page alone. ঘরের আচার was built as the first demo site in a series that shows these sellers what a proper landing-page style shop looks like: products front and centre, trust signals, a 30-second checkout and WhatsApp ordering – without the \"software company\" template look.\n\n2. Technical Stack\nCMS: WordPress on Hostinger\nTheme: Hello Elementor\nPage Builder: Elementor Pro (custom header/footer, hero with layered image cards and entrance animations)\nE-commerce: WooCommerce – BDT, Cash on Delivery + bKash/Nagad, guest checkout, Dhaka ৳৬০ delivery, free delivery over ৳১,৫০০\nDeliberately minimal plugin stack (theme + Elementor Pro + WooCommerce only) for speed\n\n3. Key Features\nHero section with brand promise (\"মায়ের হাতের স্বাদের ঘরে বানানো আচার\"), floating rating / delivery-price cards and dual CTA (order now / WhatsApp)\nTrust strip: nationwide home delivery, cash on delivery, preservative & chemical free, airtight glass jars, taste-guarantee return\nThree product categories – আমের আচার, ফলের আচার, ঝাল ও স্পেশাল – with 3–4 products each, add-to-cart and direct Buy Now\nSticky header with cart counter, floating WhatsApp button\nInfo pages: About, Delivery & Shipping, Return & Refund, FAQ, Privacy, Contact\nBrand identity (name, logo, warm orange/brown food palette) designed from scratch\nFully responsive, checked for 404 / search / email / store settings, not just the visible pages\n\n4. My Contributions\nConcept, branding and complete UI/UX design\nFull WordPress + WooCommerce build, Bangla copywriting and product catalogue\nCustom Elementor layouts, animations and responsive fixes for phone, tablet and desktop\nStore configuration: payments, shipping, guest checkout, order emails",
+  "category": "E-commerce",
+  "image": "https://res.cloudinary.com/domn2k79e/image/upload/v1790444884/sayed-safi-portfolio/v8q7j1dfwtwkepowtgaw.jpg",
+  "tags": [
+   "WordPress",
+   "WooCommerce",
+   "Elementor Pro",
+   "Food E-commerce",
+   "Landing Page",
+   "Cash on Delivery"
+  ],
+  "link": "https://ghoreraachar.skoolen.com/",
+  "featured": false,
+  "isCustomCode": false,
+  "order": 0,
+  "createdAt": "2026-09-26T17:48:18.034Z",
+  "updatedAt": "2026-09-26T17:48:18.034Z"
+ },
+ {
+  "_id": "6ab8051644b124e1bdae2790",
+  "title": "GadgetBazar – Electronics & Audio Gadget Store (WooCommerce, Bangla, COD)",
+  "description": "A modern, dark-themed WooCommerce gadget store built for the Bangladeshi market – earbuds, headphones, speakers & sound boxes, smartwatches and accessories. Fully in Bangla, guest checkout, direct Buy Now and cash on delivery nationwide.\n\n1. Project Overview\nGadgetBazar is a demo e-commerce site built for Bangladeshi Facebook-page sellers who sell electronics without a proper website. The brief was a modern tech look that feels nothing like a typical WordPress template: dark palette with mint & violet accents, product-first landing page, and a checkout that takes under 30 seconds with no account required. Target: 100% responsive and a PageSpeed score close to 100.\n\n2. Technical Stack\nCMS: WordPress on Hostinger\nTheme: Hello Elementor (lightweight base)\nPage Builder: Elementor Pro (Theme Builder header/footer, product & archive templates)\nE-commerce: WooCommerce – BDT, Cash on Delivery + bKash/Nagad, guest checkout, flat-rate shipping (Dhaka ৳৭০ / outside ৳১৩০, free over ৳৩,০০০)\nNo extra plugins – kept deliberately to theme + Elementor Pro + WooCommerce for speed\nHandcrafted CSS animations, sticky header, mobile-first grid\n\n3. Key Features\n5 product categories (ইয়ারবাডস, হেডফোন, স্পিকার ও সাউন্ড বক্স, স্মার্টওয়াচ, অ্যাকসেসরিজ) with 20+ products, sale prices and category carousels\nHero with trust badges (6-month warranty, 100% original, box-open-and-check on delivery) and live stats (rating, delivered orders, 64-district delivery)\nBest-seller grid, combo offer block (earbuds + smartwatch 15% off), per-category product rows\n\"Add to cart\" + \"এখনই কিনুন\" buy-now buttons that go straight to checkout\n\"Why GadgetBazar\" USP section, 3-step order process, customer review cards, FAQ accordion\nFloating WhatsApp button, WhatsApp/call CTA block, order-by-WhatsApp links\nComplete info pages: About, Delivery & Shipping, Return & Warranty, FAQ, Privacy, Terms, Contact\n\n4. My Contributions\nFull concept, branding (GadgetBazar name, logo, dark tech colour system) and UI design\nComplete WordPress + WooCommerce build, product catalogue and Bangla content\nCustom responsive layout and animations, performance optimisation for PageSpeed\nStore configuration: payments, shipping zones, guest checkout, emails, 404/search pages",
+  "category": "E-commerce",
+  "image": "https://res.cloudinary.com/domn2k79e/image/upload/v1790444812/sayed-safi-portfolio/brqwlcgwdg0p6ree34ku.jpg",
+  "tags": [
+   "WordPress",
+   "WooCommerce",
+   "Elementor Pro",
+   "Electronics Store",
+   "Bangla E-commerce",
+   "Cash on Delivery"
+  ],
+  "link": "https://gadget.skoolen.com/",
+  "featured": false,
+  "isCustomCode": false,
+  "order": 0,
+  "createdAt": "2026-09-26T17:47:02.021Z",
+  "updatedAt": "2026-09-26T17:47:02.021Z"
+ },
+ {
+  "_id": "6ab8049d44b124e1bdae277a",
+  "title": "Sreemangal Tea Leaf – Bangla WooCommerce Tea Shop with COD & bKash/Nagad",
+  "description": "A fully Bangla-language WooCommerce online tea shop built for Sreemangal Tea Leaf, a green tea & black tea brand from Choumohani, Madhabpur, Habiganj. Customers across Bangladesh can order premium tea with cash on delivery, bKash/Nagad, or directly through WhatsApp.\n\n1. Project Overview\nSreemangal Tea Leaf is a client project – a direct-to-consumer tea brand that sells green tea and black tea (100g to 2kg packs, combo offers) all over Bangladesh. The goal was a clean, fast, mobile-first store entirely in Bangla where a first-time visitor can order in under a minute without creating an account.\n\n2. Technical Stack\nCMS: WordPress on Hostinger\nTheme: Hello Elementor with custom child theme (custom CSS, Bangla typography, WooCommerce tweaks)\nPage Builder: Elementor Pro (Theme Builder for header, footer, product, archive, 404 and search templates)\nE-commerce: WooCommerce – BDT currency, Cash on Delivery + bKash/Nagad Send Money manual payment, flat-rate shipping, guest checkout\nForms: Fluent Forms (contact + order tracking form)\nEmail: FluentSMTP for order notifications\nSEO: Rank Math SEO – Bangla meta titles, Open Graph, schema\nExtras: floating WhatsApp order button, social links (Facebook, TikTok, Instagram, Threads)\n\n3. Key Features\nTwo-row professional navbar – top bar with phone/WhatsApp/social icons and shop address, main menu with cart\nProduct cards with both \"কার্টে যোগ\" (add to cart) and \"এখনই কিনুন\" (buy now → straight to checkout)\nSale badges with original vs current price, category & pack-size labels on every product\nCash on Delivery across Bangladesh with 2–4 day delivery messaging, delivery-charge and tea-making tips sections\nFAQ accordion (payment, delivery time, delivery charge, returns, which tea to choose)\nCheckout validation that rejects incomplete customer info\nLight leaf-green brand palette (#CFEBB4 / #2F7A22) with the brand's own logo used in header, footer and site icon\n100% responsive on phone, tablet and desktop\n\n4. My Contributions\nComplete design & development from a blank WordPress install to a launch-ready store\nFull Bangla content, product catalogue (8+ products, combos, offers) and category setup\nWooCommerce configuration – payments, shipping, guest checkout, order emails\nCustom home page redesign, brand colour system and logo integration\nSEO setup, social profile integration and performance tuning",
+  "category": "E-commerce",
+  "image": "https://res.cloudinary.com/domn2k79e/image/upload/v1790444693/sayed-safi-portfolio/dmyahsbdwqfropkl5t5b.jpg",
+  "tags": [
+   "WordPress",
+   "WooCommerce",
+   "Elementor Pro",
+   "Bangla E-commerce",
+   "Cash on Delivery",
+   "Rank Math SEO"
+  ],
+  "link": "https://sreemangaltealeaf.com/",
+  "featured": false,
+  "isCustomCode": false,
+  "order": 0,
+  "createdAt": "2026-09-26T17:45:01.163Z",
+  "updatedAt": "2026-09-26T17:45:01.163Z"
+ },
+ {
+  "_id": "69e7d57c62ae91f6a5e00849",
+  "title": "Gym Pro - Gym Management Offline Custom Software",
+  "description": "Gym Pro is a powerful and scalable gym management solution designed to streamline daily operations for fitness centers. Built with a modern full-stack architecture using React, Node.js, Express.js, and MongoDB, the system ensures fast performance, reliability, and a smooth user experience.\n\nThis software supports offline-first functionality, allowing gyms to manage their operations without constant internet access. Data is securely synchronized using Supabase and PostgreSQL when connectivity is available, ensuring consistency and backup.\n\nKey features include member registration and management, subscription tracking, attendance monitoring, payment handling, and admin dashboard analytics. The system also integrates secure authentication using NextAuth, providing role-based access control for admins and staff.\n\nGym Pro is ideal for small to medium-sized gyms looking for a customizable, efficient, and cost-effective digital solution to replace manual processes and improve business productivity.",
+  "category": "Custom Software",
+  "image": "https://res.cloudinary.com/domn2k79e/image/upload/v1776800990/sayed-safi-portfolio/m3abcc41c8yfdaqo8cqv.png",
+  "tags": [
+   "React",
+   "Node.js",
+   "MongoDB",
+   "Express.js",
+   "Supabase",
+   "Postgres",
+   "Next Auth"
+  ],
+  "link": "",
+  "featured": false,
+  "isCustomCode": true,
+  "order": 0,
+  "createdAt": "2026-04-21T19:52:28.806Z",
+  "updatedAt": "2026-04-21T19:52:28.806Z"
+ },
+ {
+  "_id": "69456d31aca4aecc1d0fbcec",
+  "title": "Finders - Art Lane Studio",
+  "description": "Creative portfolio and showcase website for an art studio with gallery management, project displays, and client interaction features. Built with modern design tools and custom code.",
+  "category": "Web / Creative",
+  "image": "https://res.cloudinary.com/domn2k79e/image/upload/v1765197679/Screenshot_2025-12-08_at_6.38.36_PM_gggajs.png",
+  "tags": [
+   "Next.js",
+   "React",
+   "Node.js",
+   "Express",
+   "MongoDB",
+   "Design Tools"
+  ],
+  "link": "https://finderscom.artlanestudio.com/",
+  "featured": false,
+  "isCustomCode": true,
+  "order": 1,
+  "createdAt": "2025-12-19T15:20:17.707Z",
+  "updatedAt": "2025-12-19T15:20:17.707Z"
+ },
+ {
+  "_id": "69456d31aca4aecc1d0fbcef",
+  "title": "PixelsBee",
+  "description": "Creative digital agency website with portfolio showcase, service offerings, and client case studies. Modern design with smooth animations and custom functionality.",
+  "category": "Web / Creative",
+  "image": "https://res.cloudinary.com/domn2k79e/image/upload/v1765198227/Screenshot_2025-12-08_at_6.50.13_PM_sluwjg.png",
+  "tags": [
+   "Next.js",
+   "React",
+   "Node.js",
+   "Express",
+   "MongoDB",
+   "Design Tools"
+  ],
+  "link": "https://pixelsbee.com/",
+  "featured": false,
+  "isCustomCode": true,
+  "order": 2,
+  "createdAt": "2025-12-19T15:20:17.874Z",
+  "updatedAt": "2025-12-19T15:20:17.874Z"
+ },
+ {
+  "_id": "69456d32aca4aecc1d0fbcf5",
+  "title": "GOBangla Academy",
+  "description": "Educational platform for learning Bangla language and culture. Features interactive lessons, progress tracking, community features, and certificate generation.",
+  "category": "Education / WordPress",
+  "image": "https://res.cloudinary.com/domn2k79e/image/upload/v1765197689/Screenshot_2025-12-08_at_6.37.20_PM_oud5hb.png",
+  "tags": [
+   "WordPress",
+   "PHP",
+   "LMS",
+   "Education"
+  ],
+  "link": "https://gobanglabnb.com/",
+  "featured": false,
+  "isCustomCode": false,
+  "order": 4,
+  "createdAt": "2025-12-19T15:20:18.831Z",
+  "updatedAt": "2025-12-19T15:20:18.831Z"
+ },
+ {
+  "_id": "69456d33aca4aecc1d0fbcf8",
+  "title": "Supreme Runners",
+  "description": "WordPress-based website for a running club with event management, member registration, blog features, and community engagement tools.",
+  "category": "WordPress / Business",
+  "image": "https://res.cloudinary.com/domn2k79e/image/upload/v1765197713/Screenshot_2025-12-08_at_6.38.01_PM_ftqblk.png",
+  "tags": [
+   "WordPress",
+   "PHP",
+   "Custom Theme",
+   "WooCommerce"
+  ],
+  "link": "https://runners.supremestore.org/",
+  "featured": false,
+  "isCustomCode": false,
+  "order": 5,
+  "createdAt": "2025-12-19T15:20:19.000Z",
+  "updatedAt": "2025-12-19T15:20:19.000Z"
+ },
+ {
+  "_id": "69456d33aca4aecc1d0fbcfb",
+  "title": "Ragib Rabeya Degree College",
+  "description": "Professional educational institution website with course information, admission system, faculty profiles, and student portal features.",
+  "category": "Education / WordPress",
+  "image": "https://res.cloudinary.com/domn2k79e/image/upload/v1765197699/Screenshot_2025-12-08_at_6.39.02_PM_ofyjrn.png",
+  "tags": [
+   "WordPress",
+   "PHP",
+   "Education",
+   "CMS"
+  ],
+  "link": "https://ragibrabeyadegreecollege.edu.bd/",
+  "featured": false,
+  "isCustomCode": false,
+  "order": 6,
+  "createdAt": "2025-12-19T15:20:19.176Z",
+  "updatedAt": "2025-12-19T15:20:19.176Z"
+ },
+ {
+  "_id": "69456d33aca4aecc1d0fbcfe",
+  "title": "Asad Snapper",
+  "description": "Professional business website showcasing services, portfolio, and client testimonials. Built with modern design principles and optimized for performance.",
+  "category": "WordPress / Business",
+  "image": "https://res.cloudinary.com/domn2k79e/image/upload/v1765197676/Screenshot_2025-12-08_at_6.39.34_PM_phzzvc.png",
+  "tags": [
+   "WordPress",
+   "PHP",
+   "Business",
+   "Portfolio"
+  ],
+  "link": "https://asadsnapper.com/",
+  "featured": false,
+  "isCustomCode": false,
+  "order": 7,
+  "createdAt": "2025-12-19T15:20:19.343Z",
+  "updatedAt": "2025-12-19T15:20:19.343Z"
+ },
+ {
+  "_id": "69456d33aca4aecc1d0fbd01",
+  "title": "Learn With GoBangla",
+  "description": "Educational WordPress site for Bangla language learning with course management, student dashboard, and interactive learning features.",
+  "category": "WordPress / Education",
+  "image": "https://res.cloudinary.com/domn2k79e/image/upload/v1765197678/Screenshot_2025-12-08_at_6.37.02_PM_vwn2tc.png",
+  "tags": [
+   "WordPress",
+   "LMS",
+   "Education",
+   "PHP"
+  ],
+  "link": "https://learnwithgobangla.com/",
+  "featured": false,
+  "isCustomCode": false,
+  "order": 8,
+  "createdAt": "2025-12-19T15:20:19.518Z",
+  "updatedAt": "2025-12-19T15:20:19.518Z"
+ }
+]

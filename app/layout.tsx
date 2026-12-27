@@ -1,211 +1,96 @@
-import type { Metadata } from 'next'
-import { Roboto, JetBrains_Mono } from 'next/font/google'
+import type { Metadata, Viewport } from 'next'
+import localFont from 'next/font/local'
+import './legacy.css'
 import './globals.css'
-import { ThemeProvider } from '@/components/ThemeProvider'
 import PageTracker from '@/components/PageTracker'
+import { ThemeProvider } from '@/components/ThemeProvider'
+import { profile, SITE_URL } from '@/lib/profile'
+import { siteGraph } from '@/lib/schema'
 
-const roboto = Roboto({
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '700'],
+/**
+ * One typeface for the whole site: Anek Bangla (Ek Type, SIL Open Font License).
+ * The Latin part carries every weight and width. The Bangla part is a lighter
+ * cut that is only downloaded on pages that contain Bangla text.
+ */
+const anek = localFont({
+  src: './fonts/anek-latin.woff2',
+  weight: '300 800',
   display: 'swap',
-  variable: '--font-roboto',
+  variable: '--font-anek',
+  adjustFontFallback: 'Arial',
+  declarations: [{ prop: 'font-stretch', value: '75% 125%' }],
 })
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
+const anekBangla = localFont({
+  src: './fonts/anek-bangla.woff2',
+  weight: '400 700',
   display: 'swap',
-  variable: '--font-jetbrains-mono',
+  variable: '--font-anek-bangla',
+  preload: false,
+  adjustFontFallback: false,
+  declarations: [
+    { prop: 'unicode-range', value: 'U+0951-0952, U+0964-0965, U+0980-09FE, U+1CD0-1CFA, U+200C-200D, U+25CC, U+A8F1' },
+  ],
 })
+
+const description =
+  'Full-stack web developer from Sylhet, Bangladesh. Online stores, business websites and custom software with Next.js, React, Node.js, MedusaJS, MongoDB and WordPress.'
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://sayedsafi.me'),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Sayed Safi - Full-Stack Web Developer | MERN Stack Expert | Bangladesh',
-    template: '%s | Sayed Safi - Full-Stack Web Developer',
+    default: 'Sayed Safi, full-stack web developer in Sylhet, Bangladesh',
+    template: '%s | Sayed Safi',
   },
-  description: 'Sayed Safi is a Full-Stack Web Developer from Bangladesh specializing in MERN Stack, Next.js, React, Node.js, MedusaJS, MongoDB, and WordPress. Currently working at Asad Snapper. Expert in building modern web applications, e-commerce solutions, and responsive websites. Based in Sylhet, Bangladesh.',
-  keywords: [
-    'Sayed Safi',
-    'sayedsafi',
-    'Sayed MD Safiuddin Safi',
-    'sayedsafi2000',
-    'Full-Stack Developer',
-    'Full-Stack Web Developer',
-    'MERN Stack Developer',
-    'MERN Stack',
-    'MedusaJS Developer',
-    'MedusaJS',
-    'Next.js Developer',
-    'React Developer',
-    'Node.js Developer',
-    'MongoDB Developer',
-    'WordPress Developer',
-    'E-commerce Developer',
-    'TypeScript Developer',
-    'Web Developer',
-    'Web Developer Bangladesh',
-    'Web Developer Sylhet',
-    'Freelance Web Developer',
-    'Portfolio Website',
-    'Web Development Services',
-    'Custom Website Development',
-    'E-commerce Solutions',
-    'Musafir Store',
-    'Asad Snapper',
-    'Metropolitan University Sylhet',
-    'Boteshwor Sylhet',
-    'Bangladesh Web Developer',
-    'Sylhet Web Developer',
-    'React.js Developer',
-    'Express.js Developer',
-    'MongoDB Expert',
-    'JavaScript Developer',
-    'Frontend Developer',
-    'Backend Developer',
-    'Full Stack Engineer',
-    'Software Developer Bangladesh',
-  ],
-  authors: [{ name: 'Sayed Safi', url: 'https://sayedsafi.me' }],
-  creator: 'Sayed Safi',
-  publisher: 'Sayed Safi',
-  formatDetection: {
-    email: false,
-    address: false,
-    telephone: false,
-  },
+  description,
+  authors: [{ name: profile.name, url: SITE_URL }],
+  creator: profile.name,
+  publisher: profile.name,
+  formatDetection: { email: false, address: false, telephone: false },
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://sayedsafi.me',
-    siteName: 'Sayed Safi - Portfolio',
-    title: 'Sayed Safi - Full-Stack Web Developer | MERN Stack Expert',
-    description: 'Full-Stack Web Developer from Bangladesh specializing in MERN Stack, Next.js, React, Node.js, MedusaJS, MongoDB, and WordPress. Expert in building modern web applications and e-commerce solutions.',
-    images: [
-      {
-        url: 'https://sayedsafi.me/opengraph-image',
-        width: 1200,
-        height: 630,
-        alt: 'Sayed Safi - Full-Stack Web Developer',
-      },
-    ],
+    siteName: profile.name,
   },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Sayed Safi - Full-Stack Web Developer | MERN Stack Expert',
-    description: 'Full-Stack Web Developer from Bangladesh. Expert in MERN Stack, Next.js, React, Node.js, MedusaJS, MongoDB, and WordPress.',
-    creator: '@sayedsafiii',
-    images: ['https://sayedsafi.me/opengraph-image'],
-  },
+  twitter: { card: 'summary_large_image', creator: profile.xHandle },
   robots: {
     index: true,
     follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-    },
+    googleBot: { index: true, follow: true, 'max-video-preview': -1, 'max-image-preview': 'large', 'max-snippet': -1 },
   },
-  alternates: {
-    canonical: 'https://sayedsafi.me',
-    languages: {
-      'en-US': 'https://sayedsafi.me',
-    },
-  },
-  category: 'Technology',
-  classification: 'Portfolio Website',
+  icons: { icon: '/logo-mark.png', apple: '/logo-mark.png' },
   other: {
     'geo.region': 'BD-60',
     'geo.placename': 'Sylhet',
     'geo.position': '24.8949;91.8687',
-    'ICBM': '24.8949, 91.8687',
+    ICBM: '24.8949, 91.8687',
   },
 }
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
-  // Import schemas
-  const { personSchema, websiteSchema, professionalServiceSchema, organizationSchema, faqSchema } = require('@/lib/schema')
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#dddce2' },
+    { media: '(prefers-color-scheme: dark)', color: '#231a11' },
+  ],
+}
 
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${roboto.variable} ${jetbrainsMono.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${anek.variable} ${anekBangla.variable}`}>
       <head>
-        {/* Essential Meta Tags */}
-        <meta charSet="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
-        {/* Explicit meta description to satisfy Lighthouse/SEO tools */}
-        <meta
-          name="description"
-          content="Sayed Safi is a Full-Stack Web Developer from Bangladesh specializing in MERN Stack, Next.js, React, Node.js, MedusaJS, MongoDB, and WordPress. Currently working at Asad Snapper. Expert in building modern web applications, e-commerce solutions, and responsive websites. Based in Sylhet, Bangladesh."
-        />
-        
-        {/* Canonical URL */}
-        <link rel="canonical" href="https://sayedsafi.me" />
-        
-        {/* Geo Tags */}
-        <meta name="geo.region" content="BD-60" />
-        <meta name="geo.placename" content="Sylhet, Bangladesh" />
-        <meta name="geo.position" content="24.8949;91.8687" />
-        <meta name="ICBM" content="24.8949, 91.8687" />
-        
-        {/* Additional SEO */}
-        <meta name="language" content="English" />
-        <meta name="revisit-after" content="7 days" />
-        <meta name="author" content="Sayed Safi" />
-        <meta name="email" content="sayedmdsafiuddin@gmail.com" />
-        
-        {/* Preconnect to external domains */}
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link rel="preconnect" href="https://backend.sayedsafi.me" crossOrigin="anonymous" />
-        <link rel="dns-prefetch" href="https://res.cloudinary.com" />
-        
-        {/* Structured Data - Person */}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
-        />
-        
-        {/* Structured Data - Website */}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
-        />
-        
-        {/* Structured Data - Professional Service */}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(professionalServiceSchema) }}
-        />
-        
-        {/* Structured Data - Organization */}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
-        />
-        
-        {/* Structured Data - FAQ */}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-        />
+        {/* Scroll scenes only change the layout when JavaScript can drive them. */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        <link rel="alternate" type="application/rss+xml" title="Sayed Safi blog" href="/feed.xml" />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteGraph) }} />
         <script src="https://analytics.ahrefs.com/analytics.js" data-key="K7uMqN9r0BicLjObVByuXA" async></script>
-        {/* RSS Feed Link */}
-        <link rel="alternate" type="application/rss+xml" title="Sayed Safi Blog RSS Feed" href="https://sayedsafi.me/feed.xml" />
-        
-        {/* Favicon */}
-        <link rel="icon" href="/logo.png" type="image/png" />
-        <link rel="apple-touch-icon" href="/logo.png" />
-        <link rel="shortcut icon" href="/logo.png" />
-
       </head>
-      <body className="font-sans antialiased">
-        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
+      <body>
+        <a href="#main" className="skip">
+          Skip to content
+        </a>
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
           <PageTracker />
           {children}
         </ThemeProvider>
@@ -213,4 +98,3 @@ export default function RootLayout({
     </html>
   )
 }
-

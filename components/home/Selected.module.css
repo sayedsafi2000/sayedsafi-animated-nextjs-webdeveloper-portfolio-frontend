@@ -1,0 +1,319 @@
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding: 0 var(--gut) 1.25rem;
+}
+
+.head h2 {
+  margin: 0;
+}
+
+.board {
+  --focus: var(--on);
+  background: var(--bg);
+  color: var(--on);
+  overflow: hidden;
+  overflow: clip;
+}
+
+.board h3,
+.board p,
+.board ul {
+  margin: 0;
+}
+
+.board h3 {
+  margin-left: -0.02em;
+}
+
+.what {
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.board ul {
+  padding: 0;
+  list-style: none;
+}
+
+.board li {
+  padding-block: 0.42em 0.36em;
+  border-top: 1px solid color-mix(in srgb, var(--on) 28%, transparent);
+  line-height: 1.3;
+}
+
+.stack {
+  line-height: 1.4;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+}
+
+.links a:not(:global(.btn)) {
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.shot img,
+.phone img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Phones and tablets: the boards simply follow each other. */
+@media (max-width: 1023.98px) {
+  .board {
+    padding: 2.25rem var(--gut) 0;
+  }
+
+  .board h3 {
+    font-size: clamp(3.3rem, 16.5vw, 7rem);
+  }
+
+  .what {
+    margin-top: 0.85rem !important;
+    font-size: clamp(1.35rem, 5.2vw, 1.8rem);
+  }
+
+  .board ul {
+    margin-top: 1.25rem;
+  }
+
+  .stack {
+    margin-top: 1rem !important;
+  }
+
+  .links {
+    margin-top: 1.25rem !important;
+  }
+
+  .shots {
+    position: relative;
+    margin-top: 2rem;
+  }
+
+  .shot {
+    width: calc(100% + var(--gut));
+  }
+
+  .phone {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 27%;
+    max-height: 88%;
+    overflow: hidden;
+    box-shadow: 0 0 0 5px var(--bg);
+  }
+
+  .gymPro .shot {
+    width: min(100%, 420px);
+  }
+}
+
+/* Computers: every board fills the window. */
+@media (min-width: 1024px) {
+  .board {
+    --w: min(1vw, 1.72svh);
+    position: relative;
+    height: max(calc(100svh - var(--header)), 600px);
+  }
+
+  .words {
+    position: absolute;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    width: calc(var(--w) * 31);
+  }
+
+  .board h3 {
+    font-size: calc(var(--w) * 9.6);
+  }
+
+  .what {
+    margin-top: calc(var(--w) * 1.3) !important;
+    font-size: max(1.3rem, calc(var(--w) * 2));
+  }
+
+  .board ul {
+    margin-top: calc(var(--w) * 1.6);
+  }
+
+  .stack {
+    margin-top: calc(var(--w) * 1.1) !important;
+  }
+
+  .links {
+    margin-top: calc(var(--w) * 1.8) !important;
+  }
+
+  .shots {
+    position: absolute;
+    inset: 0;
+  }
+
+  .shot,
+  .phone {
+    position: absolute;
+  }
+
+  /* Musafir Store: the shop runs off the right edge, the phone stands in front. */
+  .musafirStore .words {
+    left: var(--gut);
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .musafirStore .shot {
+    left: calc(var(--gut) + var(--w) * 40);
+    top: 7%;
+    width: max(calc(var(--w) * 74), 70vw);
+  }
+
+  .musafirStore .phone {
+    left: calc(var(--gut) + var(--w) * 34.5);
+    bottom: -9%;
+    width: calc(var(--w) * 16);
+    box-shadow: 0 0 0 calc(var(--w) * 0.55) var(--bg);
+  }
+
+  /* Pristine Press: name across the top, the site rises from the floor. */
+  .pristinePress .words {
+    inset: calc(var(--w) * 3) var(--gut) auto;
+    width: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) calc(var(--w) * 30);
+    column-gap: calc(var(--w) * 5);
+  }
+
+  .pristinePress h3 {
+    grid-row: 1;
+    grid-column: 1 / -1;
+    font-size: calc(var(--w) * 14.5);
+  }
+
+  .pristinePress .what,
+  .pristinePress ul,
+  .pristinePress .stack,
+  .pristinePress .links {
+    grid-column: 2;
+  }
+
+  .pristinePress .shot {
+    left: 0;
+    top: calc(var(--w) * 19.5);
+    width: calc(100% - var(--gut) * 2 - var(--w) * 35);
+  }
+
+  .pristinePress .phone {
+    right: calc(var(--gut) + var(--w) * 31.5);
+    bottom: calc(var(--w) * -4);
+    width: calc(var(--w) * 13.5);
+    box-shadow: 0 0 0 calc(var(--w) * 0.5) var(--bg);
+  }
+
+  /* Meiselman Registry: the photo takes the whole left side. */
+  .meiselmanRegistry .words {
+    right: var(--gut);
+    top: 50%;
+    width: calc(var(--w) * 33);
+    transform: translateY(-50%);
+  }
+
+  .meiselmanRegistry .shot {
+    inset: 0 calc(var(--gut) + var(--w) * 38) 0 0;
+  }
+
+  .meiselmanRegistry .shot img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 0;
+  }
+
+  .meiselmanRegistry .phone {
+    right: calc(var(--gut) + var(--w) * 35.5);
+    bottom: calc(var(--w) * -8);
+    width: calc(var(--w) * 14);
+    box-shadow: 0 0 0 calc(var(--w) * 0.5) var(--bg);
+  }
+
+  /* Gym Pro: a tall dashboard between the name and the facts. */
+  .gymPro .words {
+    inset: 0 var(--gut) 0;
+    width: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) calc(var(--w) * 27);
+    grid-template-rows: 1fr auto auto auto 1fr;
+    column-gap: 27rem;
+  }
+
+  .gymPro h3 {
+    grid-column: 1;
+    grid-row: 1 / -1;
+    align-self: center;
+    font-size: calc(var(--w) * 15);
+  }
+
+  .gymPro .what {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: end;
+  }
+
+  .gymPro ul,
+  .gymPro .stack,
+  .gymPro .links {
+    grid-column: 2;
+  }
+
+  .gymPro .links {
+    align-self: start;
+  }
+
+  .gymPro .shot {
+    top: 50%;
+    right: calc(var(--gut) + var(--w) * 27 + 1.5rem);
+    width: min(24rem, calc(var(--w) * 30));
+    transform: translateY(-50%);
+  }
+}
+
+/* The scene: one stage, and each board slides across the one before it. */
+@media (min-width: 1024px) and (min-aspect-ratio: 5 / 4) and (prefers-reduced-motion: no-preference) {
+  :global(.js) .scene {
+    height: calc(max(100svh - var(--header), 600px) + (var(--boards) - 1) * 105svh);
+  }
+
+  :global(.js) .stage {
+    position: sticky;
+    top: var(--header);
+    height: max(calc(100svh - var(--header)), 600px);
+    overflow: hidden;
+    overflow: clip;
+  }
+
+  :global(.js) .board {
+    position: absolute;
+    inset: 0;
+    height: auto;
+    will-change: transform;
+  }
+
+  :global(.js) .board:nth-child(even) {
+    transform: translateX(100%);
+  }
+
+  :global(.js) .board:nth-child(odd):not(:first-child) {
+    transform: translateX(-100%);
+  }
+}

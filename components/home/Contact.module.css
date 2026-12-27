@@ -1,0 +1,67 @@
+.section {
+  --focus: #fff;
+}
+
+.board {
+  display: grid;
+  gap: 2.75rem;
+  padding: clamp(3rem, 6vw, 6rem) var(--gut) clamp(3rem, 6vw, 5.5rem);
+  background: var(--board);
+  color: #fff;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(3.3rem, 15vw, 9rem);
+}
+
+.lead {
+  max-width: 24em;
+  margin: 1.25rem 0 0;
+  font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.65rem);
+  line-height: 1.35;
+}
+
+.direct {
+  display: grid;
+  gap: 1rem;
+  margin: 2rem 0 0;
+}
+
+.direct dt {
+  color: var(--on-board-soft);
+  font-size: 1rem;
+}
+
+.direct dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.direct a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  overflow-wrap: anywhere;
+}
+
+.social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+}
+
+@media (min-width: 960px) {
+  .board {
+    grid-template-columns: minmax(0, 56fr) minmax(0, 44fr);
+    gap: 5vw;
+  }
+
+  .title {
+    font-size: clamp(5rem, 8.4vw, 9rem);
+  }
+
+  .board form {
+    align-self: end;
+  }
+}
