@@ -1,0 +1,97 @@
+.closing {
+  --photo: min(76vw, 25rem);
+  position: relative;
+  overflow: hidden;
+  overflow: clip;
+  padding-top: 3rem;
+}
+
+.board {
+  --focus: #fff;
+  padding: 2.75rem var(--gut) calc(var(--photo) * 0.9);
+  background: var(--board);
+  color: var(--on-board);
+}
+
+.board h2,
+.board p {
+  margin: 0;
+}
+
+.board h2 {
+  max-width: 9em;
+  font-size: clamp(2.9rem, 13.4vw, 5.4rem);
+}
+
+.board p {
+  max-width: 24em;
+  margin-top: 1rem;
+  color: var(--on-board-soft);
+  font-size: 1.25rem;
+  line-height: 1.35;
+}
+
+.board .actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+  max-width: none;
+  margin-top: 1.5rem;
+  color: #fff;
+  font-size: 1.125rem;
+}
+
+.main {
+  background: #fff;
+  border-color: #fff;
+  color: #16203a;
+}
+
+.mail {
+  font-weight: 600;
+}
+
+.person {
+  position: absolute;
+  right: 50%;
+  bottom: 0;
+  width: var(--photo);
+  height: calc(var(--photo) * 0.84);
+  overflow: hidden;
+  overflow: clip;
+  pointer-events: none;
+  transform: translateX(50%);
+}
+
+.person img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Wider windows: Safi stands on the right and is a little taller than the board. */
+@media (min-width: 860px) {
+  .closing {
+    --photo: clamp(20rem, 30vw, 34rem);
+    padding-top: calc(var(--photo) * 0.17);
+  }
+
+  .board {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: calc(var(--photo) * 0.83);
+    padding: 2.5rem calc(var(--gut) * 1.4 + var(--photo)) 2.75rem var(--gut);
+  }
+
+  .board h2 {
+    font-size: clamp(3.6rem, 6.6vw, 7.5rem);
+  }
+
+  .person {
+    right: calc(var(--gut) * 1.2);
+    height: var(--photo);
+    transform: none;
+  }
+}

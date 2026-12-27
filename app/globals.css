@@ -209,6 +209,46 @@
   }
 }
 
+/* Big words to choose from: the skills on the home page and the project filter. */
+.pick {
+  min-height: 48px;
+  padding: 0.08em 0 0.02em;
+  border: 0;
+  background: none;
+  color: var(--ink-soft);
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  opacity: 0.8;
+  touch-action: manipulation;
+  transition: opacity 160ms ease;
+}
+
+.pick[aria-pressed='true'] {
+  color: var(--ink);
+  opacity: 1;
+  text-decoration: underline;
+  text-decoration-color: var(--board);
+  text-decoration-thickness: 0.09em;
+  text-decoration-skip-ink: none;
+  text-underline-offset: 0.11em;
+}
+
+.dark .pick[aria-pressed='true'] {
+  text-decoration-color: #4d86c9;
+}
+
+.pick:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pick:not(:disabled):hover {
+    opacity: 1;
+  }
+}
+
 /* The dimmer: only the theme switch uses it. */
 ::view-transition-old(root),
 ::view-transition-new(root) {

@@ -1,0 +1,338 @@
+/* The project's own board: its colour, its name as large as it fits, its screens. */
+.board {
+  --focus: var(--on);
+  position: relative;
+  padding: 0.75rem var(--gut) 0;
+  background: linear-gradient(var(--bg), var(--bg)) top / 100% calc(100% - var(--hang, 0px)) no-repeat;
+  color: var(--on);
+  overflow: hidden;
+  overflow: clip;
+}
+
+.board h1,
+.board p {
+  margin: 0;
+}
+
+.back {
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.board h1 {
+  --cap: 27vw;
+  margin-left: -0.02em;
+  font-size: min(var(--cap), calc(88vw / (var(--chars) * 0.375)));
+}
+
+.board .two {
+  --cap: 20vw;
+}
+
+.what {
+  font-weight: 500;
+  font-size: clamp(1.35rem, 5.2vw, 1.8rem);
+  line-height: 1.2;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+}
+
+.links a:not(:global(.btn)) {
+  font-weight: 600;
+}
+
+.demo {
+  max-width: 26em;
+  line-height: 1.35;
+}
+
+.shot img,
+.phone img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.body {
+  display: grid;
+  gap: 2.5rem;
+  padding: clamp(3rem, 6vw, 6rem) var(--gut) var(--section);
+}
+
+.story p {
+  max-width: 30em;
+  margin: 0;
+  font-size: clamp(1.4rem, 1.15rem + 1vw, 2.05rem);
+  font-stretch: 92%;
+  line-height: 1.28;
+}
+
+.story p + p {
+  margin-top: 0.7em;
+}
+
+.story dl {
+  display: grid;
+  gap: 0.9rem;
+  max-width: 34rem;
+  margin: 2.25rem 0 0;
+}
+
+.story dl div {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr;
+}
+
+.story dt {
+  color: var(--ink-soft);
+}
+
+.story dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.story dl + a {
+  margin-top: 1.5rem;
+}
+
+.lists {
+  display: grid;
+  gap: 2.5rem;
+  align-content: start;
+}
+
+.lists h2 {
+  margin: 0 0 0.6rem;
+  font-size: 1.5rem;
+  font-stretch: 88%;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.lists ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lists li {
+  padding-block: 0.7em 0.62em;
+  border-top: 1px solid var(--line);
+  line-height: 1.35;
+}
+
+/* The next board waits at the edge. */
+.next {
+  --focus: var(--on);
+  position: relative;
+  display: block;
+  height: clamp(11rem, 24vw, 22rem);
+  background: var(--bg);
+  color: var(--on);
+  overflow: hidden;
+  overflow: clip;
+  text-decoration: none;
+}
+
+.next:focus-visible {
+  outline-offset: -8px;
+}
+
+.nextWords {
+  position: absolute;
+  z-index: 1;
+  left: var(--gut);
+  top: 50%;
+  width: 50%;
+  font-weight: 500;
+  transform: translateY(-50%);
+}
+
+.nextWords b {
+  display: block;
+  margin-top: 0.12em;
+  font-size: clamp(2.3rem, 6.6vw, 7rem);
+}
+
+.nextShot {
+  position: absolute;
+  right: 0;
+  top: 14%;
+  width: 46%;
+  height: 100%;
+}
+
+.nextShot img {
+  object-fit: cover;
+  object-position: 0 0;
+  transition: transform 260ms var(--ease-out);
+}
+
+@media (max-width: 1023.98px) {
+  .what {
+    margin-top: 0.85rem !important;
+  }
+
+  .links {
+    margin-top: 1.25rem !important;
+  }
+
+  .demo {
+    margin-top: 1rem !important;
+  }
+
+  .shots {
+    position: relative;
+    margin-top: 2rem;
+  }
+
+  .shot {
+    width: calc(100% + var(--gut));
+  }
+
+  .phone {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 27%;
+    max-height: 88%;
+    overflow: hidden;
+    box-shadow: 0 0 0 5px var(--bg);
+  }
+
+  .small .shot {
+    width: min(100%, 22rem);
+  }
+}
+
+/* Computers: words on the left, the screen runs off the right edge and hangs a little lower than the board. */
+@media (min-width: 1024px) {
+  .board {
+    --hang: 4.5vw;
+    display: grid;
+    grid-template-columns: 24vw minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    column-gap: 5.5vw;
+    padding-top: 1rem;
+  }
+
+  .back,
+  .board h1 {
+    grid-column: 1 / -1;
+  }
+
+  .back {
+    justify-self: start;
+  }
+
+  .board h1 {
+    --cap: min(15.5vw, 27svh);
+    margin-top: 0.02em;
+  }
+
+  .board .two {
+    --cap: min(10.6vw, 18.5svh);
+  }
+
+  .words {
+    padding-bottom: calc(var(--hang) + 3.5vw);
+    margin-top: 2.2vw;
+  }
+
+  .what {
+    font-size: clamp(1.4rem, 2vw, 2.4rem);
+  }
+
+  .links {
+    margin-top: 1.75rem !important;
+  }
+
+  .demo {
+    margin-top: 1.5rem !important;
+  }
+
+  .shots {
+    position: relative;
+    margin-top: 2.2vw;
+    margin-right: calc(var(--gut) * -1);
+  }
+
+  .phone {
+    position: absolute;
+    left: -4.2vw;
+    bottom: 0;
+    width: 15.5vw;
+    max-height: 82%;
+    overflow: hidden;
+    box-shadow: 0 0 0 0.55vw var(--bg);
+  }
+
+  /* A small, tall screenshot stands beside the name instead of under it. */
+  .small {
+    --hang: 3rem;
+    grid-template-columns: minmax(0, 1fr) 25rem;
+  }
+
+  .small .back,
+  .small h1,
+  .small .words {
+    grid-column: 1;
+  }
+
+  .small h1 {
+    --cap: min(21vw, 38svh);
+    margin-top: 3vw;
+  }
+
+  .small .what {
+    max-width: 17em;
+    font-size: clamp(1.6rem, 2.7vw, 3.2rem);
+  }
+
+  .small .shots {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    margin: 1.75rem 0 0;
+  }
+
+  .body {
+    grid-template-columns: minmax(0, 52fr) minmax(0, 40fr);
+    column-gap: 8vw;
+  }
+}
+
+/* One push along the rail when the page opens, in plain CSS. */
+@media (prefers-reduced-motion: no-preference) {
+  .shot {
+    animation: push 900ms var(--ease-out) backwards;
+  }
+
+  .phone {
+    animation: push 900ms 60ms var(--ease-out) backwards;
+  }
+}
+
+@keyframes push {
+  from {
+    transform: translateX(16vw);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .links a:not(:global(.btn)):hover,
+  .back:hover {
+    text-decoration-thickness: 0.14em;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .next:hover .nextShot img {
+    transform: translateX(-14px);
+  }
+}

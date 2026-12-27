@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import Safi from '@/components/Safi'
 import Shot from '@/components/Shot'
 import type { Project } from '@/lib/content'
 import { profile, whatsappLink } from '@/lib/profile'
@@ -12,8 +13,6 @@ const onTheRail: { slug: string; view: 'wide' | 'phone' }[] = [
   { slug: 'pristine-press', view: 'phone' },
   { slug: 'cbecbd', view: 'wide' },
 ]
-
-const photoSizes = '(min-width: 1024px) 46vw, (min-width: 524px) 544px, 104vw'
 
 export default function Hero({ projects }: { projects: Project[] }) {
   const boards = onTheRail.flatMap(({ slug, view }) => {
@@ -77,24 +76,7 @@ export default function Hero({ projects }: { projects: Project[] }) {
         </div>
 
         <div className={s.person}>
-          {/* Encoded by hand: the image optimiser makes this cutout five times heavier. */}
-          <picture>
-            <source
-              type="image/avif"
-              srcSet={[420, 640, 860, 1200, 1600].map((w) => `/photo/safi-podium-${w}.avif ${w}w`).join(', ')}
-              sizes={photoSizes}
-            />
-            <img
-              src="/photo/safi-podium-860.webp"
-              srcSet="/photo/safi-podium-860.webp 860w, /photo/safi-podium-1600.webp 1600w"
-              sizes={photoSizes}
-              alt="Sayed Safi in a checked shirt, smiling behind a laptop on a wooden podium"
-              width={1600}
-              height={1846}
-              fetchPriority="high"
-              decoding="async"
-            />
-          </picture>
+          <Safi sizes="(min-width: 1024px) 46vw, (min-width: 524px) 544px, 104vw" first />
         </div>
       </div>
     </section>

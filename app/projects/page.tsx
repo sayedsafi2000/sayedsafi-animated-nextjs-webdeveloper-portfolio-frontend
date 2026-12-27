@@ -1,57 +1,56 @@
-'use client'
-
-import { useEffect, useState } from 'react'
-import { motion } from 'framer-motion'
-import Header from '@/components/Header'
-import StructuredData from '@/components/StructuredData'
-import ScrollProgress from '@/components/ScrollProgress'
-import SmoothScroll from '@/components/SmoothScroll'
-import LoadingScreen from '@/components/LoadingScreen'
-import ProjectsPage from '@/components/ProjectsPage'
+import type { Metadata } from 'next'
 import Footer from '@/components/Footer'
-import FloatingElements from '@/components/FloatingElements'
+import Header from '@/components/Header'
+import JsonLd from '@/components/JsonLd'
+import LoadMotion from '@/components/motion/LoadMotion'
+import Wall from '@/components/projects/Wall'
+import Closing from '@/components/site/Closing'
+import { getProjects } from '@/lib/content'
+import { projectHref } from '@/lib/links'
+import { pageMeta } from '@/lib/meta'
+import { breadcrumbs, projectList } from '@/lib/schema'
+import s from './projects.module.css'
 
-export default function Projects() {
-  const [isInitialLoad, setIsInitialLoad] = useState(true)
+export const revalidate = 3600
 
-  useEffect(() => {
-    if (typeof window !== 'undefined') {
-      const hasVisited = sessionStorage.getItem('hasVisited')
-      if (hasVisited) {
-        setIsInitialLoad(false)
-        return
-      }
-      sessionStorage.setItem('hasVisited', 'true')
-      
-      const timer = setTimeout(() => {
-        setIsInitialLoad(false)
-      }, 800)
-      return () => clearTimeout(timer)
-    }
-  }, [])
+export const metadata: Metadata = pageMeta({
+  title: 'Projects: online stores, websites and software',
+  description:
+    'Every project by Sayed Safi with screenshots: Musafir Store, Pristine Press, Meiselman Registry, Gym Pro and more, built with WordPress, Next.js, React and Node.js.',
+  path: '/projects',
+})
+
+export default async function ProjectsPage() {
+  const projects = await getProjects()
+  const items = projects.map((p) => ({
+    slug: p.slug,
+    href: projectHref(p),
+    name: p.name,
+    what: p.study.what,
+    demo: p.demo,
+    kind: p.kind,
+    wordpress: !p.isCustomCode,
+    shot: p.shot,
+    phone: p.phone,
+  }))
 
   return (
     <>
-      {isInitialLoad && <LoadingScreen />}
-      <motion.main
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ 
-          duration: 0.5,
-          ease: [0.25, 0.46, 0.45, 0.94]
-        }}
-        style={{ willChange: 'opacity' }}
-        className="min-h-screen bg-white dark:bg-gray-900 transition-colors duration-500 relative"
-      >
-        <StructuredData />
-        <ScrollProgress />
-        <SmoothScroll />
-        <FloatingElements />
-        <Header />
-        <ProjectsPage />
-        <Footer />
-      </motion.main>
+      <Header />
+      <main id="main">
+        <div className={s.intro}>
+          <h1 className="heading">Projects</h1>
+          <p>
+            Online stores, websites, learning platforms and software I have built. Template builds are marked as demos.
+          </p>
+        </div>
+        <Wall items={items} />
+        <Closing title="Have a project in mind?" />
+      </main>
+      <Footer />
+      <LoadMotion scene="wall" />
+      <JsonLd data={projectList(projects.map((p) => ({ name: p.name, path: projectHref(p) })))} />
+      <JsonLd data={breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Projects', path: '/projects' }])} />
     </>
   )
 }
-

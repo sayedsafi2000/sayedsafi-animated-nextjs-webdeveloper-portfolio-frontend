@@ -55,7 +55,7 @@ export default function Skills({
       <ul className={`${s.names} lettering`}>
         {skills.map((item, i) => (
           <li key={item.name}>
-            <button type="button" aria-pressed={i === active} onClick={() => pick(i)}>
+            <button type="button" className="pick" aria-pressed={i === active} onClick={() => pick(i)}>
               {item.name}
             </button>
           </li>

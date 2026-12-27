@@ -1,8 +1,10 @@
+import type { Kind } from '@/data/kinds'
 import { projectNotes, type ProjectNote } from '@/data/projects'
 import savedPosts from '@/data/snapshot/posts.json'
 import savedProjects from '@/data/snapshot/projects.json'
 import savedServices from '@/data/snapshot/services.json'
-import type { ApiPost, ApiProject, ApiService, Picture } from '@/lib/types'
+import { studyOf } from '@/lib/study'
+import type { ApiPost, ApiProject, ApiService, CaseStudy, Picture } from '@/lib/types'
 
 /**
  * Server-side content. Pages are built from the backend and refreshed every
@@ -30,7 +32,9 @@ async function read<T>(path: string, pick: (body: any) => T | undefined, saved: 
 export type Project = ApiProject & {
   slug: string
   name: string
+  kind: Kind
   demo: boolean
+  study: CaseStudy
   shot: Picture
   phone?: Picture
   board: string
@@ -45,13 +49,24 @@ const slugify = (text: string) =>
 
 const shortName = (title: string) => title.split(/\s+[–—-]\s+/)[0].trim()
 
+function kindOf(p: ApiProject): Kind {
+  const text = `${p.category ?? ''} ${p.title}`.toLowerCase()
+  if (/commerce|store|shop/.test(text)) return 'stores'
+  if (/education|academy|school|college|learn/.test(text)) return 'education'
+  if (/software|app\b/.test(text)) return 'software'
+  return 'business'
+}
+
 function withNote(p: ApiProject): Project {
+  const study = studyOf(p)
   const note: ProjectNote | undefined = projectNotes[p._id]
-  if (note) return { ...p, ...note, demo: Boolean(note.demo) }
+  if (note) return { ...p, ...note, study, demo: Boolean(note.demo), link: note.noLink ? undefined : p.link }
   const name = shortName(p.title)
   return {
     ...p,
     name,
+    study,
+    kind: kindOf(p),
     slug: slugify(name) || p._id,
     demo: /\b(demo|template)\b/i.test(p.description.slice(0, 400)),
     shot: { src: p.image || '/logo.png', width: 1600, height: 1000 },

@@ -5,6 +5,8 @@ import { useEffect, useState } from 'react'
 
 const scenes = {
   home: dynamic(() => import('./HomeMotion'), { ssr: false }),
+  wall: dynamic(() => import('./WallMotion'), { ssr: false }),
+  project: dynamic(() => import('./ProjectMotion'), { ssr: false }),
 }
 
 /**

@@ -49,3 +49,26 @@ export const breadcrumbs = (trail: { name: string; path: string }[]) => ({
     item: `${SITE_URL}${step.path}`,
   })),
 })
+
+export const projectList = (items: { name: string; path: string }[]) => ({
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: `Projects by ${profile.name}`,
+  itemListElement: items.map((item, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: item.name,
+    url: `${SITE_URL}${item.path}`,
+  })),
+})
+
+export const projectWork = (p: { name: string; what: string; path: string; image: string; link?: string }) => ({
+  '@context': 'https://schema.org',
+  '@type': 'CreativeWork',
+  name: p.name,
+  description: p.what,
+  url: `${SITE_URL}${p.path}`,
+  image: p.image.startsWith('/') ? `${SITE_URL}${p.image}` : p.image,
+  creator: { '@id': personId },
+  ...(p.link && { sameAs: p.link }),
+})
