@@ -108,6 +108,7 @@
   .name {
     margin-left: -0.03em;
     font-size: min(27.4vw, 13rem);
+    white-space: nowrap;
   }
 
   .role {

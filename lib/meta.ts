@@ -31,5 +31,11 @@ export const pageMeta = ({ title, description, path, image, type = 'website' }: 
     type,
     images: [image],
   },
-  twitter: { card: 'summary_large_image', title: `${title} | ${profile.name}`, description, images: [image] },
+  twitter: {
+    card: 'summary_large_image',
+    creator: profile.xHandle,
+    title: `${title} | ${profile.name}`,
+    description,
+    images: [image],
+  },
 })

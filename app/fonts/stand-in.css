@@ -1,0 +1,116 @@
+/*
+  Until the typeface arrives, text stands in Arial (Roboto on Android), scaled so
+  that every cut is as wide as the same cut of Anek Bangla. Lines break in the same
+  places, and nothing jumps when the real letters come in. `size-adjust` is the
+  width measured with the site's own words; the overrides keep the baseline.
+*/
+@font-face {
+  font-family: 'Anek stand-in';
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Roboto Bold'), local('Roboto-Bold');
+  font-weight: 600 800;
+  font-stretch: 75% 77%;
+  size-adjust: 67.4%;
+  ascent-override: 185.5%;
+  descent-override: 91.4%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Anek stand-in';
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Roboto Bold'), local('Roboto-Bold');
+  font-weight: 600 800;
+  font-stretch: 78% 81%;
+  size-adjust: 70%;
+  ascent-override: 178.6%;
+  descent-override: 88%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Anek stand-in';
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Roboto Bold'), local('Roboto-Bold');
+  font-weight: 600 800;
+  font-stretch: 82% 83%;
+  size-adjust: 71.7%;
+  ascent-override: 174.3%;
+  descent-override: 85.9%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Anek stand-in';
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Roboto Bold'), local('Roboto-Bold');
+  font-weight: 600 800;
+  font-stretch: 84% 87%;
+  size-adjust: 74.5%;
+  ascent-override: 167.8%;
+  descent-override: 82.7%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Anek stand-in';
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Roboto Bold'), local('Roboto-Bold');
+  font-weight: 600 800;
+  font-stretch: 88% 95%;
+  size-adjust: 77%;
+  ascent-override: 162.3%;
+  descent-override: 80%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Anek stand-in';
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Roboto Bold'), local('Roboto-Bold');
+  font-weight: 600 800;
+  font-stretch: 96% 125%;
+  size-adjust: 89%;
+  ascent-override: 140.4%;
+  descent-override: 69.2%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Anek stand-in';
+  src: local('Arial'), local('ArialMT'), local('Roboto'), local('Roboto-Regular');
+  font-weight: 300 599;
+  font-stretch: 75% 87%;
+  size-adjust: 70.2%;
+  ascent-override: 178.1%;
+  descent-override: 87.7%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Anek stand-in';
+  src: local('Arial'), local('ArialMT'), local('Roboto'), local('Roboto-Regular');
+  font-weight: 300 599;
+  font-stretch: 88% 91%;
+  size-adjust: 81%;
+  ascent-override: 154.3%;
+  descent-override: 76%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Anek stand-in';
+  src: local('Arial'), local('ArialMT'), local('Roboto'), local('Roboto-Regular');
+  font-weight: 300 599;
+  font-stretch: 92% 95%;
+  size-adjust: 83%;
+  ascent-override: 150.6%;
+  descent-override: 74.2%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Anek stand-in';
+  src: local('Arial'), local('ArialMT'), local('Roboto'), local('Roboto-Regular');
+  font-weight: 300 599;
+  font-stretch: 96% 110%;
+  size-adjust: 92%;
+  ascent-override: 135.9%;
+  descent-override: 67%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Anek stand-in';
+  src: local('Arial'), local('ArialMT'), local('Roboto'), local('Roboto-Regular');
+  font-weight: 300 599;
+  font-stretch: 111% 125%;
+  size-adjust: 113.2%;
+  ascent-override: 110.4%;
+  descent-override: 54.4%;
+  line-gap-override: 0%;
+}

@@ -18,7 +18,10 @@ export const siteGraph = {
       jobTitle: profile.jobTitle,
       email: `mailto:${profile.email}`,
       worksFor: { '@type': 'Organization', name: 'Asad Snapper' },
-      alumniOf: { '@type': 'CollegeOrUniversity', name: 'Metropolitan University, Sylhet' },
+      alumniOf: ['Metropolitan University, Sylhet', 'Moulvibazar Polytechnic Institute'].map((name) => ({
+        '@type': 'CollegeOrUniversity',
+        name,
+      })),
       address: {
         '@type': 'PostalAddress',
         streetAddress: 'Boteshwor',

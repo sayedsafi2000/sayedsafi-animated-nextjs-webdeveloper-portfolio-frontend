@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import localFont from 'next/font/local'
+import './fonts/stand-in.css'
 import './globals.css'
 import Footer from '@/components/Footer'
 import Header from '@/components/Header'
@@ -21,7 +22,7 @@ const anek = localFont({
   weight: '300 800',
   display: 'swap',
   variable: '--font-anek',
-  adjustFontFallback: 'Arial',
+  adjustFontFallback: false, // see fonts/stand-in.css
   declarations: [{ prop: 'font-stretch', value: '75% 125%' }],
 })
 
