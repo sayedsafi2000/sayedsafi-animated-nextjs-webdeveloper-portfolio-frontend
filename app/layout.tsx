@@ -9,6 +9,7 @@ import { home } from '@/lib/meta'
 import { profile, SITE_URL } from '@/lib/profile'
 import { siteGraph } from '@/lib/schema'
 import { shareImages } from '@/lib/share'
+import { wall } from '@/lib/theme'
 
 /**
  * One typeface for the whole site: Anek Bangla (Ek Type, SIL Open Font License).
@@ -58,10 +59,6 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#dddce2' },
-    { media: '(prefers-color-scheme: dark)', color: '#231a11' },
-  ],
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -70,6 +67,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         {/* Scroll scenes only change the layout when JavaScript can drive them. */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        {/* Written here and not in `viewport`, so that a new page does not undo what the theme switch sets. */}
+        <meta name="theme-color" media="(prefers-color-scheme: light)" content={wall.light} />
+        <meta name="theme-color" media="(prefers-color-scheme: dark)" content={wall.dark} />
         <link rel="alternate" type="application/rss+xml" title="Sayed Safi blog" href="/feed.xml" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteGraph) }} />
         <script src="https://analytics.ahrefs.com/analytics.js" data-key="K7uMqN9r0BicLjObVByuXA" async></script>

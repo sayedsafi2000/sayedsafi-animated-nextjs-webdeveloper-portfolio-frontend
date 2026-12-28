@@ -43,7 +43,7 @@ export default function Header() {
 
   return (
     <header className={s.header}>
-      <Link href="/" className={s.brand}>
+      <Link href="/" className={s.brand} translate="no">
         <Image src="/logo-mark-96.webp" alt="" width={40} height={40} className={s.mark} unoptimized />
         <span>{profile.name}</span>
       </Link>

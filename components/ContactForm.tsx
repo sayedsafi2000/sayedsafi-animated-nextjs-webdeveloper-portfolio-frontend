@@ -8,6 +8,9 @@ import s from './ContactForm.module.css'
 type Field = 'name' | 'email' | 'message'
 type Errors = Partial<Record<Field, string>>
 
+/** What was typed so far. It survives a look at another page and is gone after a reload. */
+const draft: Record<Field, string> = { name: '', email: '', message: '' }
+
 const check = (values: Record<Field, string>): Errors => {
   const errors: Errors = {}
   if (values.name.trim().length < 2) errors.name = 'Write your name, at least 2 letters.'
@@ -51,7 +54,11 @@ export default function ContactForm() {
         }),
       })
       if (!res.ok) throw new Error(String(res.status))
-      form.current?.reset()
+      for (const name of Object.keys(draft) as Field[]) {
+        draft[name] = ''
+        const input = form.current?.elements.namedItem(name) as HTMLInputElement | null
+        if (input) input.value = ''
+      }
       setState('sent')
     } catch {
       setState('failed')
@@ -67,9 +74,11 @@ export default function ContactForm() {
           id={`contact-${name}`}
           name={name}
           required
+          defaultValue={draft[name]}
           aria-invalid={errors[name] ? true : undefined}
           aria-describedby={errors[name] ? `contact-${name}-error` : undefined}
-          onInput={() => {
+          onInput={(e: FormEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+            draft[name] = e.currentTarget.value
             if (errors[name]) setErrors((old) => ({ ...old, [name]: undefined }))
             if (state === 'sent' || state === 'failed') setState('idle')
           }}

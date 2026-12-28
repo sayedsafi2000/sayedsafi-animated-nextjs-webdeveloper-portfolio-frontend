@@ -16,7 +16,9 @@ export default function Footer() {
     <footer className={s.footer}>
       <div className={s.inner}>
         <div className={s.who}>
-          <p className={`${s.name} lettering`}>{profile.name}</p>
+          <p className={`${s.name} lettering`} translate="no">
+            {profile.name}
+          </p>
           <p>
             {profile.role} in {profile.city}, {profile.country}.
           </p>

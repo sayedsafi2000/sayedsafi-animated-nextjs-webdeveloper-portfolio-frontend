@@ -192,7 +192,7 @@ export const projectNotes: Record<string, ProjectNote> = {
     kind: 'stores',
     demo: true,
     shot: { src: '/work/ghorer-achar.webp', width: 927, height: 630, widths: [480, 800] },
-    board: '#d1490f',
+    board: '#c2410c',
     on: '#fff4ec',
   },
   '6ab8051644b124e1bdae2790': {

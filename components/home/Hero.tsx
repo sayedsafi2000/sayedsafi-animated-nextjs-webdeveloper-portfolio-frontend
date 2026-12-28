@@ -27,7 +27,9 @@ export default function Hero({ projects }: { projects: Project[] }) {
         <div className={s.rail} data-rail>
           <div className={s.nameBoard}>
             <h1 id="hero-name">
-              <span className={`${s.name} lettering`}>{profile.name}</span>{' '}
+              <span className={`${s.name} lettering`} translate="no">
+                {profile.name}
+              </span>{' '}
               <span className={s.role}>{profile.role}</span>
             </h1>
             <p className={s.place}>

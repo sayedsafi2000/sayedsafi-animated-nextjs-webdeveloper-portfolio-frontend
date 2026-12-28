@@ -29,7 +29,9 @@ export default function Selected({ projects, total }: { projects: Project[]; tot
                 data-board
               >
                 <div className={s.words}>
-                  <h3 className="lettering">{p.name}</h3>
+                  <h3 className="lettering" translate="no">
+                    {p.name}
+                  </h3>
                   <p className={s.what}>{what}</p>
                   <ul>
                     {(has.length ? has : did).slice(0, 3).map((line) => (

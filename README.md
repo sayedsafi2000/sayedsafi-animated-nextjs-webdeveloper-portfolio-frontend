@@ -1,126 +1,55 @@
-# Sayed Safi - Portfolio Website
+# Sayed Safi, portfolio website
 
-A fully animated, modern portfolio website built with Next.js, TypeScript, Tailwind CSS, and Framer Motion.
+The code behind [sayedsafi.me](https://www.sayedsafi.me), the portfolio of Sayed Safi, full-stack web developer in Sylhet, Bangladesh.
 
-## Features
+It is a Next.js site with the pages Home, About, Projects, Services, Blog and Contact. Projects, blog posts, services, comments and ads come from a separate backend. Everything else is in this repository.
 
-- ✨ **Fully Animated** - Advanced animations with Framer Motion
-- 🎆 **Particle Effects** - Interactive particle background using TSParticles
-- 🌓 **Dark/Light Mode** - Seamless theme switching
-- 📱 **100% Responsive** - Perfect on all devices
-- 🎨 **Modern UI/UX** - Beautiful and intuitive design
-- ⚡ **Fast & Optimized** - Next.js 14 with performance optimizations
-- 🎯 **Smooth Scroll** - Parallax and scroll-triggered animations
-- 💫 **Interactive Elements** - Hover effects, 3D transforms, and more
-- 🖼️ **Hero Image** - Customizable hero section with image support
-- 📊 **Animated Stats** - Dynamic statistics and skill bars
-- 🎭 **Loading Screen** - Elegant loading animation
-
-## Tech Stack
-
-- **Next.js 14** - React framework with App Router
-- **TypeScript** - Type safety
-- **Tailwind CSS** - Utility-first CSS
-- **Framer Motion** - Advanced animations
-- **TSParticles** - Particle effects library
-- **next-themes** - Dark mode support
-- **Lucide React** - Beautiful icons
-- **React Intersection Observer** - Scroll animations
-
-## Getting Started
-
-### Installation
+## Run it
 
 ```bash
 npm install
-# or
-yarn install
-# or
-pnpm install
-```
-
-### Development
-
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-### Build
-
-```bash
+npm run dev      # http://localhost:3000
+npm run lint
 npm run build
-# or
-yarn build
-# or
-pnpm build
+npm start        # serves the build
 ```
 
-### Start Production Server
+The public content loads without any settings. Visitor tracking needs one, described in [ENV_SETUP.md](ENV_SETUP.md). The backend accepts comments and contact messages only from the live address, so those two do not work on localhost.
 
-```bash
-npm start
-# or
-yarn start
-# or
-pnpm start
-```
+## Where to change things
 
-## Project Structure
+| To change | Open |
+| --- | --- |
+| Name, contact details, jobs, education, skills, numbers, common questions | `lib/profile.ts` |
+| The WhatsApp or CV button | `lib/profile.ts`: fill in `whatsapp` or `cv` and the button appears |
+| Client reviews | `data/testimonials.ts`: `confirmed: true` shows a review on the services page |
+| Projects, blog posts, the smaller services, ads | the admin of the backend |
+| The text of a project page | `data/case-studies.ts` |
+| A project's address, screenshots, colours, or its "Demo" mark | `data/projects.ts` |
+| The four large projects on the home page | `selectedSlugs` at the end of `data/projects.ts` |
+| Colours, type and spacing | `app/globals.css` |
 
-```
-├── app/
-│   ├── layout.tsx       # Root layout
-│   ├── page.tsx         # Home page
-│   └── globals.css      # Global styles
-├── components/
-│   ├── Header.tsx       # Navigation header
-│   ├── Hero.tsx         # Hero section
-│   ├── About.tsx        # About section
-│   ├── Projects.tsx     # Projects section
-│   ├── Experience.tsx   # Experience & Education
-│   ├── Services.tsx     # Services section
-│   ├── Contact.tsx      # Contact form
-│   ├── Footer.tsx       # Footer
-│   └── ThemeProvider.tsx # Theme provider
-└── ...
-```
+Changes made in the admin show up on the site within about an hour.
 
-## Customization
+### A new project
 
-### Adding Your Hero Image
+A project that is added in the admin gets its page on its own, with the text and the picture from the admin. To give it the full treatment:
 
-1. Place your image in the `public` folder (e.g., `public/hero-image.jpg`)
-2. Open `components/Hero.tsx`
-3. Uncomment the Image import and component
-4. Update the src path to your image
+1. Save a screenshot, 1920 pixels wide, as `public/work/<name>.webp`, with smaller copies beside it: `<name>-480.avif`, `-800.avif`, `-1200.avif` and `-1920.avif`. A phone screenshot is optional: `<name>-phone.webp`, with `-phone-320.avif` and `-phone-640.avif`.
+2. Make a share image, 1200 by 630 pixels: `public/share/projects/<name>.jpg`.
+3. Add the project to `data/projects.ts` and its text to `data/case-studies.ts`.
 
-See `public/hero-image-placeholder.md` for detailed instructions.
+A new blog post needs nothing. It shows its own picture when somebody shares the link, unless there is a `public/share/blog/<address>.jpg` and its title stands in `data/share.json`.
 
-### Customizing Content
+## How it is built
 
-- **Personal Information**: Update `components/Hero.tsx`, `components/About.tsx`
-- **Projects**: Edit `components/Projects.tsx` - Add your project details
-- **Experience**: Modify `components/Experience.tsx` - Update work history
-- **Services**: Update `components/Services.tsx` - Change service offerings
-- **Skills**: Edit skill percentages in `components/About.tsx`
-- **Colors**: Adjust `tailwind.config.ts` - Change theme colors
-- **Particles**: Customize particle effects in `components/ParticlesBackground.tsx`
+- Next.js 14 (App Router), React 18 and TypeScript
+- CSS Modules, with the shared values in `app/globals.css`
+- GSAP with ScrollTrigger for the scroll scenes, described in [ANIMATIONS.md](ANIMATIONS.md)
+- Anek Bangla, one typeface for English and Bangla
 
-### Performance Tips
-
-- Optimize images before adding (use WebP format)
-- Reduce particle count on slower devices
-- Use Next.js Image component for all images
-- Enable production build for best performance
+Pages are built on the server and refreshed every hour. If the backend cannot be reached during a build, the copies in `data/snapshot` are used.
 
 ## License
 
 © 2025 Sayed Safi. All rights reserved.
-
-# Nextjs-Animated-Portfolio

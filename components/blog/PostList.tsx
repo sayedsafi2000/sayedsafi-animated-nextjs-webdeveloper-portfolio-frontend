@@ -98,7 +98,7 @@ export default function PostList({ posts, children }: Props) {
             </select>
           </label>
           , that mention{' '}
-          <label className={s.words}>
+          <label>
             <span className="sr-only">Words to look for</span>
             <input
               type="search"

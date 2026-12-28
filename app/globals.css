@@ -75,6 +75,14 @@
     background: var(--wall);
     color-scheme: light;
     scroll-padding-top: calc(var(--header) + 16px);
+    -webkit-tap-highlight-color: rgb(38 95 161 / 0.18);
+  }
+
+  /* No light flash below the dark footer. Phones keep "pull to refresh". */
+  @media (pointer: fine) {
+    html {
+      overscroll-behavior-y: none;
+    }
   }
 
   html.dark {

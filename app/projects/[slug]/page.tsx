@@ -76,7 +76,9 @@ export default async function ProjectPage({ params }: Props) {
             <Link href="/projects" className={`tap ${s.back}`}>
               All projects
             </Link>
-            <h1 className={`lettering ${lines === 2 ? s.two : ''}`}>{p.name}</h1>
+            <h1 className={`lettering ${lines === 2 ? s.two : ''}`} translate="no">
+              {p.name}
+            </h1>
             <div className={s.words}>
               <p className={s.what}>{what}</p>
               {(p.link || p.github) && (
