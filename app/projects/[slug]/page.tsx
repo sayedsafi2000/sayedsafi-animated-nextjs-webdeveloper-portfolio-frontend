@@ -11,6 +11,7 @@ import { getPosts, getProjects, type Project } from '@/lib/content'
 import { projectHref } from '@/lib/links'
 import { pageMeta } from '@/lib/meta'
 import { breadcrumbs, projectWork } from '@/lib/schema'
+import { projectShare } from '@/lib/share'
 import s from './project.module.css'
 
 export const revalidate = 3600
@@ -37,10 +38,12 @@ const typeOf = (p: Project) => (p.demo ? `Demo ${kinds[p.kind].one.toLowerCase()
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { p } = await find(params.slug)
+  const type = typeOf(p).toLowerCase()
   return pageMeta({
-    title: `${p.name}: ${typeOf(p).toLowerCase()}`,
+    title: `${p.name}: ${type}`,
     description: `${p.study.what} Built by Sayed Safi with ${p.study.stack.slice(0, 4).join(', ')}.`,
     path: projectHref(p),
+    image: projectShare(p, type),
   })
 }
 

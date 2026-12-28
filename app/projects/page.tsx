@@ -7,6 +7,7 @@ import { getProjects } from '@/lib/content'
 import { projectHref } from '@/lib/links'
 import { pageMeta } from '@/lib/meta'
 import { breadcrumbs, projectList } from '@/lib/schema'
+import { shareImages } from '@/lib/share'
 import s from './projects.module.css'
 
 export const revalidate = 3600
@@ -16,6 +17,7 @@ export const metadata: Metadata = pageMeta({
   description:
     'Every project by Sayed Safi with screenshots: Musafir Store, Pristine Press, Meiselman Registry, Gym Pro and more, built with WordPress, Next.js, React and Node.js.',
   path: '/projects',
+  image: shareImages.projects,
 })
 
 export default async function ProjectsPage() {

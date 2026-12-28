@@ -9,6 +9,7 @@ import { getAds, getPosts, getProjects } from '@/lib/content'
 import { pageMeta } from '@/lib/meta'
 import { listed, pictureOf, projectOf } from '@/lib/posts'
 import { blogList, breadcrumbs } from '@/lib/schema'
+import { shareImages } from '@/lib/share'
 import s from './blog.module.css'
 
 export const revalidate = 3600
@@ -18,6 +19,7 @@ export const metadata: Metadata = pageMeta({
   description:
     'Articles by Sayed Safi in English and Bangla: gym management software, AI, ChatGPT, phishing, zero trust security, robots and drones.',
   path: '/blog',
+  image: shareImages.blog,
 })
 
 export default async function BlogPage() {

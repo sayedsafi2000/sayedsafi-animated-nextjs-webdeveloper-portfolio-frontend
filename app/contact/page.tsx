@@ -5,6 +5,7 @@ import Safi from '@/components/Safi'
 import { pageMeta } from '@/lib/meta'
 import { profile, whatsappLink } from '@/lib/profile'
 import { breadcrumbs, contactPage } from '@/lib/schema'
+import { shareImages } from '@/lib/share'
 import s from './contact.module.css'
 
 export const metadata: Metadata = pageMeta({
@@ -12,6 +13,7 @@ export const metadata: Metadata = pageMeta({
   description:
     'Write to Sayed Safi about an online store, a website or custom software. Contact form, email, address in Sylhet, Bangladesh, and social profiles.',
   path: '/contact',
+  image: shareImages.contact,
 })
 
 /** Safi at the podium in front of the blue board, and beside the board the space to write. */

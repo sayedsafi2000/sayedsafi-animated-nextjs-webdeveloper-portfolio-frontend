@@ -8,15 +8,17 @@ import { getProjects, getServices } from '@/lib/content'
 import { pageMeta } from '@/lib/meta'
 import { mainServices, questions, smallServices } from '@/lib/profile'
 import { breadcrumbs, faqPage } from '@/lib/schema'
+import { shareImages } from '@/lib/share'
 import s from './services.module.css'
 
 export const revalidate = 3600
 
 export const metadata: Metadata = pageMeta({
-  title: 'Services: online stores, business websites, custom software',
+  title: 'Services: online stores, websites and software',
   description:
     'Online stores with WooCommerce or MedusaJS, business websites with WordPress, and custom software with React and Node.js. Also SEO, design, content and marketing.',
   path: '/services',
+  image: shareImages.services,
 })
 
 export default async function ServicesPage() {

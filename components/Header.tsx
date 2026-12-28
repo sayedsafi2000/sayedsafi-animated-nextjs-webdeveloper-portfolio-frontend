@@ -16,9 +16,7 @@ const nav = [
   { name: 'Contact', href: '/contact' },
 ]
 
-type HeaderProps = { forceSolid?: boolean; size?: 'default' | 'compact' }
-
-export default function Header(_: HeaderProps) {
+export default function Header() {
   const pathname = usePathname()
   const menu = useRef<HTMLDialogElement>(null)
   const here = (href: string) => pathname === href || pathname.startsWith(`${href}/`)

@@ -11,13 +11,16 @@ import LoadMotion from '@/components/motion/LoadMotion'
 import { selectedSlugs } from '@/data/projects'
 import { getPosts, getProjects, getServices } from '@/lib/content'
 import { projectHref } from '@/lib/links'
-import { mainSkills, moreSkills } from '@/lib/profile'
+import { home } from '@/lib/meta'
+import { mainSkills, moreSkills, profile } from '@/lib/profile'
+import { shareImages } from '@/lib/share'
 import { projectTags } from '@/lib/skills'
 
 export const revalidate = 3600
 
 export const metadata: Metadata = {
   alternates: { canonical: '/' },
+  openGraph: { ...home, url: '/', siteName: profile.name, locale: 'en_US', type: 'website', images: [shareImages.home] },
 }
 
 export default async function Home() {

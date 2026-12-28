@@ -5,8 +5,10 @@ import Footer from '@/components/Footer'
 import Header from '@/components/Header'
 import PageTracker from '@/components/PageTracker'
 import { ThemeProvider } from '@/components/ThemeProvider'
+import { home } from '@/lib/meta'
 import { profile, SITE_URL } from '@/lib/profile'
 import { siteGraph } from '@/lib/schema'
+import { shareImages } from '@/lib/share'
 
 /**
  * One typeface for the whole site: Anek Bangla (Ek Type, SIL Open Font License).
@@ -22,16 +24,13 @@ const anek = localFont({
   declarations: [{ prop: 'font-stretch', value: '75% 125%' }],
 })
 
-const description =
-  'Full-stack web developer from Sylhet, Bangladesh. Online stores, business websites and custom software with Next.js, React, Node.js, MedusaJS, MongoDB and WordPress.'
-
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Sayed Safi, full-stack web developer in Sylhet, Bangladesh',
-    template: '%s | Sayed Safi',
+    default: home.title,
+    template: `%s | ${profile.name}`,
   },
-  description,
+  description: home.description,
   authors: [{ name: profile.name, url: SITE_URL }],
   creator: profile.name,
   publisher: profile.name,
@@ -40,14 +39,14 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'en_US',
     siteName: profile.name,
+    images: [shareImages.home],
   },
-  twitter: { card: 'summary_large_image', creator: profile.xHandle },
+  twitter: { card: 'summary_large_image', creator: profile.xHandle, images: [shareImages.home] },
   robots: {
     index: true,
     follow: true,
     googleBot: { index: true, follow: true, 'max-video-preview': -1, 'max-image-preview': 'large', 'max-snippet': -1 },
   },
-  icons: { icon: '/logo-mark.png', apple: '/logo-mark.png' },
   other: {
     'geo.region': 'BD-60',
     'geo.placename': 'Sylhet',

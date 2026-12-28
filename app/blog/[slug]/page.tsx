@@ -18,6 +18,7 @@ import { pageMeta } from '@/lib/meta'
 import { listed, pictureOf, projectOf } from '@/lib/posts'
 import { portrait, profile } from '@/lib/profile'
 import { articleData, breadcrumbs } from '@/lib/schema'
+import { postShare } from '@/lib/share'
 import { isBangla, shown } from '@/lib/text'
 import s from './article.module.css'
 
@@ -34,7 +35,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!post) return { title: 'Article not found', robots: { index: false } }
   const title = post.seoTitle || post.title
   const description = post.metaDescription || post.excerpt || post.title
-  const base = pageMeta({ title, description, path: `/blog/${post.slug}`, type: 'article' })
+  const image = await postShare(post, await pictureOf(post, projectOf(post.slug, await getProjects())))
+  const base = pageMeta({ title, description, path: `/blog/${post.slug}`, type: 'article', image })
   return {
     ...base,
     alternates: { canonical: post.canonicalUrl || `/blog/${post.slug}` },
@@ -46,7 +48,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: post.ogTitle || title,
       description: post.ogDescription || description,
       publishedTime: postDate(post),
-      modifiedTime: post.updatedAt || postDate(post),
       authors: [profile.name],
       tags: post.tags,
     },
@@ -196,7 +197,7 @@ export default async function ArticlePage({ params }: Props) {
       </main>
       {bangla && <BanglaFont />}
       <CountView slug={post.slug} />
-      <JsonLd data={articleData(post, { words: text.words, comments, image: picture?.src, lang: lang ?? 'en' })} />
+      <JsonLd data={articleData(post, { words: text.words, comments, image: picture?.src ?? (await postShare(post)).url, lang: lang ?? 'en' })} />
       <JsonLd
         data={breadcrumbs([
           { name: 'Home', path: '/' },

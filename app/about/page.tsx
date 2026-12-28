@@ -10,6 +10,7 @@ import { getProjects } from '@/lib/content'
 import { pageMeta } from '@/lib/meta'
 import { mainSkills, moreSkills, portrait, profile } from '@/lib/profile'
 import { breadcrumbs, profilePage } from '@/lib/schema'
+import { shareImages } from '@/lib/share'
 import { projectTags } from '@/lib/skills'
 import s from './about.module.css'
 
@@ -20,6 +21,7 @@ export const metadata: Metadata = pageMeta({
   description:
     'Sayed MD Safiuddin Safi is a full-stack web developer from Sylhet, Bangladesh: work, education, skills and contact details.',
   path: '/about',
+  image: shareImages.about,
   type: 'profile',
 })
 

@@ -53,6 +53,7 @@ export type ApiArticle = ApiPost & {
   seoTitle?: string
   metaDescription?: string
   ogTitle?: string
+  ogImage?: string
   ogDescription?: string
   canonicalUrl?: string
   robots?: { index?: boolean; follow?: boolean }

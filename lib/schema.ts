@@ -118,7 +118,6 @@ export const articleData = (post: ApiArticle, { words, comments, image, lang }: 
   mainEntityOfPage: `${SITE_URL}/blog/${post.slug}`,
   ...(image && { image: image.startsWith('/') ? `${SITE_URL}${image}` : image }),
   datePublished: postDate(post),
-  dateModified: post.updatedAt || postDate(post),
   author: { '@type': 'Person', '@id': personId, name: profile.name, url: `${SITE_URL}/about` },
   publisher: { '@id': personId },
   articleSection: post.category,
