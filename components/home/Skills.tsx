@@ -2,12 +2,15 @@
 
 import Link from 'next/link'
 import { useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import Shot from '@/components/Shot'
 import type { Picture } from '@/lib/types'
 import s from './Skills.module.css'
 
 export type WallBoard = { slug: string; href: string; name: string; picture: Picture; tags: string[] }
 export type Skill = { name: string; match: readonly string[] }
+
+const loadMotion = () => Promise.all([import('gsap'), import('gsap/Flip')])
 
 /** Pick a skill and the projects that used it slide to the front of the wall. */
 export default function Skills({
@@ -27,15 +30,18 @@ export default function Skills({
   const used = boards.filter((b) => uses(b, skill))
   const rest = boards.filter((b) => !uses(b, skill))
 
+  // Pointing at the list loads the animation, so the first pick answers at once.
+  const warmUp = () => {
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) loadMotion().catch(() => {})
+  }
+
   const pick = async (index: number) => {
     if (index === active) return
     const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     if (calm || !wall.current) return setActive(index)
-    const [{ gsap }, { Flip }, { flushSync }] = await Promise.all([
-      import('gsap'),
-      import('gsap/Flip'),
-      import('react-dom'),
-    ])
+    const motion = await loadMotion().catch(() => null)
+    if (!motion || !wall.current) return setActive(index)
+    const [{ gsap }, { Flip }] = motion
     gsap.registerPlugin(Flip)
     const cells = wall.current.children
     const before = Flip.getState(cells)
@@ -52,7 +58,7 @@ export default function Skills({
         <p>Pick one to see the projects I used it in.</p>
       </div>
 
-      <ul className={`${s.names} lettering`}>
+      <ul className={`${s.names} lettering`} onPointerEnter={warmUp} onFocus={warmUp}>
         {skills.map((item, i) => (
           <li key={item.name}>
             <button type="button" className="pick" aria-pressed={i === active} onClick={() => pick(i)}>

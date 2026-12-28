@@ -274,11 +274,11 @@
 
 /* With JavaScript and enough room, the stage holds still while the rail runs. */
 @media (min-width: 1024px) and (min-aspect-ratio: 5 / 4) and (prefers-reduced-motion: no-preference) {
-  :global(.js) .hero {
+  :global(.js:not(.still)) .hero {
     height: calc(max(100svh - var(--header), 560px) + 175svh);
   }
 
-  :global(.js) .stage {
+  :global(.js:not(.still)) .stage {
     position: sticky;
     top: var(--header);
   }

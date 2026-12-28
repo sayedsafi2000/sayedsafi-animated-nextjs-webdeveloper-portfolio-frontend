@@ -3,12 +3,24 @@
 import dynamic from 'next/dynamic'
 import { useEffect, useState } from 'react'
 
+// The code may not arrive: a weak connection, or a new version went live meanwhile.
+// Then nothing moves, and the page stays whole.
+const nothing = { default: () => null }
+
 const scenes = {
-  home: dynamic(() => import('./HomeMotion'), { ssr: false }),
-  wall: dynamic(() => import('./WallMotion'), { ssr: false }),
-  project: dynamic(() => import('./ProjectMotion'), { ssr: false }),
-  about: dynamic(() => import('./TimelineStrips'), { ssr: false }),
-  slides: dynamic(() => import('./SlideMotion'), { ssr: false }),
+  home: dynamic(
+    () =>
+      import('./HomeMotion').catch(() => {
+        // the held scenes go back to the plain layout, where every board is in view
+        document.documentElement.classList.add('still')
+        return nothing
+      }),
+    { ssr: false },
+  ),
+  wall: dynamic(() => import('./WallMotion').catch(() => nothing), { ssr: false }),
+  project: dynamic(() => import('./ProjectMotion').catch(() => nothing), { ssr: false }),
+  about: dynamic(() => import('./TimelineStrips').catch(() => nothing), { ssr: false }),
+  slides: dynamic(() => import('./SlideMotion').catch(() => nothing), { ssr: false }),
 }
 
 /**

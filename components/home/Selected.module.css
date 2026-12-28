@@ -290,11 +290,11 @@
 
 /* The scene: one stage, and each board slides across the one before it. */
 @media (min-width: 1024px) and (min-aspect-ratio: 5 / 4) and (prefers-reduced-motion: no-preference) {
-  :global(.js) .scene {
+  :global(.js:not(.still)) .scene {
     height: calc(max(100svh - var(--header), 600px) + (var(--boards) - 1) * 105svh);
   }
 
-  :global(.js) .stage {
+  :global(.js:not(.still)) .stage {
     position: sticky;
     top: var(--header);
     height: max(calc(100svh - var(--header)), 600px);
@@ -302,18 +302,18 @@
     overflow: clip;
   }
 
-  :global(.js) .board {
+  :global(.js:not(.still)) .board {
     position: absolute;
     inset: 0;
     height: auto;
     will-change: transform;
   }
 
-  :global(.js) .board:nth-child(even) {
+  :global(.js:not(.still)) .board:nth-child(even) {
     transform: translateX(100%);
   }
 
-  :global(.js) .board:nth-child(odd):not(:first-child) {
+  :global(.js:not(.still)) .board:nth-child(odd):not(:first-child) {
     transform: translateX(-100%);
   }
 }

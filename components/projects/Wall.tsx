@@ -55,7 +55,7 @@ export default function Wall({ items }: { items: WallItem[] }) {
 
   const warmUp = () => {
     if (motion.current || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    import('@/lib/gsap').then((lib) => (motion.current = lib))
+    import('@/lib/gsap').then((lib) => (motion.current = lib)).catch(() => {}) // the filter works without it
   }
 
   const pick = (nextShow: Show, nextBuilt: Built) => {
@@ -172,7 +172,9 @@ export default function Wall({ items }: { items: WallItem[] }) {
                   )}
                 </div>
                 <h2 className="lettering">
-                  <Link href={item.href}>{item.name}</Link>
+                  <Link href={item.href} translate="no">
+                    {item.name}
+                  </Link>
                   {item.demo && <span className={s.demo}>Demo</span>}
                 </h2>
                 <p>{item.what}</p>
