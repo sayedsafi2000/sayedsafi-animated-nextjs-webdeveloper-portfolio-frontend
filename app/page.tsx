@@ -1,6 +1,4 @@
 import type { Metadata } from 'next'
-import Footer from '@/components/Footer'
-import Header from '@/components/Header'
 import About from '@/components/home/About'
 import Contact from '@/components/home/Contact'
 import Hero from '@/components/home/Hero'
@@ -35,7 +33,6 @@ export default async function Home() {
 
   return (
     <>
-      <Header />
       <main id="main">
         <Hero projects={projects} />
         <About />
@@ -46,7 +43,6 @@ export default async function Home() {
         <Posts posts={posts.slice(0, 3)} />
         <Contact />
       </main>
-      <Footer />
       <LoadMotion scene="home" />
     </>
   )

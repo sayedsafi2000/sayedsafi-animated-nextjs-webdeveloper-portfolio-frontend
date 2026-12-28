@@ -1,10 +1,12 @@
 import type { Kind } from '@/data/kinds'
 import { projectNotes, type ProjectNote } from '@/data/projects'
+import savedArticles from '@/data/snapshot/articles.json'
 import savedPosts from '@/data/snapshot/posts.json'
 import savedProjects from '@/data/snapshot/projects.json'
 import savedServices from '@/data/snapshot/services.json'
+import { API } from '@/lib/api-url'
 import { studyOf } from '@/lib/study'
-import type { ApiPost, ApiProject, ApiService, CaseStudy, Picture } from '@/lib/types'
+import type { ApiAd, ApiArticle, ApiComment, ApiPost, ApiProject, ApiService, CaseStudy, Picture } from '@/lib/types'
 
 /**
  * Server-side content. Pages are built from the backend and refreshed every
@@ -12,8 +14,8 @@ import type { ApiPost, ApiProject, ApiService, CaseStudy, Picture } from '@/lib/
  * data/snapshot is used. If it is down later, the request throws and Next.js
  * keeps serving the last good page.
  */
-const API = (process.env.NEXT_PUBLIC_API_URL?.trim() || 'https://backend.sayedsafi.me/api').replace(/\/$/, '')
 const HOUR = 3600
+const DAY = 24 * HOUR
 const mayUseSavedCopy = process.env.NEXT_PHASE === 'phase-production-build' || process.env.NODE_ENV !== 'production'
 
 async function read<T>(path: string, pick: (body: any) => T | undefined, saved: T): Promise<T> {
@@ -98,14 +100,13 @@ const knownToOpen = new Set([
   'chatgpt-complete-beginners-guide-2026',
 ])
 
+const openPost = (slug: string) =>
+  fetch(`${API}/blog/${encodeURIComponent(slug)}`, { next: { revalidate: HOUR }, signal: AbortSignal.timeout(8000) })
+
 async function opens(slug: string): Promise<boolean> {
   if (knownToOpen.has(slug)) return true
   try {
-    const res = await fetch(`${API}/blog/${encodeURIComponent(slug)}`, {
-      next: { revalidate: HOUR },
-      signal: AbortSignal.timeout(8000),
-    })
-    return res.ok
+    return (await openPost(slug)).ok
   } catch {
     return false
   }
@@ -117,4 +118,66 @@ export async function getPosts(): Promise<ApiPost[]> {
   const list = await read<ApiPost[]>('/blog?published=true&limit=100', (b) => b?.data?.posts, savedPosts as ApiPost[])
   const open = await Promise.all(list.map((p) => opens(p.slug)))
   return list.filter((_, i) => open[i]).sort((a, b) => postDate(b).localeCompare(postDate(a)))
+}
+
+/** One article with its text, or nothing if it does not exist or cannot be opened. */
+export async function getArticle(slug: string): Promise<ApiArticle | undefined> {
+  const known = knownToOpen.has(slug)
+  try {
+    const res = await openPost(slug)
+    if (res.ok) {
+      const post = (await res.json())?.data?.post as ApiArticle | undefined
+      return post?.published ? post : undefined
+    }
+    if (res.status === 404) return undefined
+    throw new Error(`/blog/${slug} answered ${res.status}`)
+  } catch (error) {
+    if (!known) return undefined
+    const saved = (savedArticles as Record<string, unknown>)[slug]
+    if (mayUseSavedCopy && saved) return saved as ApiArticle
+    throw error
+  }
+}
+
+export type Comments = { comments: ApiComment[]; pages: number }
+
+export async function getComments(slug: string): Promise<Comments> {
+  try {
+    const res = await fetch(`${API}/blog/${encodeURIComponent(slug)}/comments?limit=10&page=1`, {
+      next: { revalidate: HOUR },
+      signal: AbortSignal.timeout(8000),
+    })
+    const data = res.ok ? (await res.json())?.data : undefined
+    return { comments: data?.comments ?? [], pages: data?.pagination?.pages ?? 1 }
+  } catch {
+    return { comments: [], pages: 1 }
+  }
+}
+
+/** Running advertisements, the most important first. Pages work the same without them. */
+export async function getAds(): Promise<ApiAd[]> {
+  try {
+    const res = await fetch(`${API}/ads?active=true&limit=100`, {
+      next: { revalidate: HOUR },
+      signal: AbortSignal.timeout(8000),
+    })
+    const ads: ApiAd[] = res.ok ? ((await res.json())?.data?.ads ?? []) : []
+    return ads
+      .filter((ad) => /^https?:\/\//.test(ad.link))
+      .sort((a, b) => (b.priority ?? 0) - (a.priority ?? 0) || (b.createdAt ?? '').localeCompare(a.createdAt ?? ''))
+      .slice(0, 3)
+  } catch {
+    return []
+  }
+}
+
+/** Some article pictures no longer exist where they were stored. Those are left out. */
+export async function pictureWorks(url?: string): Promise<boolean> {
+  if (!url || !/^https:\/\//.test(url)) return false
+  try {
+    const res = await fetch(url, { method: 'HEAD', next: { revalidate: DAY }, signal: AbortSignal.timeout(6000) })
+    return res.ok
+  } catch {
+    return false
+  }
 }

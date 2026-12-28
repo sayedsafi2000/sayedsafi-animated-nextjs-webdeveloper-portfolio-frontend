@@ -68,7 +68,7 @@ function ProjectScene() {
       })
       tl.to({}, { duration: hold })
 
-      // Tabbing to a link on a board that is still outside the window scrolls to that board.
+      // Tabbing to a link on a board that is still outside the window goes to that board, without the slide.
       const show = contextSafe!((e: FocusEvent) => {
         const i = boards.findIndex((b) => b.contains(e.target as Node))
         const st = tl.scrollTrigger
@@ -77,7 +77,9 @@ function ProjectScene() {
         const covered = document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2)
         if (covered && boards[i].contains(covered)) return
         const time = i === 0 ? 0 : hold + (i - 1) * (1 + hold) + 1 + hold / 2
-        window.scrollTo({ top: st.start + (time / tl.duration()) * (st.end - st.start) })
+        st.scroll(st.start + (time / tl.duration()) * (st.end - st.start))
+        ScrollTrigger.update()
+        st.getTween()?.progress(1)
       })
       scene.addEventListener('focusin', show)
       return () => scene.removeEventListener('focusin', show)

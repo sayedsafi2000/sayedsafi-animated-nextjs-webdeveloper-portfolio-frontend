@@ -1,0 +1,512 @@
+.head {
+  padding-top: 0.75rem;
+}
+
+.words {
+  padding: 0 var(--gut) 2rem;
+}
+
+.words h1,
+.words p {
+  margin: 0;
+}
+
+.words h1 {
+  margin-top: 0.5rem;
+  font-size: clamp(2.6rem, 1.5rem + 4.2vw, 5.5rem);
+  font-stretch: 78%;
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.012em;
+}
+
+.words h1[lang='bn'] {
+  font-size: clamp(2rem, 1.3rem + 2.5vw, 3.9rem);
+  font-weight: 700;
+  line-height: 1.28;
+  letter-spacing: 0;
+}
+
+.words .excerpt {
+  max-width: 32em;
+  margin-top: 1.25rem;
+  font-size: clamp(1.25rem, 1.1rem + 0.55vw, 1.55rem);
+  line-height: 1.4;
+}
+
+.words .meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.35rem;
+  margin-top: 1rem;
+  color: var(--ink-soft);
+}
+
+.picture {
+  position: relative;
+  aspect-ratio: 1200 / 630;
+  overflow: hidden;
+  background: var(--wall-deep);
+}
+
+/* The rail under the header fills up while the article is read. Where that is not possible it is just a rail. */
+.strip {
+  position: sticky;
+  top: var(--header);
+  z-index: 2;
+  height: 5px;
+  background: var(--rail);
+}
+
+.strip::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--mark);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+@supports (animation-timeline: view()) {
+  .article {
+    view-timeline: --article block;
+  }
+
+  .strip::after {
+    animation: read linear both;
+    animation-timeline: --article;
+    animation-range: contain 0% contain 100%;
+  }
+}
+
+@keyframes read {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.body {
+  display: grid;
+  gap: 1.5rem;
+  padding: 1.5rem var(--gut) 0;
+}
+
+/* The text of the article */
+.text {
+  max-width: 41rem;
+  font-size: clamp(1.1875rem, 1.12rem + 0.22vw, 1.3125rem);
+  line-height: 1.62;
+  overflow-wrap: break-word;
+}
+
+.text[lang='bn'] {
+  line-height: 1.8;
+}
+
+.text > :first-child {
+  margin-top: 0;
+  padding-top: 0;
+}
+
+.text p,
+.text ul,
+.text ol,
+.text pre,
+.text table {
+  margin: 0 0 1.15em;
+}
+
+.text h2,
+.text h3,
+.text h4,
+.text h5,
+.text h6 {
+  margin: 0;
+  scroll-margin-top: calc(var(--header) + 2rem);
+}
+
+.text h2 {
+  padding-top: 1.35em;
+  padding-bottom: 0.4em;
+  font-size: clamp(1.9rem, 1.6rem + 1vw, 2.6rem);
+  font-stretch: 82%;
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.01em;
+}
+
+.text h3 {
+  padding-top: 0.75em;
+  padding-bottom: 0.35em;
+  font-size: 1.45em;
+  font-stretch: 88%;
+  font-weight: 700;
+  line-height: 1.18;
+}
+
+.text h4,
+.text h5,
+.text h6 {
+  padding-top: 0.5em;
+  padding-bottom: 0.25em;
+  font-size: 1.1em;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.text[lang='bn'] h2,
+.text[lang='bn'] h3 {
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+
+.text ul,
+.text ol {
+  padding-left: 1.35em;
+}
+
+.text ul {
+  list-style: disc;
+}
+
+.text ol {
+  list-style: decimal;
+}
+
+.text li {
+  padding-left: 0.2em;
+}
+
+.text li + li {
+  margin-top: 0.45em;
+}
+
+.text li::marker {
+  color: var(--link);
+  font-weight: 700;
+}
+
+.text a {
+  color: var(--link);
+  font-weight: 600;
+}
+
+.text strong,
+.text b {
+  font-weight: 700;
+}
+
+.text blockquote {
+  margin: 1.75em 0;
+  padding-left: 1.35em;
+  font-size: 1.2em;
+  font-weight: 300;
+  line-height: 1.4;
+}
+
+.text code,
+.text pre,
+.text :global(.ql-font-monospace) {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9em;
+}
+
+.text code {
+  padding: 0.1em 0.3em;
+  background: var(--wall-deep);
+}
+
+.text pre {
+  padding: 1.1em 1.25em;
+  overflow-x: auto;
+  background: var(--wall-deep);
+  line-height: 1.5;
+}
+
+.text pre code {
+  padding: 0;
+  background: none;
+}
+
+.text img {
+  display: block;
+  margin: 1.75em 0;
+}
+
+.text hr {
+  margin: 2.25em 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+.text table {
+  display: block;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+
+.text th,
+.text td {
+  padding: 0.5em 1em 0.5em 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+/* Formatting that can be chosen in the editor */
+.text li[data-list='bullet'] {
+  list-style: disc;
+}
+
+.text :global(.ql-align-center) {
+  text-align: center;
+}
+
+.text :global(.ql-align-right) {
+  text-align: right;
+}
+
+.text :global(.ql-align-justify) {
+  text-align: justify;
+}
+
+.text :global(.ql-indent-1) {
+  margin-left: 1.5em;
+}
+
+.text :global(.ql-indent-2) {
+  margin-left: 3em;
+}
+
+.text :global(.ql-indent-3) {
+  margin-left: 4.5em;
+}
+
+.text :global(.ql-size-small) {
+  font-size: 0.85em;
+}
+
+.text :global(.ql-size-large) {
+  font-size: 1.3em;
+}
+
+.text :global(.ql-size-huge) {
+  font-size: 1.8em;
+  line-height: 1.15;
+}
+
+/* The project the article is about, with the next step for a reader who wants it */
+.project {
+  --focus: #fff;
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  max-width: 41rem;
+  margin-top: 2.5rem;
+  background: var(--board);
+  color: #fff;
+}
+
+.project > div {
+  align-self: center;
+  padding: 1.5rem 1.5rem 1.25rem;
+}
+
+.project p {
+  margin: 0;
+  font-size: clamp(1.5rem, 1.25rem + 0.9vw, 2rem);
+  font-stretch: 86%;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.project .actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 1.35rem;
+  margin-top: 0.85rem;
+  font-size: 1.125rem;
+  font-stretch: 100%;
+}
+
+.project :global(.btn) {
+  background: #fff;
+  border-color: #fff;
+  color: #16203a;
+}
+
+.project :global(.link) {
+  color: #fff;
+}
+
+.thumb {
+  position: relative;
+  display: block;
+  min-height: 10rem;
+  overflow: hidden;
+}
+
+.thumb img {
+  object-fit: cover;
+  object-position: top;
+}
+
+.author {
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr);
+  align-items: center;
+  gap: 1.25rem;
+  max-width: 41rem;
+  margin-top: 3rem;
+}
+
+.author p,
+.tags {
+  margin: 0;
+}
+
+.author p > span {
+  display: block;
+  color: var(--ink-soft);
+}
+
+.face {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+
+.face img {
+  object-fit: cover;
+  object-position: 26% 14%;
+  transform: scale(1.9);
+  transform-origin: 30% 22%;
+}
+
+.body .tags {
+  max-width: 41rem;
+  margin-top: 1.25rem;
+  color: var(--ink-soft);
+}
+
+.ads {
+  padding-top: calc(var(--section) * 0.75);
+}
+
+.more {
+  padding: var(--section) var(--gut) clamp(2rem, 5vw, 5rem);
+}
+
+.more h2,
+.more h3,
+.more p {
+  margin: 0;
+}
+
+.more ul {
+  display: grid;
+  gap: 2rem;
+  margin: 1.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.more h3 {
+  font-size: clamp(1.5rem, 1.3rem + 0.8vw, 2.05rem);
+  font-stretch: 84%;
+  font-weight: 700;
+  line-height: 1.12;
+}
+
+.more h3[lang='bn'] {
+  font-size: 1.45rem;
+  line-height: 1.38;
+}
+
+.more h3 a {
+  text-decoration: none;
+}
+
+.more li p {
+  margin-top: 0.5rem;
+  color: var(--ink-soft);
+}
+
+/* A tall screenshot stands beside the title as soon as there is room. */
+@media (min-width: 640px) and (max-width: 1023.98px) {
+  .head:has([data-tall]) {
+    display: grid;
+    grid-template-columns: minmax(0, 64fr) minmax(0, 36fr);
+    padding-top: 0;
+  }
+
+  .head:has([data-tall]) .words {
+    padding-top: 0.75rem;
+  }
+
+  .picture[data-tall] {
+    aspect-ratio: auto;
+  }
+}
+
+@media (min-width: 860px) {
+  .more ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4vw;
+  }
+}
+
+@media (min-width: 1024px) {
+  .head {
+    padding-top: 0;
+  }
+
+  .words {
+    max-width: 78rem;
+    padding: clamp(1.5rem, 2.4vw, 2.5rem) var(--gut) clamp(2rem, 3.4vw, 3.5rem);
+  }
+
+  /* the picture hangs from the top edge, beside the title */
+  .head[data-picture] {
+    display: grid;
+    grid-template-columns: minmax(0, 63fr) minmax(0, 37fr);
+  }
+
+  .head[data-picture] .words {
+    align-self: center;
+    padding-right: 5vw;
+  }
+
+  .head[data-picture] h1 {
+    font-size: clamp(3rem, 1.2rem + 3.5vw, 5rem);
+  }
+
+  .head[data-picture] h1[lang='bn'] {
+    font-size: clamp(2rem, 1.1rem + 2.1vw, 3.4rem);
+  }
+
+  .picture {
+    min-height: 26rem;
+    aspect-ratio: auto;
+  }
+
+  .body {
+    grid-template-columns: minmax(0, 27fr) minmax(0, 66fr);
+    gap: 7vw;
+    align-items: start;
+    padding-top: clamp(2.5rem, 4vw, 4rem);
+  }
+
+  .body > nav {
+    padding-bottom: 1rem;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .more h3 a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--mark);
+  }
+}

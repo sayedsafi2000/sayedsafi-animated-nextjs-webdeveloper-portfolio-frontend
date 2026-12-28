@@ -1,80 +1,75 @@
-'use client'
+import type { Metadata } from 'next'
+import ContactForm from '@/components/ContactForm'
+import JsonLd from '@/components/JsonLd'
+import Safi from '@/components/Safi'
+import { pageMeta } from '@/lib/meta'
+import { profile, whatsappLink } from '@/lib/profile'
+import { breadcrumbs, contactPage } from '@/lib/schema'
+import s from './contact.module.css'
 
-import { useEffect, useState } from 'react'
-import { motion } from 'framer-motion'
-import Link from 'next/link'
-import { ArrowLeft } from 'lucide-react'
-import Header from '@/components/Header'
-import StructuredData from '@/components/StructuredData'
-import ScrollProgress from '@/components/ScrollProgress'
-import SmoothScroll from '@/components/SmoothScroll'
-import LoadingScreen from '@/components/LoadingScreen'
-import Contact from '@/components/Contact'
-import Footer from '@/components/Footer'
-import FloatingElements from '@/components/FloatingElements'
+export const metadata: Metadata = pageMeta({
+  title: 'Contact me about your project',
+  description:
+    'Write to Sayed Safi about an online store, a website or custom software. Contact form, email, address in Sylhet, Bangladesh, and social profiles.',
+  path: '/contact',
+})
 
+/** Safi at the podium in front of the blue board, and beside the board the space to write. */
 export default function ContactPage() {
-  const [isInitialLoad, setIsInitialLoad] = useState(true)
-
-  useEffect(() => {
-    if (typeof window !== 'undefined') {
-      const hasVisited = sessionStorage.getItem('hasVisited')
-      if (hasVisited) {
-        setIsInitialLoad(false)
-        return
-      }
-      sessionStorage.setItem('hasVisited', 'true')
-      
-      const timer = setTimeout(() => {
-        setIsInitialLoad(false)
-      }, 800)
-      return () => clearTimeout(timer)
-    }
-  }, [])
-
   return (
-    <>
-      {isInitialLoad && <LoadingScreen />}
-      <motion.main
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ 
-          duration: 0.5,
-          ease: [0.25, 0.46, 0.45, 0.94]
-        }}
-        style={{ willChange: 'opacity' }}
-        className="min-h-screen bg-white dark:bg-gray-900 transition-colors duration-500 relative"
-      >
-        <StructuredData />
-        <ScrollProgress />
-        <SmoothScroll />
-        <FloatingElements />
-        <Header />
-        
-        {/* Page Header */}
-        <section className="py-12 pt-24 md:pt-28">
-          <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-            <Link
-              href="/"
-              className="inline-flex items-center gap-2 text-blue-600 dark:text-blue-400 font-semibold hover:text-blue-700 dark:hover:text-blue-300 transition-colors mb-8"
-            >
-              <ArrowLeft size={18} />
-              <span>Back to Home</span>
-            </Link>
+    <main id="main">
+      <div className={s.talk}>
+        <div className={s.write}>
+          <h1 className="lettering">Let’s talk about your project</h1>
+          <p>Have an idea? Write to me and let’s make it happen together.</p>
+          <ContactForm />
+        </div>
+        <div className={s.board}>
+          <Safi first sizes="(min-width: 960px) 44vw, 88vw" />
+        </div>
+      </div>
 
-            <h1 className="text-5xl md:text-6xl font-bold mb-4 text-gray-900 dark:text-white">
-              Contact Me
-            </h1>
-            <p className="text-sm md:text-base text-gray-600 dark:text-gray-400 mb-12">
-              Have a great idea? Reach out to me and let's make it happen together
-            </p>
+      <section className={s.direct} aria-labelledby="direct-title">
+        <h2 id="direct-title">{whatsappLink ? 'Or reach me directly' : 'Or send an email'}</h2>
+        <a href={`mailto:${profile.email}`} className={`${s.mail} lettering`}>
+          {profile.email.split('@')[0]}
+          <wbr />@{profile.email.split('@')[1]}
+        </a>
+        <dl>
+          {whatsappLink && (
+            <div>
+              <dt>WhatsApp</dt>
+              <dd>
+                <a href={whatsappLink} className="tap">
+                  +{profile.whatsapp}
+                </a>
+              </dd>
+            </div>
+          )}
+          <div>
+            <dt>Address</dt>
+            <dd>
+              {profile.address} {profile.postalCode}
+            </dd>
           </div>
-        </section>
-
-        <Contact />
-        <Footer />
-      </motion.main>
-    </>
+          <div>
+            <dt>Languages</dt>
+            <dd>{profile.languages.join(' and ')}</dd>
+          </div>
+          <div>
+            <dt>Find me on</dt>
+            <dd className={s.social}>
+              {profile.social.map((x) => (
+                <a key={x.href} href={x.href} rel="me noopener" className="tap">
+                  {x.label}
+                </a>
+              ))}
+            </dd>
+          </div>
+        </dl>
+      </section>
+      <JsonLd data={contactPage} />
+      <JsonLd data={breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact' }])} />
+    </main>
   )
 }
-

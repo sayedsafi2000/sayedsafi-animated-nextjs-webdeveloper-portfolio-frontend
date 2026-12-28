@@ -1,0 +1,87 @@
+.comments {
+  display: grid;
+  gap: 3.5rem;
+  padding: var(--section) var(--gut) 0;
+}
+
+.comments h2,
+.comments h3,
+.comments p {
+  margin: 0;
+}
+
+.none {
+  margin-top: 1rem !important;
+  color: var(--ink-soft);
+}
+
+.list {
+  display: grid;
+  gap: 2rem;
+  margin: 1.75rem 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.who {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 1rem;
+}
+
+.who b {
+  font-size: 1.25rem;
+}
+
+.who time {
+  color: var(--ink-soft);
+}
+
+.said {
+  max-width: 36em;
+  margin-top: 0.35rem !important;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.problem {
+  color: var(--bad);
+  font-weight: 600;
+}
+
+.form {
+  --error: var(--bad);
+  align-content: start;
+}
+
+.form h3 {
+  font-size: 1.65rem;
+  font-stretch: 86%;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.form :global(.btn) {
+  justify-self: start;
+}
+
+.trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* Sending a comment needs JavaScript. Reading them does not. */
+:global(html:not(.js)) .form {
+  display: none;
+}
+
+@media (min-width: 960px) {
+  .comments {
+    grid-template-columns: minmax(0, 52fr) minmax(0, 40fr);
+    gap: 8vw;
+  }
+}

@@ -1,4 +1,6 @@
-import { mainSkills, moreSkills, profile, questions, SITE_URL } from '@/lib/profile'
+import { postDate } from '@/lib/content'
+import { mainSkills, moreSkills, portrait, profile, questions, SITE_URL } from '@/lib/profile'
+import type { ApiArticle, ApiPost } from '@/lib/types'
 
 const personId = `${SITE_URL}/#person`
 
@@ -12,7 +14,7 @@ export const siteGraph = {
       name: profile.name,
       alternateName: [profile.fullName, 'sayedsafi', 'sayedsafi2000'],
       url: SITE_URL,
-      image: `${SITE_URL}/sayed-safi2.jpg`,
+      image: `${SITE_URL}${portrait.src}`,
       jobTitle: profile.jobTitle,
       email: `mailto:${profile.email}`,
       worksFor: { '@type': 'Organization', name: 'Asad Snapper' },
@@ -88,4 +90,47 @@ export const faqPage = {
     name: q,
     acceptedAnswer: { '@type': 'Answer', text: a },
   })),
+}
+
+export const blogList = (posts: ApiPost[]) => ({
+  '@context': 'https://schema.org',
+  '@type': 'Blog',
+  '@id': `${SITE_URL}/blog#blog`,
+  url: `${SITE_URL}/blog`,
+  name: `Blog by ${profile.name}`,
+  author: { '@id': personId },
+  blogPost: posts.map((p) => ({
+    '@type': 'BlogPosting',
+    headline: p.title,
+    url: `${SITE_URL}/blog/${p.slug}`,
+    datePublished: postDate(p),
+  })),
+})
+
+type ArticleFacts = { words: number; comments: number; image?: string; lang: string }
+
+export const articleData = (post: ApiArticle, { words, comments, image, lang }: ArticleFacts) => ({
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.title,
+  description: post.metaDescription || post.excerpt,
+  url: `${SITE_URL}/blog/${post.slug}`,
+  mainEntityOfPage: `${SITE_URL}/blog/${post.slug}`,
+  ...(image && { image: image.startsWith('/') ? `${SITE_URL}${image}` : image }),
+  datePublished: postDate(post),
+  dateModified: post.updatedAt || postDate(post),
+  author: { '@type': 'Person', '@id': personId, name: profile.name, url: `${SITE_URL}/about` },
+  publisher: { '@id': personId },
+  articleSection: post.category,
+  keywords: post.tags,
+  wordCount: words,
+  commentCount: comments,
+  inLanguage: lang,
+})
+
+export const contactPage = {
+  '@context': 'https://schema.org',
+  '@type': 'ContactPage',
+  url: `${SITE_URL}/contact`,
+  mainEntity: { '@id': personId },
 }

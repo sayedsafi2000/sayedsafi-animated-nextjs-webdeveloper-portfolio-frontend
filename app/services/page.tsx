@@ -1,6 +1,4 @@
 import type { Metadata } from 'next'
-import Footer from '@/components/Footer'
-import Header from '@/components/Header'
 import JsonLd from '@/components/JsonLd'
 import LoadMotion from '@/components/motion/LoadMotion'
 import Board from '@/components/services/Board'
@@ -27,7 +25,6 @@ export default async function ServicesPage() {
 
   return (
     <>
-      <Header />
       <main id="main">
         <div className={s.intro}>
           <h1 className="heading">Services</h1>
@@ -86,7 +83,6 @@ export default async function ServicesPage() {
 
         <Closing title="What do you need?" />
       </main>
-      <Footer />
       <LoadMotion scene="slides" />
       <JsonLd data={faqPage} />
       <JsonLd data={breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Services', path: '/services' }])} />

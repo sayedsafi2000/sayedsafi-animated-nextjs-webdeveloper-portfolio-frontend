@@ -1,86 +1,44 @@
-import { NextResponse } from 'next/server'
+import { getPosts, postDate } from '@/lib/content'
+import { profile, SITE_URL } from '@/lib/profile'
 
-export const dynamic = 'force-dynamic'
 export const revalidate = 3600
 
-export async function GET() {
-  try {
-    // Use environment variable only - no hardcoded URLs
-    const apiUrl = process.env.NEXT_PUBLIC_API_URL
-    if (!apiUrl) {
-      // Return empty RSS feed if API URL not configured
-      const baseUrl = 'https://sayedsafi.me'
-      const now = new Date().toUTCString()
-      const emptyRss = `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-  <channel>
-    <title>Sayed Safi - Web Development Blog</title>
-    <link>${baseUrl}</link>
-    <description>Web development blog posts by Sayed Safi, Full-Stack Web Developer from Bangladesh.</description>
-    <language>en-US</language>
-    <lastBuildDate>${now}</lastBuildDate>
-  </channel>
-</rss>`
-      return new NextResponse(emptyRss, {
-        headers: {
-          'Content-Type': 'application/xml; charset=utf-8',
-        },
-      })
-    }
-    
-    const response = await fetch(`${apiUrl}/blog?published=true&limit=20`, {
-      next: { revalidate: 3600 },
-    })
-    
-    if (!response.ok) {
-      return new NextResponse('Error fetching blog posts', { status: 500 })
-    }
-    
-    const data = await response.json()
-    const posts = data?.data?.posts || []
-    
-    const baseUrl = 'https://sayedsafi.me'
-    const now = new Date().toUTCString()
-    
-    const rss = `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
-  <channel>
-    <title>Sayed Safi - Web Development Blog</title>
-    <link>${baseUrl}</link>
-    <description>Web development blog posts by Sayed Safi, Full-Stack Web Developer from Bangladesh. Learn about MERN Stack, Next.js, React, Node.js, MedusaJS, MongoDB, and WordPress.</description>
-    <language>en-US</language>
-    <lastBuildDate>${now}</lastBuildDate>
-    <atom:link href="${baseUrl}/feed.xml" rel="self" type="application/rss+xml"/>
-    <image>
-      <url>${baseUrl}/opengraph-image</url>
-      <title>Sayed Safi - Web Development Blog</title>
-      <link>${baseUrl}</link>
-    </image>
-    ${posts.map((post: any) => `
-    <item>
-      <title><![CDATA[${post.title}]]></title>
-      <link>${baseUrl}/blog/${post.slug}</link>
-      <guid isPermaLink="true">${baseUrl}/blog/${post.slug}</guid>
-      <description><![CDATA[${post.excerpt || ''}]]></description>
-      <pubDate>${new Date(post.date || post.createdAt).toUTCString()}</pubDate>
-      <author>sayedmdsafiuddin@gmail.com (Sayed Safi)</author>
-      <category>${post.category || 'Web Development'}</category>
-      ${post.tags?.map((tag: string) => `<category>${tag}</category>`).join('') || ''}
-      ${post.image ? `<enclosure url="${post.image}" type="image/jpeg" />` : ''}
-    </item>
-    `).join('')}
-  </channel>
-</rss>`
-    
-    return new NextResponse(rss, {
-      headers: {
-        'Content-Type': 'application/xml; charset=utf-8',
-        'Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=86400',
-      },
-    })
-  } catch (error) {
-    console.error('RSS Feed Error:', error)
-    return new NextResponse('Error generating RSS feed', { status: 500 })
-  }
-}
+const escape = (text: string) =>
+  text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;')
 
+/** The blog for feed readers. Posts that cannot be opened are not in it. */
+export async function GET() {
+  const posts = (await getPosts()).slice(0, 20)
+  const newest = posts[0] ? new Date(postDate(posts[0])).toUTCString() : new Date().toUTCString()
+
+  const items = posts
+    .map((p) => {
+      const url = `${SITE_URL}/blog/${p.slug}`
+      const topics = [p.category, ...(p.tags ?? [])].filter((t): t is string => Boolean(t))
+      return `    <item>
+      <title>${escape(p.title)}</title>
+      <link>${url}</link>
+      <guid isPermaLink="true">${url}</guid>
+      <description>${escape(p.excerpt ?? '')}</description>
+      <pubDate>${new Date(postDate(p)).toUTCString()}</pubDate>
+      <dc:creator>${escape(profile.name)}</dc:creator>
+${topics.map((t) => `      <category>${escape(t)}</category>`).join('\n')}
+    </item>`
+    })
+    .join('\n')
+
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>${escape(profile.name)}, blog</title>
+    <link>${SITE_URL}/blog</link>
+    <description>Articles by ${escape(profile.name)} about software, artificial intelligence and online security, in English and Bangla.</description>
+    <language>en</language>
+    <lastBuildDate>${newest}</lastBuildDate>
+    <atom:link href="${SITE_URL}/feed.xml" rel="self" type="application/rss+xml"/>
+${items}
+  </channel>
+</rss>
+`
+  return new Response(xml, { headers: { 'Content-Type': 'application/rss+xml; charset=utf-8' } })
+}

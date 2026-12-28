@@ -45,6 +45,31 @@ export type ApiPost = {
   commentsCount?: number
 }
 
+/** One post with its text and the search settings from the admin. */
+export type ApiArticle = ApiPost & {
+  published?: boolean
+  allowComments?: boolean
+  author?: { name?: string; bio?: string }
+  seoTitle?: string
+  metaDescription?: string
+  ogTitle?: string
+  ogDescription?: string
+  canonicalUrl?: string
+  robots?: { index?: boolean; follow?: boolean }
+}
+
+export type ApiComment = { _id: string; name: string; message: string; rating?: number; createdAt: string }
+
+export type ApiAd = {
+  _id: string
+  title: string
+  description?: string
+  image?: string
+  link: string
+  priority?: number
+  createdAt?: string
+}
+
 /** `widths` lists the AVIF sizes that sit next to the file, see components/Shot.tsx. */
 export type Picture = { src: string; width: number; height: number; widths?: number[] }
 

@@ -21,8 +21,6 @@ const nextConfig = {
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
     minimumCacheTTL: 31536000, // 1 year
     unoptimized: process.env.NODE_ENV === 'development', // Disable optimization in dev for faster loading
-    dangerouslyAllowSVG: true,
-    contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
     // Note: quality is set per Image component (default is 75 in Next.js)
     remotePatterns: [
       {
@@ -83,7 +81,7 @@ const nextConfig = {
         ],
       },
       {
-        source: '/:all*(svg|jpg|png|webp|avif)',
+        source: '/:all*(svg|jpg|png|webp|avif|woff2)',
         headers: [
           {
             key: 'Cache-Control',

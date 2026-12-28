@@ -1,8 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import Numbers from '@/components/about/Numbers'
-import Footer from '@/components/Footer'
-import Header from '@/components/Header'
 import Timeline from '@/components/home/Timeline'
 import JsonLd from '@/components/JsonLd'
 import LoadMotion from '@/components/motion/LoadMotion'
@@ -31,7 +29,6 @@ export default async function AboutPage() {
 
   return (
     <>
-      <Header />
       <main id="main">
         <div className={s.rail}>
           <div className={s.photo}>
@@ -139,7 +136,6 @@ export default async function AboutPage() {
 
         <Closing title="Want to work with me?" />
       </main>
-      <Footer />
       <LoadMotion scene="about" />
       <JsonLd data={profilePage} />
       <JsonLd data={breadcrumbs([{ name: 'Home', path: '/' }, { name: 'About', path: '/about' }])} />

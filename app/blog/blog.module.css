@@ -1,0 +1,22 @@
+.intro {
+  padding: clamp(1.75rem, 4vw, 3.5rem) var(--gut) clamp(1.75rem, 2.6vw, 2.5rem);
+}
+
+.intro h1,
+.intro p {
+  margin: 0;
+}
+
+.intro p {
+  max-width: 34em;
+  margin-top: 0.75rem;
+  color: var(--ink-soft);
+}
+
+.ads {
+  padding-top: var(--section);
+}
+
+.end {
+  padding-top: clamp(2rem, 5vw, 5rem);
+}

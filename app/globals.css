@@ -2,9 +2,17 @@
 @tailwind components;
 @tailwind utilities;
 
+@font-face {
+  font-family: 'Anek Bangla';
+  src: url('/fonts/anek-bangla.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+  unicode-range: U+0951-0952, U+0964-0965, U+0980-09FE, U+1CD0-1CFA, U+200C-200D, U+25CC, U+A8F1;
+}
+
 /*
   Colours are sampled from Safi's podium photo: the grey wall, the blue board
-  behind him, the wooden podium and the aluminium laptop. The dark theme is the
+  behind Safi, the wooden podium and the aluminium laptop. The dark theme is the
   same room with the lights off.
 */
 :root {
@@ -23,6 +31,7 @@
   --on-wood-soft: #cdc1b1;
   --rail: #88878d;
   --link: #1b4576;
+  --mark: #265fa1;
   --focus: #16203a;
   --good: #14603a;
   --bad: #9c1f1f;
@@ -48,6 +57,7 @@
   --wood: #46371f;
   --rail: #7b7269;
   --link: #a9c9ee;
+  --mark: #4d86c9;
   --focus: #f0ece7;
   --good: #8fd6ac;
   --bad: #ffb0a6;
@@ -75,7 +85,7 @@
     margin: 0;
     background: var(--wall);
     color: var(--ink);
-    font-family: var(--font-anek-bangla), var(--font-anek), system-ui, sans-serif;
+    font-family: 'Anek Bangla', var(--font-anek), system-ui, sans-serif;
     font-size: 1.125rem;
     line-height: 1.55;
     -webkit-font-smoothing: antialiased;
@@ -228,14 +238,10 @@
   color: var(--ink);
   opacity: 1;
   text-decoration: underline;
-  text-decoration-color: var(--board);
+  text-decoration-color: var(--mark);
   text-decoration-thickness: 0.09em;
   text-decoration-skip-ink: none;
   text-underline-offset: 0.11em;
-}
-
-.dark .pick[aria-pressed='true'] {
-  text-decoration-color: #4d86c9;
 }
 
 .pick:disabled {

@@ -2,8 +2,6 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound, permanentRedirect } from 'next/navigation'
 import type { CSSProperties } from 'react'
-import Footer from '@/components/Footer'
-import Header from '@/components/Header'
 import JsonLd from '@/components/JsonLd'
 import LoadMotion from '@/components/motion/LoadMotion'
 import Shot from '@/components/Shot'
@@ -66,7 +64,6 @@ export default async function ProjectPage({ params }: Props) {
 
   return (
     <>
-      <Header />
       <main id="main">
         <article>
           <header
@@ -187,7 +184,6 @@ export default async function ProjectPage({ params }: Props) {
 
         <Closing />
       </main>
-      <Footer />
       <LoadMotion scene="project" />
       <JsonLd data={projectWork({ name: p.name, what, path: projectHref(p), image: p.shot.src, link: p.link })} />
       <JsonLd

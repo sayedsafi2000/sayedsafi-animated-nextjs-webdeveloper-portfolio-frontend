@@ -1,5 +1,6 @@
-/* Written on the board: white lines, no boxes. */
+/* Written on the board: lines, no boxes. They take the colour of the text around them. */
 .form {
+  --error: #ffdcd3;
   display: grid;
   gap: 1.35rem;
 }
@@ -16,10 +17,10 @@
   min-height: 52px;
   padding: 0.5rem 0;
   border: 0;
-  border-bottom: 2px solid rgb(255 255 255 / 0.6);
+  border-bottom: 2px solid color-mix(in srgb, currentColor 60%, transparent);
   border-radius: 0;
   background: transparent;
-  color: #fff;
+  color: inherit;
   font-size: 1.35rem;
   line-height: 1.35;
 }
@@ -32,17 +33,17 @@
 .field textarea:focus-visible {
   /* See-through on purpose: high-contrast modes draw it in their own colour. */
   outline: 3px solid transparent;
-  border-bottom-color: #fff;
-  box-shadow: 0 3px 0 0 #fff;
+  border-bottom-color: currentColor;
+  box-shadow: 0 3px 0 0 currentColor;
 }
 
 .field [aria-invalid] {
-  border-bottom-color: #ffd0c4;
+  border-bottom-color: var(--error);
 }
 
 .error {
   margin: 0.4rem 0 0;
-  color: #ffdcd3;
+  color: var(--error);
   font-weight: 600;
 }
 

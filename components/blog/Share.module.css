@@ -1,0 +1,25 @@
+.share {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--link);
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-thickness: 0.07em;
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+:global(html:not(.js)) .share {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .share:hover {
+    text-decoration-thickness: 0.14em;
+  }
+}

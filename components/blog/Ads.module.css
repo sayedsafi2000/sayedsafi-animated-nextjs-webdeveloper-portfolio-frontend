@@ -1,0 +1,66 @@
+.ads {
+  padding: 0 var(--gut);
+}
+
+.ads > p {
+  margin: 0 0 0.6rem;
+  color: var(--ink-soft);
+  font-size: 1rem;
+}
+
+.ads ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: 1.5rem;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ads a {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  align-items: center;
+  gap: 1.25rem;
+  max-width: 44rem;
+  text-decoration: none;
+}
+
+.picture {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: var(--wall-deep);
+}
+
+.picture img {
+  object-fit: cover;
+}
+
+.words b {
+  display: block;
+  font-size: 1.35rem;
+  line-height: 1.25;
+}
+
+.words span {
+  display: block;
+  margin-top: 0.35rem;
+  color: var(--ink-soft);
+  line-height: 1.45;
+}
+
+@media (min-width: 700px) {
+  .ads a {
+    grid-template-columns: 11rem minmax(0, 1fr);
+    gap: 1.75rem;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ads a:hover b {
+    text-decoration: underline;
+  }
+}

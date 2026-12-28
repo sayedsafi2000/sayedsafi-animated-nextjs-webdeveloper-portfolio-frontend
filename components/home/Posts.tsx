@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { postDate } from '@/lib/content'
-import { formatDate, isBangla } from '@/lib/text'
+import { formatDate, isBangla, shown } from '@/lib/text'
 import type { ApiPost } from '@/lib/types'
 import s from './Posts.module.css'
 
@@ -18,7 +18,7 @@ export default function Posts({ posts }: { posts: ApiPost[] }) {
           return (
             <li key={p.slug}>
               <h3 lang={lang}>
-                <Link href={`/blog/${p.slug}`}>{p.title}</Link>
+                <Link href={`/blog/${p.slug}`}>{shown(p.title)}</Link>
               </h3>
               {i === 0 && p.excerpt && (
                 <p className={s.excerpt} lang={isBangla(p.excerpt) ? 'bn' : undefined}>

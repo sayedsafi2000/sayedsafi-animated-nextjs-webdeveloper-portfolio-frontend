@@ -1,101 +1,209 @@
-'use client'
+import type { Metadata } from 'next'
+import Link from 'next/link'
+import { notFound } from 'next/navigation'
+import Ads from '@/components/blog/Ads'
+import ArticlePicture from '@/components/blog/ArticlePicture'
+import BanglaFont from '@/components/blog/BanglaFont'
+import Comments from '@/components/blog/Comments'
+import Contents from '@/components/blog/Contents'
+import CountView from '@/components/blog/CountView'
+import Share from '@/components/blog/Share'
+import JsonLd from '@/components/JsonLd'
+import Shot from '@/components/Shot'
+import Closing from '@/components/site/Closing'
+import { readArticle } from '@/lib/article'
+import { getAds, getArticle, getComments, getPosts, getProjects, postDate } from '@/lib/content'
+import { projectHref } from '@/lib/links'
+import { pageMeta } from '@/lib/meta'
+import { listed, pictureOf, projectOf } from '@/lib/posts'
+import { portrait, profile } from '@/lib/profile'
+import { articleData, breadcrumbs } from '@/lib/schema'
+import { isBangla, shown } from '@/lib/text'
+import s from './article.module.css'
 
-import { useEffect, useState } from 'react'
-import { useParams, notFound } from 'next/navigation'
-import BlogDetail from '@/components/BlogDetail'
-import { blogAPI } from '@/lib/api'
+export const revalidate = 3600
 
-interface BlogPost {
-  _id: string
-  slug: string
-  title: string
-  excerpt: string
-  content: string
-  date: string
-  readTime: string
-  category: string
-  image: string
-  imageAlt?: string
-  link: string
-  tags: string[]
-  published: boolean
-  status?: 'draft' | 'published' | 'scheduled'
-  commentsCount?: number
-  ratingsCount?: number
-  ratingsTotal?: number
-  ratingsAverage?: number
-  author?: {
-    name: string
-    bio: string
-    image: string
+type Props = { params: { slug: string } }
+
+export async function generateStaticParams() {
+  return (await getPosts()).map((p) => ({ slug: p.slug }))
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const post = await getArticle(params.slug)
+  if (!post) return { title: 'Article not found', robots: { index: false } }
+  const title = post.seoTitle || post.title
+  const description = post.metaDescription || post.excerpt || post.title
+  const base = pageMeta({ title, description, path: `/blog/${post.slug}`, type: 'article' })
+  return {
+    ...base,
+    alternates: { canonical: post.canonicalUrl || `/blog/${post.slug}` },
+    keywords: post.tags,
+    robots: { index: post.robots?.index !== false, follow: post.robots?.follow !== false },
+    openGraph: {
+      ...base.openGraph,
+      type: 'article',
+      title: post.ogTitle || title,
+      description: post.ogDescription || description,
+      publishedTime: postDate(post),
+      modifiedTime: post.updatedAt || postDate(post),
+      authors: [profile.name],
+      tags: post.tags,
+    },
+    twitter: { ...base.twitter, title: post.ogTitle || title, description: post.ogDescription || description },
   }
 }
 
-export default function BlogPostPage() {
-  const params = useParams()
-  const slug = params.slug as string
-  const [post, setPost] = useState<BlogPost | null>(null)
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState(false)
+export default async function ArticlePage({ params }: Props) {
+  const post = await getArticle(params.slug)
+  if (!post) notFound()
 
-  useEffect(() => {
-    const fetchPost = async () => {
-      try {
-        setLoading(true)
-        const response = await blogAPI.getBySlug(slug)
-        if (response.data.post && response.data.post.published) {
-          setPost(response.data.post)
-        } else {
-          setError(true)
-        }
-      } catch (error) {
-        console.error('Error fetching blog post:', error)
-        setError(true)
-      } finally {
-        setLoading(false)
-      }
-    }
+  const [posts, projects, ads, talk] = await Promise.all([getPosts(), getProjects(), getAds(), getComments(post.slug)])
+  const project = projectOf(post.slug, projects)
+  const picture = await pictureOf(post, project)
+  const text = readArticle(post.content)
+  const { bangla, date, iso } = listed(post)
+  const lang = bangla ? 'bn' : undefined
+  const comments = Math.max(post.commentsCount ?? 0, talk.comments.length)
+  // Posts on the same topic first, then the newest.
+  const more = posts
+    .filter((p) => p.slug !== post.slug)
+    .sort((a, b) => Number(b.category === post.category) - Number(a.category === post.category))
+    .slice(0, 3)
+    .map(listed)
 
-    if (slug) {
-      fetchPost()
-    }
-  }, [slug])
+  return (
+    <>
+      <main id="main">
+        <article className={s.article}>
+          <header className={s.head} data-picture={picture ? '' : undefined}>
+            <div className={s.words}>
+              <Link href="/blog" className="link tap">
+                All blog posts
+              </Link>
+              <h1 lang={lang}>{shown(post.title)}</h1>
+              {post.excerpt && (
+                <p className={s.excerpt} lang={isBangla(post.excerpt) ? 'bn' : undefined}>
+                  {post.excerpt}
+                </p>
+              )}
+              <p className={s.meta}>
+                <time dateTime={iso}>{date}</time>
+                {post.readTime && <span>{post.readTime}</span>}
+                {post.category && <span>{post.category}</span>}
+                {Boolean(post.ratingsCount) && (
+                  <span>
+                    Rated {post.ratingsAverage} of 5 by {post.ratingsCount}{' '}
+                    {post.ratingsCount === 1 ? 'reader' : 'readers'}
+                  </span>
+                )}
+                {comments > 0 && (
+                  <a href="#comments" className="link tap">
+                    {comments === 1 ? '1 comment' : `${comments} comments`}
+                  </a>
+                )}
+                <Share title={post.title} />
+              </p>
+            </div>
+            {picture && (
+              <div className={s.picture} data-tall={picture.height > picture.width ? '' : undefined}>
+                <ArticlePicture
+                  picture={picture}
+                  alt={post.imageAlt || ''}
+                  sizes="(min-width: 1024px) 34vw, 100vw"
+                  eager
+                />
+              </div>
+            )}
+          </header>
 
-  if (loading) {
-    return (
-      <div className="min-h-screen bg-white dark:bg-gray-900 pt-20 flex items-center justify-center">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
-      </div>
-    )
-  }
+          <div className={s.strip} aria-hidden="true" />
 
-  if (error || !post) {
-    notFound()
-  }
+          <div className={s.body}>
+            {text.parts.length > 2 ? <Contents parts={text.parts} label="In this article" /> : <div />}
+            <div>
+              <div className={s.text} lang={lang} dangerouslySetInnerHTML={{ __html: text.html }} />
 
-  // Transform API post to match BlogDetail component interface
-  const blogPost = {
-    slug: post.slug,
-    title: post.title,
-    excerpt: post.excerpt,
-    content: post.content,
-    date: post.date,
-    readTime: post.readTime,
-    category: post.category,
-    image: post.image,
-    imageAlt: post.imageAlt,
-    link: post.link,
-    tags: post.tags || [],
-    commentsCount: post.commentsCount || 0,
-    ratingsCount: post.ratingsCount || 0,
-    ratingsTotal: post.ratingsTotal || 0,
-    ratingsAverage: typeof post.ratingsAverage === 'number' ? post.ratingsAverage : undefined,
-    author: post.author || {
-      name: 'Sayed Safi',
-      bio: 'Full-Stack Web Developer specializing in modern web technologies',
-      image: '/sayed-safi.jpg'
-    }
-  }
+              {project && (
+                <aside className={s.project} aria-label={`About ${project.name}`}>
+                  <span className={s.thumb}>
+                    <Shot picture={project.phone ?? project.shot} alt="" fill sizes="112px" />
+                  </span>
+                  <div>
+                    <p lang={lang}>{bangla ? `${project.name}-এর demo দেখতে চান?` : `Want to see ${project.name}?`}</p>
+                    <p className={s.actions} lang={lang}>
+                      <Link href="/contact" className="btn btn-fill">
+                        {bangla ? 'যোগাযোগ করুন' : 'Contact me'}
+                      </Link>
+                      <Link href={projectHref(project)} className="link tap">
+                        {bangla ? 'প্রজেক্টটি দেখুন' : 'See the project'}
+                      </Link>
+                    </p>
+                  </div>
+                </aside>
+              )}
 
-  return <BlogDetail post={blogPost} />
+              <footer className={s.author}>
+                <span className={s.face}>
+                  <Shot picture={portrait} alt="" fill sizes="80px" />
+                </span>
+                <p>
+                  Written by{' '}
+                  <Link href="/about" className="link">
+                    {post.author?.name || profile.name}
+                  </Link>
+                  <span>{post.author?.bio || profile.role}</span>
+                </p>
+              </footer>
+              {Boolean(post.tags?.length) && <p className={s.tags}>Tags: {post.tags?.join(', ')}</p>}
+            </div>
+          </div>
+        </article>
+
+        {ads.length > 0 && (
+          <div className={s.ads}>
+            <Ads ads={ads} />
+          </div>
+        )}
+
+        <Comments
+          slug={post.slug}
+          initial={talk.comments}
+          total={comments}
+          pages={talk.pages}
+          allowed={post.allowComments !== false}
+        />
+
+        {more.length > 0 && (
+          <section className={s.more} aria-labelledby="more-title">
+            <h2 id="more-title" className="heading">
+              Read next
+            </h2>
+            <ul>
+              {more.map((p) => (
+                <li key={p.slug}>
+                  <h3 lang={p.bangla ? 'bn' : undefined}>
+                    <Link href={`/blog/${p.slug}`}>{shown(p.title)}</Link>
+                  </h3>
+                  <p>{p.topic}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        <Closing title="Want to work with me?" />
+      </main>
+      {bangla && <BanglaFont />}
+      <CountView slug={post.slug} />
+      <JsonLd data={articleData(post, { words: text.words, comments, image: picture?.src, lang: lang ?? 'en' })} />
+      <JsonLd
+        data={breadcrumbs([
+          { name: 'Home', path: '/' },
+          { name: 'Blog', path: '/blog' },
+          { name: post.title, path: `/blog/${post.slug}` },
+        ])}
+      />
+    </>
+  )
 }

@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from 'next'
 import localFont from 'next/font/local'
-import './legacy.css'
 import './globals.css'
+import Footer from '@/components/Footer'
+import Header from '@/components/Header'
 import PageTracker from '@/components/PageTracker'
 import { ThemeProvider } from '@/components/ThemeProvider'
 import { profile, SITE_URL } from '@/lib/profile'
@@ -10,7 +11,7 @@ import { siteGraph } from '@/lib/schema'
 /**
  * One typeface for the whole site: Anek Bangla (Ek Type, SIL Open Font License).
  * The Latin part carries every weight and width. The Bangla part is a lighter
- * cut that is only downloaded on pages that contain Bangla text.
+ * cut in public/fonts that is only downloaded on pages that contain Bangla.
  */
 const anek = localFont({
   src: './fonts/anek-latin.woff2',
@@ -19,18 +20,6 @@ const anek = localFont({
   variable: '--font-anek',
   adjustFontFallback: 'Arial',
   declarations: [{ prop: 'font-stretch', value: '75% 125%' }],
-})
-
-const anekBangla = localFont({
-  src: './fonts/anek-bangla.woff2',
-  weight: '400 700',
-  display: 'swap',
-  variable: '--font-anek-bangla',
-  preload: false,
-  adjustFontFallback: false,
-  declarations: [
-    { prop: 'unicode-range', value: 'U+0951-0952, U+0964-0965, U+0980-09FE, U+1CD0-1CFA, U+200C-200D, U+25CC, U+A8F1' },
-  ],
 })
 
 const description =
@@ -78,7 +67,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${anek.variable} ${anekBangla.variable}`}>
+    <html lang="en" suppressHydrationWarning className={anek.variable}>
       <head>
         {/* Scroll scenes only change the layout when JavaScript can drive them. */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
@@ -92,7 +81,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </a>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
           <PageTracker />
+          <Header />
           {children}
+          <Footer />
         </ThemeProvider>
       </body>
     </html>
