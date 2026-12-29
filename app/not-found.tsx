@@ -1,9 +1,9 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import Unfinished from '@/components/site/Unfinished'
 import { selectedSlugs } from '@/data/projects'
 import { getProjects } from '@/lib/content'
 import { projectHref } from '@/lib/links'
-import s from './not-found.module.css'
 
 export const metadata: Metadata = { title: 'Page not found', robots: { index: false } }
 
@@ -19,17 +19,16 @@ export default async function NotFound() {
   const all = await getProjects()
   const projects = selectedSlugs.flatMap((slug) => all.find((p) => p.slug === slug) ?? [])
   return (
-    <main id="main" className={s.page}>
-      <h1 className="lettering">This page is not here</h1>
+    <Unfinished title="This page is not here">
       <p>The address may have changed, or it has a typing mistake. Here is what you can open instead.</p>
-      <ul className={`${s.pages} lettering`}>
+      <ul>
         {pages.map((x) => (
           <li key={x.href}>
             <Link href={x.href}>{x.name}</Link>
           </li>
         ))}
       </ul>
-      <p className={s.projects}>
+      <p>
         Or go straight to a project:{' '}
         {projects.map((p, i) => (
           <span key={p.slug}>
@@ -40,6 +39,6 @@ export default async function NotFound() {
           </span>
         ))}
       </p>
-    </main>
+    </Unfinished>
   )
 }

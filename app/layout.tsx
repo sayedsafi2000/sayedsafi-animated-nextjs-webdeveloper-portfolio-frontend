@@ -7,23 +7,23 @@ import Header from '@/components/Header'
 import PageTracker from '@/components/PageTracker'
 import { ThemeProvider } from '@/components/ThemeProvider'
 import { home } from '@/lib/meta'
+import { ownCloth } from '@/lib/own-cloth'
 import { profile, SITE_URL } from '@/lib/profile'
 import { siteGraph } from '@/lib/schema'
 import { shareImages } from '@/lib/share'
-import { wall } from '@/lib/theme'
+import { paper } from '@/lib/theme'
 
 /**
- * One typeface for the whole site: Anek Bangla (Ek Type, SIL Open Font License).
- * The Latin part carries every weight and width. The Bangla part is a lighter
- * cut in public/fonts that is only downloaded on pages that contain Bangla.
+ * One typeface for the whole site: Google Sans (SIL Open Font License, see
+ * fonts/OFL.txt). Its Bangla part is in public/fonts and is only downloaded on
+ * pages that contain Bangla.
  */
-const anek = localFont({
-  src: './fonts/anek-latin.woff2',
-  weight: '300 800',
+const sans = localFont({
+  src: './fonts/google-sans-latin.woff2',
+  weight: '400 700',
   display: 'swap',
-  variable: '--font-anek',
+  variable: '--font-sans',
   adjustFontFallback: false, // see fonts/stand-in.css
-  declarations: [{ prop: 'font-stretch', value: '75% 125%' }],
 })
 
 export const metadata: Metadata = {
@@ -64,13 +64,14 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning className={anek.variable}>
+    <html lang="en" suppressHydrationWarning className={sans.variable}>
       <head>
         {/* Scroll scenes only change the layout when JavaScript can drive them. */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
         {/* Written here and not in `viewport`, so that a new page does not undo what the theme switch sets. */}
-        <meta name="theme-color" media="(prefers-color-scheme: light)" content={wall.light} />
-        <meta name="theme-color" media="(prefers-color-scheme: dark)" content={wall.dark} />
+        <meta name="theme-color" media="(prefers-color-scheme: light)" content={paper.light} />
+        <meta name="theme-color" media="(prefers-color-scheme: dark)" content={paper.dark} />
+        <style dangerouslySetInnerHTML={{ __html: ownCloth }} />
         <link rel="alternate" type="application/rss+xml" title="Sayed Safi blog" href="/feed.xml" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteGraph) }} />
         <script src="https://analytics.ahrefs.com/analytics.js" data-key="K7uMqN9r0BicLjObVByuXA" async></script>

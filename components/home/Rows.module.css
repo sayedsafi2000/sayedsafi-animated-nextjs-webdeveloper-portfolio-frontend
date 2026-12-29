@@ -1,0 +1,84 @@
+.all {
+  overflow: hidden;
+  overflow: clip;
+}
+
+/* The colour of a row is a thread of its own, so that it can be drawn across the page. */
+.all i {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--pale);
+}
+
+.head,
+.rows li {
+  position: relative;
+  z-index: 0;
+}
+
+.head i {
+  background: var(--mid);
+}
+
+.head h2 {
+  margin: 0;
+  padding-block: 1.3rem 1.45rem;
+  font-size: clamp(2rem, 3vw, 2.9rem);
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+
+.rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rows li {
+  display: grid;
+  gap: 0.35rem clamp(1.5rem, 4vw, 4.5rem);
+  padding-block: 1.4rem 1.5rem;
+}
+
+.rows p,
+.rows h3 {
+  margin: 0;
+}
+
+.rows h3 {
+  font-size: clamp(1.4rem, 1.95vw, 1.9rem);
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+}
+
+.rows .when {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.rows .text {
+  color: var(--soft);
+}
+
+@media (min-width: 760px) {
+  .rows li {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
+    align-items: center;
+    padding-block: 1.6rem 1.7rem;
+  }
+
+  .rows .text {
+    grid-column: 2;
+  }
+}
+
+@media (min-width: 1000px) {
+  .rows li {
+    grid-template-columns: minmax(0, 2.6fr) minmax(0, 5fr) minmax(0, 5fr);
+  }
+
+  .rows .text {
+    grid-column: auto;
+  }
+}

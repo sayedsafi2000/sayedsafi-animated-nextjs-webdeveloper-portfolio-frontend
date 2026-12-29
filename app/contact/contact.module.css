@@ -1,94 +1,81 @@
-.write {
-  padding: 1.75rem var(--gut) 1rem;
+/* A sheet of paper on the cloth of the shirt, and Safi beside it. */
+.talk {
+  position: relative;
+  padding: 1.25rem 0.9rem 80vw;
+  overflow: hidden;
+  overflow: clip;
 }
 
-.write h1,
-.write > p {
+.sheet {
+  position: relative;
+  padding: 1.75rem 1.25rem 1.25rem;
+  background: var(--paper);
+}
+
+.sheet h1 {
+  font-size: clamp(2.9rem, 12.6vw, 4.6rem);
+}
+
+.sheet p {
   margin: 0;
 }
 
-.write h1 {
-  font-size: clamp(3.2rem, 15vw, 6rem);
+.sheet .lead {
+  margin-block: 1rem 1.75rem;
+  color: var(--soft);
+  font-size: clamp(1.1875rem, 1.6vw, 1.5rem);
+  line-height: 1.42;
 }
 
-.write > p {
-  max-width: 24em;
-  margin: 1.1rem 0 2rem;
-  font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.55rem);
-  line-height: 1.35;
+.person {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 96vw;
+  pointer-events: none;
 }
 
-/* The form stands on the wall here, so its lines are drawn in ink. */
-.write form {
-  --error: var(--bad);
-  max-width: 40rem;
-}
-
-.write button {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--wall);
-}
-
-.board {
-  position: relative;
-  display: flex;
-  justify-content: center;
-  height: min(88vw, 30rem);
-  margin-top: 1rem;
-  overflow: hidden;
-  overflow: clip;
-  background: var(--board);
-}
-
-.board img {
+.person img {
   display: block;
-  width: min(80vw, 27rem);
-  max-width: none;
+  width: 100%;
   height: auto;
-  margin-top: 1.75rem;
+  filter: drop-shadow(0 16px 30px rgb(21 32 63 / 0.28));
 }
 
 .direct {
-  padding: 2.5rem var(--gut) clamp(3.5rem, 6vw, 6rem);
-}
-
-.direct h2,
-.direct dl,
-.direct dd {
-  margin: 0;
+  padding-block: var(--section);
 }
 
 .direct h2 {
-  font-size: 1.25rem;
-  font-weight: 600;
+  margin: 0;
+  font-size: clamp(1.4rem, 1.9vw, 1.85rem);
 }
 
-/* The address itself is the headline: it fills the width of the page. */
 .mail {
-  display: block;
-  width: fit-content;
-  min-height: 44px;
-  margin: 0.35rem 0 0 -0.03em;
-  padding: 0.18em 0 0.22em;
-  font-size: clamp(1.9rem, 8.2vw, 9.6rem);
-  line-height: 1;
-  text-decoration: none;
-  white-space: nowrap;
+  display: inline-block;
+  margin-top: 0.75rem;
+  padding-block: 0.1em 0.18em;
+  font-size: clamp(2rem, 6.3vw, 6.1rem);
+  font-weight: 600;
+  letter-spacing: -0.055em;
+  line-height: 1.02;
+  text-decoration-thickness: 0.05em;
+  text-underline-offset: 0.13em;
 }
 
 .direct dl {
   display: grid;
-  gap: 1.25rem;
-  margin-top: 1.5rem;
+  gap: 1.6rem 3rem;
+  margin: 2.75rem 0 0;
 }
 
 .direct dt {
-  color: var(--ink-soft);
+  font-weight: 600;
 }
 
 .direct dd {
-  font-weight: 600;
+  margin: 0;
+  color: var(--soft);
 }
 
 .social {
@@ -97,52 +84,35 @@
   gap: 0 1.5rem;
 }
 
-@media (min-width: 700px) {
+.direct .social a {
+  color: var(--ink);
+}
+
+@media (min-width: 760px) {
   .direct dl {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1.25rem clamp(2.5rem, 7vw, 7rem);
+    grid-template-columns: repeat(auto-fit, minmax(13rem, auto));
+    justify-content: start;
   }
 }
 
-@media (min-width: 960px) {
+@media (min-width: 1000px) {
   .talk {
-    display: grid;
-    grid-template-columns: minmax(0, 55fr) minmax(0, 45fr);
+    min-height: calc(100svh - var(--header));
+    padding: clamp(1.75rem, 3.4vw, 3.25rem) var(--side);
   }
 
-  .write {
-    align-self: center;
-    padding: clamp(2rem, 3.6vw, 4rem) 6vw clamp(2.5rem, 3.6vw, 4rem) var(--gut);
+  .sheet {
+    width: 47%;
+    padding: clamp(1.9rem, 3vw, 3.25rem) clamp(1.9rem, 3.2vw, 3.5rem) clamp(1.25rem, 2vw, 2rem);
   }
 
-  .write h1 {
-    font-size: clamp(4rem, 6.7vw, 8rem);
+  .sheet h1 {
+    font-size: clamp(3.2rem, 5vw, 5.4rem);
   }
 
-  .board {
-    align-items: flex-end;
-    height: auto;
-    min-height: min(52rem, calc(100svh - var(--header)));
-    margin: 0;
-  }
-
-  /* Safi stands on the lower edge of the board, a little into the page. */
-  .board img {
-    position: absolute;
-    bottom: 0;
-    left: 50%;
-    width: min(41vw, 44rem);
-    margin: 0 0 -5%;
-    transform: translateX(-50%);
-  }
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .mail:hover {
-    text-decoration: underline;
-    text-decoration-color: var(--mark);
-    text-decoration-thickness: 0.07em;
-    text-underline-offset: 0.12em;
+  .person {
+    left: auto;
+    right: max(1vw, calc(var(--side) - 5vw));
+    width: min(47vw, 100svh, 56rem);
   }
 }

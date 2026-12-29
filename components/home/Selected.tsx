@@ -1,74 +1,62 @@
 import Link from 'next/link'
 import type { CSSProperties } from 'react'
-import Shot from '@/components/Shot'
+import Cloth from '@/components/Cloth'
+import Screens from '@/components/projects/Screens'
 import type { Project } from '@/lib/content'
 import { projectHref } from '@/lib/links'
 import s from './Selected.module.css'
 
+/** Each project lies on its own check. On computers the next check is woven over the last one while the page scrolls. */
 export default function Selected({ projects, total }: { projects: Project[]; total: number }) {
   return (
-    <section className={s.section} id="projects" aria-labelledby="projects-title">
-      <div className={s.head}>
-        <h2 id="projects-title" className="heading">
-          Selected projects
-        </h2>
-        <Link href="/projects" className="link tap">
-          All {total} projects
-        </Link>
-      </div>
+    <section id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title" className={`wrap heading ${s.heading}`}>
+        Selected projects
+      </h2>
 
-      <div className={s.scene} data-scene style={{ '--boards': projects.length } as CSSProperties}>
+      <div className={s.scene} data-scene style={{ '--projects': projects.length } as CSSProperties}>
         <div className={s.stage}>
           {projects.map((p) => {
             const { what, did, has, stack } = p.study
             return (
-              <article
-                key={p.slug}
-                className={`${s.board} ${s[p.slug.replace(/-(\w)/g, (_, c) => c.toUpperCase())] ?? ''}`}
-                style={{ '--bg': p.board, '--on': p.on } as CSSProperties}
-                data-board
-              >
-                <div className={s.words}>
-                  <h3 className="lettering" translate="no">
-                    {p.name}
-                  </h3>
-                  <p className={s.what}>{what}</p>
-                  <ul>
-                    {(has.length ? has : did).slice(0, 3).map((line) => (
-                      <li key={line}>{line}</li>
-                    ))}
-                  </ul>
-                  <p className={s.stack}>Built with {stack.join(', ')}.</p>
-                  <p className={s.links}>
-                    <Link href={projectHref(p)} className="btn">
-                      Read about {p.name}
-                    </Link>
-                    {p.link && (
-                      <a href={p.link} className="tap" rel="noopener">
-                        Visit the website
-                      </a>
-                    )}
-                  </p>
-                </div>
-                <div className={s.shots}>
-                  <div className={s.shot} data-shot>
-                    <Shot
-                      picture={p.shot}
-                      alt={`The ${p.name} home screen`}
-                      sizes={p.shot.width < 600 ? '422px' : '(min-width: 1024px) 66vw, 92vw'}
-                    />
+              <article key={p.slug} className={s.project} data-project>
+                <Cloth check={p.check} ribbons />
+                <div className={`wrap ${s.inner}`}>
+                  <div className={s.card} data-card>
+                    <h3 translate="no">{p.name}</h3>
+                    <p className={s.what}>{what}</p>
+                    <ul>
+                      {(has.length ? has : did).slice(0, 3).map((line) => (
+                        <li key={line}>{line}</li>
+                      ))}
+                    </ul>
+                    <p className={s.stack}>Built with {stack.join(', ')}.</p>
+                    <p className={s.links}>
+                      <Link href={projectHref(p)} className="link tap">
+                        Read about {p.name}
+                      </Link>
+                      {p.link && (
+                        <a href={p.link} className="link tap" rel="noopener">
+                          Visit the website
+                        </a>
+                      )}
+                    </p>
                   </div>
-                  {p.phone && (
-                    <div className={s.phone}>
-                      <Shot picture={p.phone} alt={`${p.name} on a phone`} sizes="(min-width: 1024px) 17vw, 30vw" />
-                    </div>
-                  )}
+                  <div className={s.screens} data-screens>
+                    <Screens project={p} sizes="(min-width: 1000px) 58vw, 92vw" />
+                  </div>
                 </div>
               </article>
             )
           })}
         </div>
       </div>
+
+      <p className={`wrap ${s.all}`}>
+        <Link href="/projects" className="btn">
+          All {total} projects
+        </Link>
+      </p>
     </section>
   )
 }

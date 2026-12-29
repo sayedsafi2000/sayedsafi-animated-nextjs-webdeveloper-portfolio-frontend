@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import JsonLd from '@/components/JsonLd'
 import LoadMotion from '@/components/motion/LoadMotion'
-import Wall from '@/components/projects/Wall'
+import Quilt from '@/components/projects/Quilt'
 import Closing from '@/components/site/Closing'
 import { getProjects } from '@/lib/content'
 import { projectHref } from '@/lib/links'
@@ -30,6 +30,7 @@ export default async function ProjectsPage() {
     demo: p.demo,
     kind: p.kind,
     wordpress: !p.isCustomCode,
+    check: p.check,
     shot: p.shot,
     phone: p.phone,
   }))
@@ -37,16 +38,19 @@ export default async function ProjectsPage() {
   return (
     <>
       <main id="main">
-        <div className={s.intro}>
-          <h1 className="heading">Projects</h1>
+        <div className={`wrap ${s.intro}`}>
+          <h1 className="display">Projects</h1>
           <p>
-            Online stores, websites, learning platforms and software I have built. Template builds are marked as demos.
+            Online stores, websites, learning platforms and software I have built. Each one lies on a cloth in the
+            colours of its own design. Template builds are marked as demos.
           </p>
         </div>
-        <Wall items={items} />
-        <Closing title="Have a project in mind?" />
+        <Quilt items={items} />
+        <div className={s.end}>
+          <Closing title="Have a project in mind?" />
+        </div>
       </main>
-      <LoadMotion scene="wall" />
+      <LoadMotion scene="page" />
       <JsonLd data={projectList(projects.map((p) => ({ name: p.name, path: projectHref(p) })))} />
       <JsonLd data={breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Projects', path: '/projects' }])} />
     </>

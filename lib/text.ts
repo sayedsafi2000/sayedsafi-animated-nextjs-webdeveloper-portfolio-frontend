@@ -9,3 +9,6 @@ export const formatDate = (iso: string) => {
   const d = new Date(iso)
   return Number.isNaN(d.getTime()) ? '' : fmt.format(d)
 }
+
+/** Keeps short facts such as "12 min read" or "21 April 2026" on one line. */
+export const whole = (text: string) => text.replace(/ /g, '\u00a0')

@@ -1,112 +1,100 @@
 .intro {
-  padding: clamp(1.75rem, 4vw, 3.5rem) var(--gut) clamp(2rem, 3.4vw, 3.25rem);
+  display: grid;
+  gap: 1.25rem 3.75rem;
+  padding-block: clamp(1.75rem, 4.4vw, 4rem) clamp(2rem, 4vw, 3.5rem);
 }
 
-.intro h1,
+.intro h1 {
+  margin-left: -0.05em;
+  font-size: clamp(4.4rem, 11.4vw, 11rem);
+}
+
 .intro p {
+  max-width: 34em;
   margin: 0;
+  color: var(--soft);
 }
 
-.intro p {
-  max-width: 32em;
-  margin-top: 0.75rem;
-  color: var(--ink-soft);
-}
-
+/* Four smaller services on the pale side of the cloth */
 .more {
   display: grid;
-  gap: 1.5rem;
-  padding: var(--section) var(--gut) 0;
-  scroll-margin-top: var(--header);
+  gap: 2.25rem;
+  margin-top: var(--section);
+  padding-block: clamp(3.5rem, 7vw, 6.5rem);
+  background: var(--pale);
 }
 
-.more h2,
-.more p,
 .more dl,
 .more dd,
-.questions h2,
-.questions h3,
-.questions p {
+.more p {
   margin: 0;
 }
 
-.more dl > div {
-  padding-block: 1.15rem 1.3rem;
-  border-top: 1px solid var(--line);
+.more dl {
+  display: grid;
+  gap: 2.25rem clamp(1.5rem, 3.4vw, 3.5rem);
 }
 
 .more dt {
-  font-size: 1.45rem;
-  font-stretch: 88%;
-  font-weight: 700;
-  line-height: 1.15;
+  font-size: clamp(1.5rem, 2vw, 2rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
 }
 
-.more p {
-  max-width: 40em;
-  margin-top: 0.45rem;
+.more dd p {
+  margin-top: 0.6rem;
 }
 
-.more .points {
-  color: var(--ink-soft);
+.more dd .points {
+  color: var(--soft);
 }
 
-@media (min-width: 1024px) {
-  .more {
-    grid-template-columns: minmax(0, 28fr) minmax(0, 72fr);
-    column-gap: 4vw;
-  }
-
-  .more dl > div {
-    display: grid;
-    grid-template-columns: minmax(0, 26fr) minmax(0, 46fr);
-    column-gap: 3vw;
-  }
-
-  .more dt {
-    padding-top: 0.05em;
-  }
-
-  .more p:first-child {
-    margin-top: 0;
-  }
-}
-
-/* Questions read like a talk: the question large, the answer under it, moved in. */
 .questions {
-  padding: var(--section) var(--gut) clamp(3rem, 7vw, 7rem);
+  display: grid;
+  gap: 2.25rem clamp(2.25rem, 6vw, 6.9rem);
+  padding-block: var(--section);
 }
 
 .answers {
   display: grid;
-  gap: 2.25rem;
-  margin-top: 1.75rem;
+  gap: 2rem;
 }
 
-.questions h3 {
-  font-size: clamp(1.75rem, 1.3rem + 1.7vw, 2.75rem);
-  font-stretch: 84%;
-  font-weight: 300;
-  line-height: 1.08;
-  letter-spacing: -0.01em;
+.answers h3 {
+  margin: 0;
+  font-size: clamp(1.4rem, 1.9vw, 1.85rem);
+  letter-spacing: -0.03em;
+  line-height: 1.15;
 }
 
-.questions p {
-  max-width: 34em;
-  margin-top: 0.7rem;
-  padding-left: clamp(1.25rem, 3.2vw, 3.25rem);
+.answers p {
+  max-width: 38em;
+  margin: 0.5rem 0 0;
+  color: var(--soft);
 }
 
-@media (min-width: 860px) {
-  .answers {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 3.5rem 5vw;
-    margin-top: 2.5rem;
+@media (min-width: 640px) {
+  .more dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1000px) {
+  .intro {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 30em);
+    align-items: end;
   }
 
-  /* the right column hangs lower, so the four don't read as a table */
-  .answers > div:nth-child(even) {
-    margin-top: 3.5rem;
-    margin-bottom: -3.5rem;
+  .intro p {
+    padding-bottom: 0.9rem;
+  }
+
+  .more dl {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .questions {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   }
 }

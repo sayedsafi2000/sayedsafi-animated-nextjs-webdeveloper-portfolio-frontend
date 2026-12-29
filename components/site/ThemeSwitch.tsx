@@ -3,18 +3,18 @@
 import { useTheme } from 'next-themes'
 import { useEffect } from 'react'
 import { flushSync } from 'react-dom'
-import { wall } from '@/lib/theme'
+import { paper } from '@/lib/theme'
 import s from './Header.module.css'
 
 type WithTransition = Document & { startViewTransition?: (update: () => void) => unknown }
 
-/** A light switch: "Lights off" gives the dark theme, "Lights on" the light one. */
+/** Shows a patch of the cloth it leads to: the shirt at night, or the shirt by day. */
 export default function ThemeSwitch() {
   const { resolvedTheme, setTheme } = useTheme()
 
-  // The address bar of phones takes the colour of the wall.
+  // The address bar of phones takes the colour of the page.
   useEffect(() => {
-    const colour = wall[resolvedTheme as keyof typeof wall]
+    const colour = paper[resolvedTheme as keyof typeof paper]
     if (colour) document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute('content', colour))
   }, [resolvedTheme])
 
@@ -26,13 +26,13 @@ export default function ThemeSwitch() {
   }
 
   return (
-    <button type="button" className={s.lights} onClick={flip}>
-      <span className={s.rocker} aria-hidden="true" />
+    <button type="button" className={s.theme} onClick={flip}>
+      <span className={s.patch} aria-hidden="true" />
       <span className={s.whenLight}>
-        Lights off<span className="sr-only">, use the dark theme</span>
+        Dark<span className="sr-only"> theme</span>
       </span>
       <span className={s.whenDark}>
-        Lights on<span className="sr-only">, use the light theme</span>
+        Light<span className="sr-only"> theme</span>
       </span>
     </button>
   )

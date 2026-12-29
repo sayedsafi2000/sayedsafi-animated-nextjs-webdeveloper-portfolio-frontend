@@ -1,0 +1,247 @@
+.area {
+  position: relative;
+  display: grid;
+  gap: 2.25rem;
+  overflow: hidden;
+  overflow: clip;
+}
+
+.cloth {
+  position: absolute;
+  inset: 0;
+}
+
+.words,
+.board,
+.examples {
+  position: relative;
+}
+
+.words h2 {
+  letter-spacing: -0.05em;
+}
+
+.words p {
+  margin: 0;
+  font-size: clamp(1.25rem, 1.5vw, 1.45rem);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.points {
+  display: grid;
+  gap: 0.6rem;
+  margin: 1.4rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.points li {
+  position: relative;
+  padding-left: 2.35rem;
+  color: var(--soft);
+}
+
+.points li::before {
+  content: '';
+  position: absolute;
+  top: 0.24em;
+  left: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  background: var(--patch);
+  filter: var(--dim);
+}
+
+.examples {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.examples a {
+  display: grid;
+  justify-items: start;
+  text-decoration: none;
+}
+
+.screen {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  background: var(--pale);
+  box-shadow: 0 1.5rem 3.25rem rgb(10 16 36 / 0.36);
+}
+
+.screen img {
+  object-fit: cover;
+  object-position: top;
+}
+
+.name {
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+  min-height: 44px;
+  padding: 0.35rem 1rem 0.45rem;
+  background: var(--paper);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+/* Online stores: the cloth fills the window, the words stand on a sheet, three phones beside it. */
+.phones {
+  padding-block: clamp(2.5rem, 6vw, 5.5rem);
+}
+
+.phones .words {
+  display: grid;
+  gap: 1.25rem;
+  padding: clamp(1.6rem, 3vw, 3rem);
+  background: var(--paper);
+}
+
+.phones .examples {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.6rem, 2.2vw, 2.25rem);
+}
+
+.phones .screen {
+  border: 4px solid #0c1226;
+  border-radius: 15px;
+  background: #0c1226;
+}
+
+.phones .name {
+  margin-top: 0.75rem;
+}
+
+/* The cloth under the screens runs to the edges of the window. */
+.wide .board,
+.tall .board {
+  margin-inline: calc(var(--side) * -1);
+  padding-inline: var(--side);
+}
+
+/* Business websites: words on paper, and the screens hang over the upper edge of the cloth. */
+.wide {
+  padding-top: var(--section);
+}
+
+.wide .board {
+  padding-bottom: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.wide .words {
+  display: grid;
+  gap: 1.5rem clamp(2.25rem, 6vw, 6.9rem);
+}
+
+.wide .cloth {
+  top: 3.5rem;
+}
+
+.wide .examples {
+  gap: 2rem clamp(1.25rem, 2.6vw, 2.75rem);
+}
+
+/* Custom software: one tall dashboard on cloth, the words on the other side. */
+.tall .words {
+  display: grid;
+  gap: 1.25rem;
+  padding-top: var(--section);
+}
+
+.tall .examples {
+  justify-items: center;
+  padding-block: 2.5rem;
+}
+
+.tall .examples li {
+  width: min(100%, 422px);
+}
+
+@media (max-width: 759.98px) {
+  .phones {
+    padding-inline: 0.9rem;
+  }
+
+  .phones .name {
+    justify-self: stretch;
+    padding: 0.35rem 0.5rem 0.45rem;
+    font-size: 1rem;
+  }
+
+  .tall .screen {
+    max-height: 30rem;
+  }
+}
+
+@media (min-width: 760px) {
+  .phones .screen {
+    border-width: 7px;
+    border-radius: 28px;
+  }
+
+  .wide .words {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .wide .board {
+    margin-top: clamp(1rem, 3vw, 2.5rem);
+  }
+
+  .wide .cloth {
+    top: 24%;
+  }
+
+  .wide .examples {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1000px) {
+  .wide .points {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1.75rem;
+  }
+
+  .phones {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(1.75rem, 4.4vw, 4.75rem);
+    align-items: center;
+  }
+
+  .tall {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(2.25rem, 6vw, 6.9rem);
+    align-items: center;
+    margin-top: var(--section);
+  }
+
+  .tall .words {
+    order: 2;
+    padding-block: 3rem;
+  }
+
+  .tall .board {
+    display: grid;
+    align-self: stretch;
+    align-items: center;
+    margin-right: 0;
+    padding-right: 0;
+  }
+
+  .tall .examples {
+    padding-block: clamp(3rem, 5vw, 4.5rem);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .examples a:hover .name {
+    color: var(--blue);
+  }
+}

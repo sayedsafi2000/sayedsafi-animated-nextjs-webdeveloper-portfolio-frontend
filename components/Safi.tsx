@@ -1,5 +1,5 @@
 /**
- * Safi at the podium, cut out of the original photo. Encoded by hand, because
+ * Safi behind his laptop, cut out of the original photo. Encoded by hand, because
  * the image service makes this cutout five times heavier.
  */
 export default function Safi({ sizes, first, alt }: { sizes: string; first?: boolean; alt?: string }) {
@@ -7,16 +7,16 @@ export default function Safi({ sizes, first, alt }: { sizes: string; first?: boo
     <picture>
       <source
         type="image/avif"
-        srcSet={[420, 640, 860, 1200, 1600].map((w) => `/photo/safi-podium-${w}.avif ${w}w`).join(', ')}
+        srcSet={[480, 760, 1080, 1510].map((w) => `/photo/safi-laptop-${w}.avif ${w}w`).join(', ')}
         sizes={sizes}
       />
       <img
-        src="/photo/safi-podium-860.webp"
-        srcSet="/photo/safi-podium-860.webp 860w, /photo/safi-podium-1600.webp 1600w"
+        src="/photo/safi-laptop-760.webp"
+        srcSet="/photo/safi-laptop-760.webp 760w, /photo/safi-laptop-1510.webp 1510w"
         sizes={sizes}
-        alt={alt ?? 'Sayed Safi in a checked shirt, smiling behind a laptop on a wooden podium'}
-        width={1600}
-        height={1846}
+        alt={alt ?? 'Sayed Safi in a blue and white checked shirt, smiling behind a laptop'}
+        width={1510}
+        height={1388}
         loading={first ? undefined : 'lazy'}
         fetchPriority={first ? 'high' : undefined}
         decoding="async"

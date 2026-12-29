@@ -1,0 +1,79 @@
+.rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rows li {
+  position: relative;
+  display: grid;
+  gap: 0.9rem clamp(2rem, 6vw, 6.9rem);
+  padding-block: clamp(1.9rem, 3.2vw, 3rem) clamp(2rem, 3.4vw, 3.2rem);
+}
+
+.rows li:nth-child(odd) {
+  background: var(--pale);
+}
+
+.rows h2,
+.rows h3,
+.rows p {
+  margin: 0;
+}
+
+.rows h2,
+.rows h3 {
+  font-size: clamp(1.7rem, 2.7vw, 2.75rem);
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+
+.rows [lang='bn'] {
+  line-height: 1.34;
+}
+
+.rows a {
+  text-decoration: none;
+}
+
+/* the whole row opens the post */
+.rows a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.rows a:focus-visible {
+  outline: none;
+}
+
+.rows a:focus-visible::after {
+  outline: 4px solid var(--blue);
+  outline-offset: -6px;
+}
+
+.rows p {
+  max-width: 38em;
+  color: var(--soft);
+}
+
+.rows .meta {
+  font-size: 1.0625rem;
+}
+
+.rows p + .meta {
+  margin-top: 0.7rem;
+}
+
+@media (min-width: 1000px) {
+  .rows li {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: center;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .rows li:hover a {
+    color: var(--blue);
+  }
+}

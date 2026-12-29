@@ -5,7 +5,7 @@ import s from './ArticlePicture.module.css'
 type Props = { picture: Picture; alt: string; sizes: string; eager?: boolean }
 
 /**
- * Fills its box. Stock photos are printed in the blue of the board, so they
+ * Fills its box. Stock photos are dyed in the blue of the shirt, so they
  * belong to the page; screenshots and own pictures keep their colours.
  */
 export default function ArticlePicture({ picture, alt, sizes, eager }: Props) {

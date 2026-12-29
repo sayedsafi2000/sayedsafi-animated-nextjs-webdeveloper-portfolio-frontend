@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Cloth from '@/components/Cloth'
 import ContactForm from '@/components/ContactForm'
 import JsonLd from '@/components/JsonLd'
 import Safi from '@/components/Safi'
@@ -16,24 +17,24 @@ export const metadata: Metadata = pageMeta({
   image: shareImages.contact,
 })
 
-/** Safi at the podium in front of the blue board, and beside the board the space to write. */
 export default function ContactPage() {
   return (
     <main id="main">
       <div className={s.talk}>
-        <div className={s.write}>
-          <h1 className="lettering">Let’s talk about your project</h1>
-          <p>Have an idea? Write to me and let’s make it happen together.</p>
+        <Cloth check="shirt" intro />
+        <div className={s.sheet}>
+          <h1 className="display">Let’s talk about your project</h1>
+          <p className={s.lead}>Have an idea? Write to me and let’s make it happen together.</p>
           <ContactForm />
         </div>
-        <div className={s.board}>
-          <Safi first sizes="(min-width: 960px) 44vw, 88vw" />
+        <div className={s.person}>
+          <Safi first sizes="(min-width: 1000px) 47vw, 96vw" />
         </div>
       </div>
 
-      <section className={s.direct} aria-labelledby="direct-title">
+      <section className={`wrap ${s.direct}`} aria-labelledby="direct-title">
         <h2 id="direct-title">{whatsappLink ? 'Or reach me directly' : 'Or send an email'}</h2>
-        <a href={`mailto:${profile.email}`} className={`${s.mail} lettering`}>
+        <a href={`mailto:${profile.email}`} className={s.mail}>
           {profile.email.split('@')[0]}
           <wbr />@{profile.email.split('@')[1]}
         </a>
@@ -42,7 +43,7 @@ export default function ContactPage() {
             <div>
               <dt>WhatsApp</dt>
               <dd>
-                <a href={whatsappLink} className="tap">
+                <a href={whatsappLink} className="link tap">
                   +{profile.whatsapp}
                 </a>
               </dd>
@@ -62,7 +63,7 @@ export default function ContactPage() {
             <dt>Find me on</dt>
             <dd className={s.social}>
               {profile.social.map((x) => (
-                <a key={x.href} href={x.href} rel="me noopener" className="tap">
+                <a key={x.href} href={x.href} rel="me noopener" className="link tap">
                   {x.label}
                 </a>
               ))}

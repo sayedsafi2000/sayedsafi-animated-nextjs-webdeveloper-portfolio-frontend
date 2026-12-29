@@ -1,97 +1,76 @@
 .closing {
-  --photo: min(76vw, 25rem);
   position: relative;
+  padding: 0 var(--gut) calc(86vw + 1.75rem);
   overflow: hidden;
   overflow: clip;
-  padding-top: 3rem;
 }
 
-.board {
-  --focus: #fff;
-  padding: 2.75rem var(--gut) calc(var(--photo) * 0.9);
-  background: var(--board);
-  color: var(--on-board);
-}
-
-.board h2,
-.board p {
+.words p {
   margin: 0;
 }
 
-.board h2 {
-  max-width: 9em;
-  font-size: clamp(2.9rem, 13.4vw, 5.4rem);
-}
-
-.board p {
+.words p {
   max-width: 24em;
-  margin-top: 1rem;
-  color: var(--on-board-soft);
-  font-size: 1.25rem;
-  line-height: 1.35;
+  margin-top: 1.1rem;
+  color: var(--soft);
+  font-size: clamp(1.1875rem, 1.6vw, 1.55rem);
+  line-height: 1.42;
 }
 
-.board .actions {
+.words .actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem 1.5rem;
+  gap: 0.6rem 1.5rem;
   max-width: none;
-  margin-top: 1.5rem;
-  color: #fff;
-  font-size: 1.125rem;
+  margin-top: 1.6rem;
+  color: var(--ink);
+  font-size: 1.1875rem;
 }
 
-.main {
-  background: #fff;
-  border-color: #fff;
-  color: #16203a;
-}
-
-.mail {
-  font-weight: 600;
+.cloth {
+  position: absolute;
+  inset: auto 0 0;
+  height: 78vw;
 }
 
 .person {
   position: absolute;
-  right: 50%;
   bottom: 0;
-  width: var(--photo);
-  height: calc(var(--photo) * 0.84);
-  overflow: hidden;
-  overflow: clip;
+  left: 0;
+  width: 98vw;
   pointer-events: none;
-  transform: translateX(50%);
 }
 
 .person img {
   display: block;
   width: 100%;
   height: auto;
+  filter: drop-shadow(0 16px 30px rgb(21 32 63 / 0.28));
 }
 
-/* Wider windows: Safi stands on the right and is a little taller than the board. */
-@media (min-width: 860px) {
+@media (max-width: 759.98px) {
+  .cloth [data-cloth] {
+    --tile: 128px;
+  }
+}
+
+@media (min-width: 760px) {
   .closing {
-    --photo: clamp(20rem, 30vw, 34rem);
-    padding-top: calc(var(--photo) * 0.17);
-  }
-
-  .board {
     display: flex;
-    flex-direction: column;
-    justify-content: center;
-    min-height: calc(var(--photo) * 0.83);
-    padding: 2.5rem calc(var(--gut) * 1.4 + var(--photo)) 2.75rem var(--gut);
+    align-items: center;
+    min-height: 38vw;
+    padding: 2.5rem 50% 2.5rem var(--side);
   }
 
-  .board h2 {
-    font-size: clamp(3.6rem, 6.6vw, 7.5rem);
+  .cloth {
+    inset: 0 0 0 55%;
+    height: auto;
   }
 
   .person {
-    right: calc(var(--gut) * 1.2);
-    height: var(--photo);
-    transform: none;
+    left: auto;
+    right: 3vw;
+    width: 38vw;
   }
 }

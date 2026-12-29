@@ -11,16 +11,14 @@ const scenes = {
   home: dynamic(
     () =>
       import('./HomeMotion').catch(() => {
-        // the held scenes go back to the plain layout, where every board is in view
+        // the held scenes go back to the plain layout, where every project is in view
         document.documentElement.classList.add('still')
         return nothing
       }),
     { ssr: false },
   ),
-  wall: dynamic(() => import('./WallMotion').catch(() => nothing), { ssr: false }),
   project: dynamic(() => import('./ProjectMotion').catch(() => nothing), { ssr: false }),
-  about: dynamic(() => import('./TimelineStrips').catch(() => nothing), { ssr: false }),
-  slides: dynamic(() => import('./SlideMotion').catch(() => nothing), { ssr: false }),
+  page: dynamic(() => import('./Weaving').catch(() => nothing), { ssr: false }),
 }
 
 /**

@@ -63,7 +63,7 @@
 }
 
 .row label:has(:focus-visible) {
-  outline: 3px solid var(--focus);
+  outline: 3px solid var(--blue);
   outline-offset: -3px;
 }
 
@@ -73,10 +73,11 @@
   padding: 0;
   border: 0;
   background: none;
-  color: var(--link);
+  color: var(--ink);
   font: inherit;
   font-weight: 600;
   text-decoration: underline;
-  text-underline-offset: 0.18em;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
   cursor: pointer;
 }

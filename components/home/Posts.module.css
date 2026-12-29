@@ -1,113 +1,74 @@
-/* Drawn when it gets near, so the Bangla font is not fetched with the first screen. */
 .section {
-  padding: 0 var(--gut) var(--section);
-  content-visibility: auto;
-  /* close to the real height at each width, so nothing below moves when it is drawn */
-  contain-intrinsic-size: auto 48rem;
+  padding-block: var(--section);
+  background: var(--pale);
 }
 
-@media (max-width: 340px) {
-  .section {
-    contain-intrinsic-size: auto 56rem;
-  }
-}
-
-@media (min-width: 600px) {
-  .section {
-    contain-intrinsic-size: auto 43rem;
-  }
-}
-
-@media (min-width: 960px) {
-  .section {
-    contain-intrinsic-size: auto 38rem;
-  }
-}
-
-.heading {
-  margin: 0 0 1.75rem;
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
 }
 
 .list {
   display: grid;
-  gap: 2.25rem;
-  margin: 0;
+  gap: 2.5rem clamp(2rem, 4.4vw, 5rem);
+  margin: clamp(2rem, 3.9vw, 3.5rem) 0 0;
   padding: 0;
   list-style: none;
 }
 
 .list li {
-  position: relative;
-}
-
-.list h3,
-.list p {
-  margin: 0;
+  display: grid;
+  align-content: start;
 }
 
 .list h3 {
-  font-size: clamp(1.45rem, 1.2rem + 0.9vw, 2rem);
-  font-stretch: 88%;
-  font-weight: 600;
-  line-height: 1.2;
+  margin: 0;
+  font-size: clamp(1.45rem, 1.95vw, 1.95rem);
+  letter-spacing: -0.03em;
+  line-height: 1.18;
 }
 
 .list li:first-child h3 {
-  font-size: clamp(2rem, 1.3rem + 2.7vw, 4rem);
-  line-height: 1.1;
+  font-size: clamp(1.95rem, 3.3vw, 3.4rem);
+  line-height: 1.16;
 }
 
 .list h3[lang='bn'] {
-  line-height: 1.32 !important;
+  line-height: 1.3;
 }
 
-.list h3 a {
+.list a {
   text-decoration: none;
 }
 
-.list h3 a::after {
-  content: '';
-  position: absolute;
-  inset: 0;
+.list p {
+  margin: 0;
+  color: var(--soft);
 }
 
-.excerpt {
-  display: -webkit-box;
-  max-width: 42em;
-  margin-top: 1rem !important;
-  overflow: hidden;
-  color: var(--ink-soft);
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
+.when {
+  order: -1;
+  padding-bottom: 0.75rem;
+  font-size: 1.125rem;
 }
 
-.meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 1.25rem;
-  margin-top: 0.6rem !important;
-  color: var(--ink-soft);
+.list .excerpt {
+  max-width: 34em;
+  margin-top: 1.1rem;
+  line-height: 1.6;
 }
 
-.all {
-  margin-top: 1.5rem;
-}
-
-@media (min-width: 960px) {
+@media (min-width: 1000px) {
   .list {
-    grid-template-columns: minmax(0, 60fr) minmax(0, 40fr);
-    gap: 2.5rem 6vw;
-  }
-
-  .list li:first-child {
-    grid-row: span 2;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 3.4fr) minmax(0, 3.4fr);
   }
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .list li:hover h3 a {
-    text-decoration: underline;
-    text-decoration-thickness: 0.05em;
-    text-underline-offset: 0.16em;
+  .list a:hover {
+    color: var(--blue);
   }
 }

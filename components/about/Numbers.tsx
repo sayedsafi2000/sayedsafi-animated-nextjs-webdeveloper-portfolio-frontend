@@ -1,13 +1,25 @@
 import { profile } from '@/lib/profile'
+import s from './Numbers.module.css'
 
 const { years, projects, clients, repositories, stars } = profile.numbers
 
-/** One sentence with all the numbers, so none of them stands alone without its meaning. */
+const facts = [
+  { number: years, of: 'years of experience' },
+  { number: projects, of: 'projects' },
+  { number: clients, of: 'happy clients' },
+  { number: repositories, of: 'GitHub repositories' },
+  { number: stars, of: 'GitHub stars' },
+]
+
 export default function Numbers() {
   return (
-    <>
-      <b>{years} years</b> of experience, <b>{projects} projects</b> and <b>{clients} happy clients</b> so far. On
-      GitHub: <b>{repositories} repositories</b> and <b>{stars} stars</b>.
-    </>
+    <dl className={s.numbers}>
+      {facts.map(({ number, of }) => (
+        <div key={of}>
+          <dt>{of}</dt>
+          <dd>{number}</dd>
+        </div>
+      ))}
+    </dl>
   )
 }

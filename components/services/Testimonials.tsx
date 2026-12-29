@@ -7,7 +7,7 @@ export default function Testimonials() {
   if (real.length === 0) return null
 
   return (
-    <section className={s.section} aria-labelledby="reviews-title">
+    <section className={`wrap ${s.section}`} aria-labelledby="reviews-title">
       <h2 id="reviews-title" className="heading">
         What clients say
       </h2>

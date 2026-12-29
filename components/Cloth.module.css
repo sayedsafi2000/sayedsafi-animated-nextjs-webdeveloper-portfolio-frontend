@@ -1,0 +1,108 @@
+.cloth {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background-color: var(--afar);
+}
+
+.shirt {
+  --warp: var(--shirt-warp);
+  --weft: var(--shirt-weft);
+  --tile: var(--shirt-tile);
+  --afar: var(--shirt-afar);
+}
+
+.kurta {
+  --warp: var(--kurta-warp);
+  --weft: var(--kurta-weft);
+  --tile: var(--kurta-tile);
+  --afar: var(--kurta-afar);
+}
+
+/* The two directions of the threads lie on each other. Each leaves out the places where the other one is on top. */
+.warp,
+.weft,
+.base {
+  position: absolute;
+  inset: 0;
+}
+
+.base {
+  background: var(--afar);
+}
+
+.cloth:not(.ribbons) .warp,
+.warp i {
+  background: var(--warp) 0 0 / var(--tile);
+}
+
+.cloth:not(.ribbons) .weft,
+.weft i {
+  background: var(--weft) 0 0 / var(--tile);
+}
+
+.warp i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: var(--tile);
+}
+
+.weft i {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: var(--tile);
+}
+
+/* The dark theme turns the light down on the cloth of the projects. Safi's own cloths have their own night colours. */
+.cloth:not(.shirt, .kurta) {
+  filter: var(--dim);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .intro .warp {
+    animation: down 800ms var(--ease-in-out) backwards;
+  }
+
+  .intro .weft {
+    animation: across 800ms 220ms var(--ease-in-out) backwards;
+  }
+}
+
+@keyframes down {
+  from {
+    transform: translateY(-100%);
+  }
+}
+
+@keyframes across {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+/* Ribbon by ribbon */
+.warp i:nth-child(2) { left: calc(var(--tile) * 1); }
+.warp i:nth-child(3) { left: calc(var(--tile) * 2); }
+.warp i:nth-child(4) { left: calc(var(--tile) * 3); }
+.warp i:nth-child(5) { left: calc(var(--tile) * 4); }
+.warp i:nth-child(6) { left: calc(var(--tile) * 5); }
+.warp i:nth-child(7) { left: calc(var(--tile) * 6); }
+.warp i:nth-child(8) { left: calc(var(--tile) * 7); }
+.warp i:nth-child(9) { left: calc(var(--tile) * 8); }
+.warp i:nth-child(10) { left: calc(var(--tile) * 9); }
+.warp i:nth-child(11) { left: calc(var(--tile) * 10); }
+.warp i:nth-child(12) { left: calc(var(--tile) * 11); }
+.warp i:nth-child(13) { left: calc(var(--tile) * 12); }
+.warp i:nth-child(14) { left: calc(var(--tile) * 13); }
+.warp i:nth-child(15) { left: calc(var(--tile) * 14); }
+.warp i:nth-child(16) { left: calc(var(--tile) * 15); }
+.weft i:nth-child(2) { top: calc(var(--tile) * 1); }
+.weft i:nth-child(3) { top: calc(var(--tile) * 2); }
+.weft i:nth-child(4) { top: calc(var(--tile) * 3); }
+.weft i:nth-child(5) { top: calc(var(--tile) * 4); }
+.weft i:nth-child(6) { top: calc(var(--tile) * 5); }
+.weft i:nth-child(7) { top: calc(var(--tile) * 6); }
+.weft i:nth-child(8) { top: calc(var(--tile) * 7); }
+.weft i:nth-child(9) { top: calc(var(--tile) * 8); }

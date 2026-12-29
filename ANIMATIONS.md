@@ -1,23 +1,25 @@
 # Motion
 
-The site has one idea: Safi stands at the podium, and the boards behind slide on their rails, as in a lecture hall. Everything that moves is a board, a screen or a strip on one of those rails.
+The site has one idea: everything is a check. The first check is the shirt in the photo of Safi, and every project lies on a cloth in the colours of its own design. So everything that moves is woven: threads run down, threads run across, and screens pass through like shuttles.
 
 ## What moves
 
 | Where | What happens | File |
 | --- | --- | --- |
-| Home, top | The rail of project screens runs behind the photo while the page scrolls | `components/motion/HomeMotion.tsx` |
-| Home, selected projects | Each project board slides across the one before it | `components/motion/HomeMotion.tsx` |
-| Home and About, timeline | The strips draw from left to right | `components/motion/TimelineStrips.tsx` |
-| Projects | The rows slide to their stops, one from the right and the next from the left | `components/motion/WallMotion.tsx` |
-| Project page | The phone screen scrolls inside its frame | `components/motion/ProjectMotion.tsx` |
-| Project page and Services | Screens slide to their stops. Mark any element with `data-slide` | `components/motion/SlideMotion.tsx` |
+| Every page, top | The cloth in the first window is woven once when the page opens. This is plain CSS | `components/Cloth.module.css` |
+| Home, top | Four project screens pass behind the photo while the page scrolls. Each leaves its own threads in the shirt | `Loom` in `components/motion/HomeMotion.tsx` |
+| Home, selected projects | The cloth of the next project is woven over the last one, ribbon by ribbon | `ProjectScene` in `components/motion/HomeMotion.tsx` |
+| Any page: rows and columns | A coloured row is drawn like a thread. Mark it with `data-thread="left"`, `right`, `down` or `up` | `components/motion/Weaving.tsx` |
+| Any page: cloth further down | It is woven while it comes into view. Mark the element around it with `data-weave` | `components/motion/Weaving.tsx` |
+| Any page: screens | They slide to their place. Mark them with `data-slide="8"`: the distance in hundredths of the window width, with a minus sign from the left | `components/motion/Weaving.tsx` |
+| Project page | The phone screen scrolls a little inside its frame | `components/motion/ProjectMotion.tsx` |
+| Projects, filter | The patches move to their new places | `components/projects/Quilt.tsx` |
 
-Buttons, the menu and other small reactions are plain CSS and stay under 300 ms.
+Buttons, the menu and other small reactions are plain CSS and stay under 300 ms. The change between light and dark unrolls like a cloth.
 
 ## Rules
 
-- Text and pictures are visible without JavaScript. Motion only changes where something stands, never whether it can be seen.
+- Text and pictures are visible without JavaScript. Motion changes where a cloth or a screen stands, never whether words can be read.
 - Nothing loops.
 - The two long scenes on the home page run only in wide windows. Phones and tablets get short movements and no held sections.
 - With "reduce motion" switched on, the animation code is not even loaded.

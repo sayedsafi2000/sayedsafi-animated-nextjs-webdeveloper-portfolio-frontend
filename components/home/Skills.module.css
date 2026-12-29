@@ -1,102 +1,177 @@
 .section {
+  padding-top: var(--section);
+}
+
+.head {
   display: grid;
-  gap: 1.5rem;
-  padding: 0 var(--gut) var(--section);
+  gap: 1.25rem 3.75rem;
+  margin-bottom: 2rem;
 }
 
-.head h2,
 .head p {
+  max-width: 34em;
   margin: 0;
+  color: var(--soft);
 }
 
-.head p {
-  margin-top: 0.5rem;
-  color: var(--ink-soft);
-}
-
-.names {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 1.35rem;
+.columns {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   margin: 0;
   padding: 0;
-  list-style: none;
-  font-size: clamp(2.4rem, 11.5vw, 4rem);
-}
-
-.count {
-  margin: 0 0 0.75rem;
-}
-
-.wall {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 6px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.wall li {
-  position: relative;
-  aspect-ratio: 16 / 11;
-  background: var(--wall-deep);
-}
-
-.wall a {
-  position: absolute;
-  inset: 0;
   overflow: hidden;
+  overflow: clip;
+  list-style: none;
 }
 
-.wall img {
-  object-fit: cover;
-  object-position: top;
-  transition:
-    opacity 260ms ease,
-    filter 260ms ease;
+.columns > li {
+  position: relative;
+  z-index: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 24rem;
+  padding: 1rem 0.25rem 1.15rem;
 }
 
-.wall .off img {
-  opacity: 0.2;
-  filter: grayscale(1);
+.columns i {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--thread);
 }
 
-.more {
-  max-width: 44em;
+.columns > li:nth-child(even) i {
+  background: var(--pale);
+}
+
+.columns p {
+  order: -1;
   margin: 0;
-  color: var(--ink-soft);
 }
 
-@media (min-width: 1024px) {
-  .section {
-    grid-template-columns: minmax(0, 36fr) minmax(0, 64fr);
-    column-gap: 3vw;
-    row-gap: 1.25rem;
-  }
+.columns p b {
+  font-size: 2.15rem;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 0.9;
+}
 
+/* Phones: the name runs down the thread. */
+.columns h3 {
+  margin: 0;
+  font-size: 2.05rem;
+  line-height: 1;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+.columns span,
+.checks {
+  display: none;
+}
+
+@media (min-width: 1000px) {
   .head {
-    grid-column: 1 / -1;
-  }
-
-  .names {
-    display: block;
-    font-size: clamp(3.6rem, 6.3vw, 6.4rem);
-  }
-
-  .wall {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 10px;
-  }
-
-  .more {
-    grid-column: 2;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 34em);
+    align-items: end;
   }
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .wall .off a:hover img {
+@media (min-width: 760px) {
+  .head {
+    margin-bottom: 3rem;
+  }
+
+  .columns > li {
+    align-items: stretch;
+    min-height: clamp(20rem, 34vw, 33rem);
+    padding: 1.75rem clamp(0.6rem, 1.5vw, 1.75rem) 2rem;
+  }
+
+  .columns p b {
+    display: block;
+    font-size: clamp(4rem, 8vw, 8.25rem);
+    letter-spacing: -0.07em;
+  }
+
+  .columns p span {
+    display: block;
+    margin-top: 0.4rem;
+    font-size: 1.125rem;
+  }
+
+  .columns h3 {
+    order: 1;
+    font-size: clamp(1.2rem, 2.15vw, 2.2rem);
+    writing-mode: initial;
+    transform: none;
+  }
+
+  .checks {
+    display: flex;
+    flex-wrap: wrap;
+    margin: auto 0 1.25rem;
+    padding: 2rem 0 0;
+    list-style: none;
+  }
+
+  .checks a {
+    position: relative;
+    display: block;
+    width: 44px;
+    height: 44px;
+  }
+
+  .checks b {
+    position: absolute;
+    inset: 0;
+    filter: var(--dim);
+  }
+
+  .checks a:focus-visible {
+    z-index: 2;
+  }
+
+  /* The name of the project, while the check is pointed at. */
+  .checks span {
+    position: absolute;
+    z-index: 3;
+    bottom: calc(100% + 6px);
+    left: 0;
+    width: max-content;
+    max-width: 16rem;
+    padding: 0.35rem 0.7rem 0.4rem;
+    background: var(--fill);
+    color: var(--on-fill);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.2;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .checks a:focus-visible span {
     opacity: 1;
-    filter: none;
+  }
+
+  .columns > li:last-child .checks span {
+    right: 0;
+    left: auto;
+  }
+
+  .checks span {
+    display: block;
+  }
+}
+
+@media (min-width: 760px) and (hover: hover) and (pointer: fine) {
+  .checks a:hover {
+    z-index: 2;
+  }
+
+  .checks a:hover span {
+    opacity: 1;
   }
 }

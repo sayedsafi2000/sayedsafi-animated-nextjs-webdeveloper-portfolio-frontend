@@ -1,220 +1,154 @@
-/* Two boards on one rail: the portrait and the introduction. */
-.rail {
+/* Words on paper; the portrait half on paper and half on the cloth of the kurta. */
+.top {
   position: relative;
-}
-
-.photo {
-  position: relative;
-  height: min(112vw, 34rem);
+  display: grid;
+  gap: 2.5rem;
+  padding-block: clamp(1.75rem, 4.4vw, 4rem) var(--section);
   overflow: hidden;
-  background: var(--wall-deep);
+  overflow: clip;
 }
 
-.photo img {
-  object-fit: cover;
-  object-position: 30% 22%;
-}
-
-.board {
-  --focus: #fff;
-  padding: 2rem var(--gut) 2.5rem;
-  background: var(--board);
-  color: var(--on-board);
-}
-
-.board h1,
-.board p {
+.top p {
   margin: 0;
 }
 
-.board p {
-  max-width: 37em;
-  margin-top: 1rem;
-  color: var(--on-board-soft);
+.words h1 {
+  margin-left: -0.05em;
+  font-size: clamp(4.2rem, 9.8vw, 9.6rem);
 }
 
-.board .lead {
-  max-width: 17em;
-  color: #fff;
-  font-size: clamp(1.75rem, 1.1rem + 2.35vw, 3.1rem);
-  font-stretch: 90%;
+.words .lead {
+  margin-block: 1.75rem 1.4rem;
+  font-size: clamp(1.5rem, 2.35vw, 2.3rem);
   font-weight: 500;
-  line-height: 1.1;
-  letter-spacing: -0.012em;
+  letter-spacing: -0.025em;
+  line-height: 1.28;
+}
+
+.words p + p {
+  max-width: 36em;
+  margin-top: 1rem;
+  color: var(--soft);
 }
 
 .whole {
   white-space: nowrap;
 }
 
-.board .actions {
+.actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
-  margin-top: 1.75rem;
-  color: #fff;
+  padding-top: 1rem;
 }
 
-.main {
-  background: #fff;
-  border-color: #fff;
-  color: #16203a;
+.photo {
+  position: relative;
+  padding: 2.25rem 0;
+}
+
+.kurta {
+  position: absolute;
+  inset: 0 calc(var(--side) * -1) 0 38%;
+}
+
+.photo img {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
 }
 
 .numbers {
-  max-width: 62em;
-  margin: 0;
-  padding: 1.5rem var(--gut) var(--section);
+  padding-block: 0 var(--section);
 }
 
-.numbers b {
-  font-size: 1.65em;
-  font-stretch: 78%;
-  font-weight: 800;
-  line-height: 1.1;
-  white-space: nowrap;
-}
+@media (min-width: 1000px) {
+  .numbers dl {
+    grid-template-columns: repeat(5, auto);
+    justify-content: space-between;
+  }
 
-.pair {
-  display: grid;
-  gap: 4rem;
-  padding: 0 var(--gut) clamp(3rem, 6vw, 6rem);
-}
-
-.pair h2 {
-  margin: 0 0 1.25rem;
-}
-
-.pair p {
-  max-width: 34em;
-  margin: 1.25rem 0 0;
-}
-
-.pair .note {
-  color: var(--ink-soft);
-}
-
-.skills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.08em 0.5em;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  font-size: clamp(2.6rem, 12vw, 4.4rem);
-}
-
-.skills li {
-  display: flex;
-  align-items: flex-start;
-}
-
-.skills li > span {
-  margin: 0.32em 0 0 0.35em;
-  color: var(--ink-soft);
-  font-size: 0.3em;
-  font-stretch: 100%;
-  font-weight: 500;
-  letter-spacing: 0;
+  .numbers dd {
+    font-size: clamp(4.5rem, 7vw, 7.25rem);
+  }
 }
 
 .details {
+  overflow: hidden;
+  overflow: clip;
+}
+
+.details > h2 {
+  position: relative;
+  margin: 0;
+  padding-block: 1.3rem 1.45rem;
+  background: var(--mid);
+  font-size: clamp(2rem, 3vw, 2.9rem);
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+
+.details dl,
+.details dd {
   margin: 0;
 }
 
-.details div {
+.details dl > div {
   display: grid;
-  grid-template-columns: 7rem minmax(0, 1fr);
-  align-items: center;
-  min-height: 3.4rem;
-  padding-block: 0.4rem;
-  border-top: 1px solid var(--line);
+  gap: 0.2rem clamp(1.5rem, 4vw, 4.5rem);
+  padding-block: 1.05rem 1.15rem;
+}
+
+.details dl > div:nth-child(odd) {
+  background: var(--pale);
 }
 
 .details dt {
-  color: var(--ink-soft);
+  font-size: 1.25rem;
+  font-weight: 600;
 }
 
 .details dd {
-  margin: 0;
-  font-weight: 600;
   overflow-wrap: anywhere;
 }
 
 .social {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 1.25rem;
+  gap: 0 1.6rem;
 }
 
-@media (min-width: 860px) {
-  .rail {
-    display: grid;
-    grid-template-columns: minmax(0, 40fr) minmax(0, 60fr);
-    gap: clamp(0.75rem, 1.4vw, 1.75rem);
-    margin-top: 1.75rem;
+.end {
+  padding-top: var(--section);
+}
+
+@media (min-width: 760px) {
+  .details dl > div {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
+    align-items: center;
+  }
+}
+
+@media (min-width: 1000px) {
+  .top {
+    grid-template-columns: minmax(0, 6.6fr) minmax(0, 5.4fr);
+    gap: clamp(2.25rem, 5.4vw, 6rem);
+    align-items: center;
+    padding-block: 0;
+    margin-bottom: var(--section);
   }
 
-  /* the tracks the boards run on */
-  .rail::before,
-  .rail::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    right: 0;
-    height: 5px;
-    background: var(--rail);
-  }
-
-  .rail::before {
-    bottom: 100%;
-  }
-
-  .rail::after {
-    top: 100%;
+  .words {
+    padding-block: 3rem;
   }
 
   .photo {
-    height: auto;
-    min-height: min(44rem, calc(100svh - var(--header) - 9rem));
+    padding-block: clamp(2.5rem, 4.4vw, 4.5rem);
   }
 
-  .board {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 3rem var(--gut) 3rem clamp(2rem, 4.5vw, 5rem);
-  }
-
-  .numbers {
-    padding-top: calc(5px + 1.5rem);
-  }
-}
-
-@media (min-width: 1024px) {
-  .pair {
-    grid-template-columns: minmax(0, 52fr) minmax(0, 40fr);
-    gap: 8vw;
-  }
-
-  .skills {
-    font-size: clamp(3.8rem, 5.6vw, 6rem);
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .board {
-    animation: push 900ms var(--ease-out) backwards;
-  }
-
-  .rail {
-    overflow-x: clip;
-    overflow-y: visible;
-  }
-}
-
-@keyframes push {
-  from {
-    transform: translateX(14vw);
+  .details dl > div {
+    grid-template-columns: minmax(0, 2.6fr) minmax(0, 10fr);
   }
 }

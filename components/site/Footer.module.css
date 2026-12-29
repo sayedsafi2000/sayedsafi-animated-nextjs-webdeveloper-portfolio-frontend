@@ -1,35 +1,39 @@
-/* The footer is the podium: everything on the page stands on it. */
 .footer {
-  --focus: #fff;
-  background: var(--wood);
-  color: var(--on-wood);
-}
-
-.inner {
   display: grid;
-  gap: 2.5rem 2rem;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  padding: clamp(3rem, 6vw, 5rem) var(--gut) 2.5rem;
+  gap: 2.5rem 1.5rem;
+  padding-block: 3.75rem 2rem;
+  background: var(--foot);
+  color: #fff;
 }
 
-.who {
+.footer :focus-visible {
+  outline-color: #fff;
+}
+
+.who,
+.legal {
   grid-column: 1 / -1;
 }
 
-.who p {
+.footer p {
   margin: 0;
+  color: var(--foot-soft);
 }
 
-.name {
-  margin-bottom: 0.75rem !important;
-  font-size: clamp(3rem, 6vw, 5rem);
+.footer .name {
+  margin-bottom: 0.9rem;
+  color: #fff;
+  font-size: clamp(2.5rem, 3.6vw, 3.6rem);
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  line-height: 1;
 }
 
 .footer h2 {
-  margin: 0 0 0.35rem;
-  color: var(--on-wood-soft);
-  font-size: 1rem;
-  font-weight: 500;
+  margin: 0 0 0.4rem;
+  font-size: 1.1875rem;
+  letter-spacing: -0.01em;
 }
 
 .footer ul {
@@ -38,24 +42,30 @@
   list-style: none;
 }
 
-.footer li a {
+.footer a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
+  color: #dfe6f8;
   line-height: 1.25;
   text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.who a {
+  margin-right: 1.5rem;
+  text-decoration: underline;
 }
 
 .legal {
-  margin: 0;
-  padding: 0 var(--gut) 2rem;
-  color: var(--on-wood-soft);
-  font-size: 1rem;
+  font-size: 1.0625rem;
 }
 
-@media (min-width: 860px) {
-  .inner {
+@media (min-width: 900px) {
+  .footer {
     grid-template-columns: minmax(0, 2.2fr) repeat(3, minmax(0, 1fr));
+    gap: 3rem 2.5rem;
+    padding-block: 4.75rem 2.4rem;
   }
 
   .who {
@@ -64,7 +74,7 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .footer li a:hover {
-    text-decoration: underline;
+  .footer a:hover {
+    color: #9dbcff;
   }
 }

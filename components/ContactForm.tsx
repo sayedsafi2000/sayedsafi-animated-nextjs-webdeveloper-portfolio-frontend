@@ -101,7 +101,7 @@ export default function ContactForm() {
       <button type="submit" className={`btn ${s.send}`} disabled={state === 'sending'}>
         {state === 'sending' ? 'Sending…' : 'Send message'}
       </button>
-      <p className={s.status} role="status">
+      <p className={s.status} role="status" data-state={state}>
         {state === 'sent' && 'Your message is sent. I’ll answer by email.'}
         {state === 'failed' && (
           <>

@@ -1,3 +1,4 @@
+import { projectChecks, spare } from '@/data/checks'
 import type { Kind } from '@/data/kinds'
 import { projectNotes, type ProjectNote } from '@/data/projects'
 import savedArticles from '@/data/snapshot/articles.json'
@@ -5,6 +6,7 @@ import savedPosts from '@/data/snapshot/posts.json'
 import savedProjects from '@/data/snapshot/projects.json'
 import savedServices from '@/data/snapshot/services.json'
 import { API } from '@/lib/api-url'
+import type { Check } from '@/lib/cloth'
 import { studyOf } from '@/lib/study'
 import type { ApiAd, ApiArticle, ApiComment, ApiPost, ApiProject, ApiService, CaseStudy, Picture } from '@/lib/types'
 
@@ -39,8 +41,7 @@ export type Project = ApiProject & {
   study: CaseStudy
   shot: Picture
   phone?: Picture
-  board: string
-  on: string
+  check: Check
 }
 
 const slugify = (text: string) =>
@@ -62,7 +63,15 @@ function kindOf(p: ApiProject): Kind {
 function withNote(p: ApiProject): Project {
   const study = studyOf(p)
   const note: ProjectNote | undefined = projectNotes[p._id]
-  if (note) return { ...p, ...note, study, demo: Boolean(note.demo), link: note.noLink ? undefined : p.link }
+  if (note)
+    return {
+      ...p,
+      ...note,
+      study,
+      check: projectChecks[note.slug] ?? spare,
+      demo: Boolean(note.demo),
+      link: note.noLink ? undefined : p.link,
+    }
   const name = shortName(p.title)
   return {
     ...p,
@@ -72,8 +81,7 @@ function withNote(p: ApiProject): Project {
     slug: slugify(name) || p._id,
     demo: /\b(demo|template)\b/i.test(p.description.slice(0, 400)),
     shot: { src: p.image || '/logo.png', width: 1600, height: 1000 },
-    board: '#cdccd4',
-    on: '#16203a',
+    check: spare,
   }
 }
 

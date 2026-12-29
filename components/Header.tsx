@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useRef } from 'react'
 import { profile, whatsappLink } from '@/lib/profile'
+import Cloth from './Cloth'
 import ThemeSwitch from './site/ThemeSwitch'
 import s from './site/Header.module.css'
 
@@ -13,13 +14,12 @@ const nav = [
   { name: 'Projects', href: '/projects' },
   { name: 'Services', href: '/services' },
   { name: 'Blog', href: '/blog' },
-  { name: 'Contact', href: '/contact' },
 ]
 
 export default function Header() {
   const pathname = usePathname()
   const menu = useRef<HTMLDialogElement>(null)
-  const here = (href: string) => pathname === href || pathname.startsWith(`${href}/`)
+  const here = (href: string) => pathname === href || (href !== '/' && pathname.startsWith(`${href}/`))
 
   // Leaving the page, or widening the window past the phone layout, closes the menu.
   useEffect(() => {
@@ -27,60 +27,69 @@ export default function Header() {
   }, [pathname])
 
   useEffect(() => {
-    const wide = window.matchMedia('(min-width: 860px)')
+    const wide = window.matchMedia('(min-width: 900px)')
     const close = () => wide.matches && menu.current?.close()
     wide.addEventListener('change', close)
     return () => wide.removeEventListener('change', close)
   }, [])
 
-  const links = nav.map((item) => (
-    <li key={item.href}>
-      <Link href={item.href} aria-current={here(item.href) ? 'page' : undefined}>
-        {item.name}
-      </Link>
-    </li>
-  ))
+  const links = (items: typeof nav) =>
+    items.map((item) => (
+      <li key={item.href}>
+        <Link href={item.href} aria-current={here(item.href) ? 'page' : undefined}>
+          {item.name}
+        </Link>
+      </li>
+    ))
+
+  const brand = (
+    <Link href="/" className={s.brand} translate="no">
+      <Image src="/logo-mark-96.webp" alt="" width={44} height={44} className={s.mark} unoptimized />
+      <span>{profile.name}</span>
+    </Link>
+  )
 
   return (
-    <header className={s.header}>
-      <Link href="/" className={s.brand} translate="no">
-        <Image src="/logo-mark-96.webp" alt="" width={40} height={40} className={s.mark} unoptimized />
-        <span>{profile.name}</span>
-      </Link>
+    <header className={`wrap ${s.header}`}>
+      {brand}
 
       <nav className={s.nav} aria-label="Main">
-        <ul>{links}</ul>
+        <ul>{links(nav)}</ul>
       </nav>
 
-      <div className={s.tools}>
-        <ThemeSwitch />
-        <button type="button" className={s.menuButton} onClick={() => menu.current?.showModal()} aria-haspopup="dialog">
-          Menu
-        </button>
-      </div>
-
-      <dialog
-        ref={menu}
-        className={s.menu}
-        aria-label="Menu"
-        onClick={(e) => e.target === e.currentTarget && menu.current?.close()}
+      <ThemeSwitch />
+      <Link href="/contact" className={`btn ${s.contact}`} aria-current={here('/contact') ? 'page' : undefined}>
+        Contact me
+      </Link>
+      <button
+        type="button"
+        className={`btn ${s.menuButton}`}
+        onClick={() => menu.current?.showModal()}
+        aria-haspopup="dialog"
       >
-        <div className={s.menuBoard}>
-          <div className={s.menuTop}>
-            <Link href="/" className={s.menuHome} aria-current={pathname === '/' ? 'page' : undefined}>
-              Home
-            </Link>
-            <button type="button" className={s.menuButton} onClick={() => menu.current?.close()}>
+        Menu
+      </button>
+
+      <dialog ref={menu} className={s.menu} aria-label="Menu">
+        <div className={s.sheet}>
+          <div className={`wrap ${s.menuTop}`}>
+            {brand}
+            <button type="button" className={`btn ${s.menuButton}`} onClick={() => menu.current?.close()}>
               Close
             </button>
           </div>
           <nav aria-label="Phone menu">
-            <ul className={`${s.menuList} lettering`}>{links}</ul>
+            <ul className={s.rows}>
+              {links([{ name: 'Home', href: '/' }, ...nav, { name: 'Contact', href: '/contact' }])}
+            </ul>
           </nav>
-          <p className={s.menuContact}>
-            <a href={`mailto:${profile.email}`}>{profile.email}</a>
-            {whatsappLink && <a href={whatsappLink}>WhatsApp</a>}
-          </p>
+          <div className={s.menuEnd}>
+            <Cloth check="shirt" />
+            <p className={s.direct}>
+              <a href={`mailto:${profile.email}`}>{profile.email}</a>
+              {whatsappLink && <a href={whatsappLink}>WhatsApp</a>}
+            </p>
+          </div>
         </div>
       </dialog>
     </header>

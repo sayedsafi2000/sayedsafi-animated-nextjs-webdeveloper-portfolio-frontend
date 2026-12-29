@@ -3,12 +3,14 @@
 import Link from 'next/link'
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { flushSync } from 'react-dom'
-import Shot from '@/components/Shot'
+import Cloth from '@/components/Cloth'
+import Screens from '@/components/projects/Screens'
 import { kinds, type Kind } from '@/data/kinds'
+import type { Check } from '@/lib/cloth'
 import type { Picture } from '@/lib/types'
-import s from './Wall.module.css'
+import s from './Quilt.module.css'
 
-export type WallItem = {
+export type QuiltItem = {
   slug: string
   href: string
   name: string
@@ -16,6 +18,7 @@ export type WallItem = {
   demo: boolean
   kind: Kind
   wordpress: boolean
+  check: Check
   shot: Picture
   phone?: Picture
 }
@@ -30,18 +33,28 @@ const builtWith: { id: Built; name: string }[] = [
   { id: 'custom', name: 'Custom code' },
 ]
 
-const fits = (item: WallItem, show: Show, built: Built) =>
+const fits = (item: QuiltItem, show: Show, built: Built) =>
   (show === 'all' || item.kind === show) && (built === 'any' || item.wordpress === (built === 'wordpress'))
 
-/** Phone screens are cropped to 1:2, so they hang as narrow boards next to the wide ones. */
-const PHONE = 0.5
-const ratio = (p: Picture) => p.width / p.height
+/** Widths in twelfths of the page. Every row of the quilt is full, whatever the number of projects. */
+function cut(count: number) {
+  const rows = [[7, 5], [4, 4, 4], [5, 7], [4, 4, 4]]
+  const widths: number[] = []
+  for (let i = 0; widths.length < count; i++) {
+    const left = count - widths.length
+    if (left === 1) widths.push(12)
+    else if (left === 2) widths.push(...(i % 2 ? [6, 6] : rows[i % 4]))
+    else if (left === 4) widths.push(7, 5, 5, 7)
+    else widths.push(...rows[i % 4])
+  }
+  return widths
+}
 
-/** Every project as a board on a rail. Picking a kind slides the matching boards together. */
-export default function Wall({ items }: { items: WallItem[] }) {
+/** Every project on its own check, sewn together without gaps. Picking a kind moves the matching pieces together. */
+export default function Quilt({ items }: { items: QuiltItem[] }) {
   const [show, setShow] = useState<Show>('all')
   const [built, setBuilt] = useState<Built>('any')
-  const wall = useRef<HTMLUListElement>(null)
+  const quilt = useRef<HTMLUListElement>(null)
   const motion = useRef<typeof import('@/lib/gsap') | null>(null)
 
   // The address carries the choice, so a filtered list can be shared: /projects?show=stores&with=wordpress
@@ -61,8 +74,9 @@ export default function Wall({ items }: { items: WallItem[] }) {
   const pick = (nextShow: Show, nextBuilt: Built) => {
     if (nextShow === show && nextBuilt === built) return
     const lib = motion.current
-    const boards = () => Array.from(wall.current?.children ?? []) as HTMLElement[]
-    const before = new Map(boards().map((b) => [b.dataset.slug, b.getBoundingClientRect()]))
+    const pieces = () => Array.from(quilt.current?.children ?? []) as HTMLElement[]
+    const inside = (piece: HTMLElement) => piece.firstElementChild as HTMLElement
+    const before = new Map(pieces().map((p) => [p.dataset.slug, inside(p).getBoundingClientRect()]))
 
     flushSync(() => {
       setShow(nextShow)
@@ -75,39 +89,38 @@ export default function Wall({ items }: { items: WallItem[] }) {
     window.history.replaceState(null, '', q.size ? `?${q}` : window.location.pathname)
 
     if (!lib) return
-    const moves = boards().map((b) => ({ b, from: before.get(b.dataset.slug), to: b.getBoundingClientRect() }))
-    for (const { b, from, to } of moves) {
-      lib.gsap.killTweensOf(b)
+    // The place in the quilt stays still for ScrollTrigger; what lies in it moves over from where it was.
+    const moves = pieces().map((p) => ({ el: inside(p), from: before.get(p.dataset.slug), to: p.getBoundingClientRect() }))
+    for (const { el, from, to } of moves) {
+      lib.gsap.killTweensOf(el)
       if (from)
         lib.gsap.fromTo(
-          b,
+          el,
           { x: from.left - to.left, y: from.top - to.top },
           { x: 0, y: 0, duration: 0.45, ease: 'power3.out', clearProps: 'transform' },
         )
-      else lib.gsap.fromTo(b, { x: 60, opacity: 0 }, { x: 0, opacity: 1, duration: 0.35, ease: 'power3.out', clearProps: 'transform,opacity' })
+      else lib.gsap.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.3, ease: 'power1.out', clearProps: 'opacity' })
     }
-    lib.ScrollTrigger.refresh()
   }
 
   const count = (a: Show, b: Built) => items.filter((item) => fits(item, a, b)).length
   const visible = items.filter((item) => fits(item, show, built))
+  const widths = cut(visible.length)
 
   return (
     <>
-      <div className={s.filters} role="group" aria-label="Filter the projects" onPointerEnter={warmUp} onFocus={warmUp}>
-        <ul className={`${s.kinds} lettering`}>
+      <div className={`wrap ${s.filters}`} role="group" aria-label="Filter the projects" onPointerEnter={warmUp} onFocus={warmUp}>
+        <ul className={s.kinds}>
           {(['all', ...kindIds] as Show[]).map((id) => (
             <li key={id}>
               <button
                 type="button"
-                className="pick"
                 aria-pressed={show === id}
                 disabled={count(id, built) === 0}
                 onClick={() => pick(id, built)}
               >
-                {id === 'all' ? 'All projects' : kinds[id].plural}
+                {id === 'all' ? 'All projects' : kinds[id].plural} <span>{count(id, built)}</span>
               </button>
-              <span className={s.count}>{count(id, built)}</span>
             </li>
           ))}
         </ul>
@@ -118,7 +131,6 @@ export default function Wall({ items }: { items: WallItem[] }) {
               <li key={id}>
                 <button
                   type="button"
-                  className="pick"
                   aria-pressed={built === id}
                   disabled={count(show, id) === 0}
                   onClick={() => pick(show, id)}
@@ -136,7 +148,7 @@ export default function Wall({ items }: { items: WallItem[] }) {
       </p>
 
       {visible.length === 0 && (
-        <p className={s.empty}>
+        <p className={`wrap ${s.empty}`}>
           Nothing matches both choices yet.{' '}
           <button type="button" className="link" onClick={() => pick('all', 'any')}>
             Show all projects
@@ -144,34 +156,26 @@ export default function Wall({ items }: { items: WallItem[] }) {
         </p>
       )}
 
-      <ul className={s.wall} ref={wall} data-wall data-few={visible.length < 4 || undefined}>
-        {visible.map((item, i) => {
-          const r = ratio(item.shot) + (item.phone ? PHONE : 0)
-          return (
-            <li
-              key={item.slug}
-              data-slug={item.slug}
-              className={r < 1 ? s.narrow : undefined}
-              style={{ '--r': r.toFixed(3), '--inner': item.phone ? 1 : 0 } as CSSProperties}
-            >
-              <div data-drift>
-                <div className={s.boards}>
-                  <div className={s.screen} style={{ '--ratio': ratio(item.shot).toFixed(3) } as CSSProperties}>
-                    <Shot
-                      picture={item.shot}
-                      alt=""
-                      fill
-                      eager={i < 2}
-                      sizes={r < 1 ? '(min-width: 700px) 22vw, 60vw' : '(min-width: 700px) 40vw, 72vw'}
-                    />
-                  </div>
-                  {item.phone && (
-                    <div className={s.screen} style={{ '--ratio': PHONE } as CSSProperties}>
-                      <Shot picture={item.phone} alt="" fill sizes="(min-width: 700px) 11vw, 22vw" />
-                    </div>
-                  )}
-                </div>
-                <h2 className="lettering">
+      <ul className={s.quilt} ref={quilt}>
+        {visible.map((item, i) => (
+          <li
+            key={item.slug}
+            data-slug={item.slug}
+            data-weave
+            style={{ '--width': widths[i] } as CSSProperties}
+          >
+            <div className={s.piece}>
+              <Cloth check={item.check} />
+              <div className={s.screens}>
+                <Screens
+                  project={item}
+                  sizes={`(min-width: 1000px) ${Math.round(widths[i] * 6.6)}vw, (min-width: 640px) 42vw, 86vw`}
+                  quiet
+                  eager={i < 2}
+                />
+              </div>
+              <div className={s.label}>
+                <h2>
                   <Link href={item.href} translate="no">
                     {item.name}
                   </Link>
@@ -179,9 +183,9 @@ export default function Wall({ items }: { items: WallItem[] }) {
                 </h2>
                 <p>{item.what}</p>
               </div>
-            </li>
-          )
-        })}
+            </div>
+          </li>
+        ))}
       </ul>
     </>
   )

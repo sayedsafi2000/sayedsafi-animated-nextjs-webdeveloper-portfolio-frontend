@@ -1,6 +1,6 @@
 import type { ListedPost } from '@/components/blog/PostList'
 import { pictureWorks, postDate, type Project } from '@/lib/content'
-import { formatDate, isBangla } from '@/lib/text'
+import { formatDate, isBangla, whole } from '@/lib/text'
 import type { ApiPost, Picture } from '@/lib/types'
 
 /** What the list needs to know about a post, without the rest. */
@@ -11,8 +11,8 @@ export const listed = (p: ApiPost): ListedPost => ({
   topic: p.category,
   tags: p.tags ?? [],
   iso: postDate(p),
-  date: formatDate(postDate(p)),
-  readTime: p.readTime,
+  date: whole(formatDate(postDate(p))),
+  readTime: p.readTime && whole(p.readTime),
   views: p.views ?? 0,
   bangla: isBangla(p.title),
 })

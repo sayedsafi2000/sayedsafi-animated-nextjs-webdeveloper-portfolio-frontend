@@ -1,133 +1,89 @@
-.rail {
+.lead {
   position: relative;
-  margin-bottom: var(--section);
+  display: grid;
+  gap: 1.75rem;
+  padding-block: 2.25rem 0;
+  overflow: hidden;
+  overflow: clip;
 }
 
-.board {
-  --focus: #fff;
-  padding: 2.25rem var(--gut) 2.25rem;
-  background: var(--board);
-  color: var(--on-board);
+.lead:not([data-picture]) {
+  padding-bottom: 2.25rem;
 }
 
-.board h2,
-.board p {
+.card {
+  position: relative;
+  padding: clamp(1.5rem, 3vw, 3rem);
+  background: var(--paper);
+}
+
+.card h2,
+.card p {
   margin: 0;
 }
 
-.board h2 {
-  font-size: clamp(2.4rem, 1.4rem + 3.8vw, 5.2rem);
-  font-stretch: 78%;
-  font-weight: 800;
-  line-height: 0.98;
-  letter-spacing: -0.012em;
+.card h2 {
+  font-size: clamp(1.9rem, 3.5vw, 3.75rem);
+  letter-spacing: -0.045em;
+  line-height: 1.04;
 }
 
-.board h2[lang='bn'] {
-  font-size: clamp(1.9rem, 1.25rem + 2.35vw, 3.6rem);
-  font-weight: 700;
-  line-height: 1.28;
-  letter-spacing: 0;
+.card h2[lang='bn'] {
+  font-size: clamp(1.75rem, 3vw, 3.2rem);
+  line-height: 1.26;
 }
 
-.board h2 a {
+.card a {
   text-decoration: none;
 }
 
-/* the board and the picture open the post */
-.board h2 a::after {
+/* the picture opens the post as well */
+.card a::after {
   content: '';
   position: absolute;
-  inset: 0;
+  z-index: 1;
+  inset: -100vh -100vw;
 }
 
-.board p {
+.card p {
   max-width: 38em;
   margin-top: 1.1rem;
-  color: var(--on-board-soft);
-}
-
-.board .meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 1.25rem;
+  color: var(--soft);
 }
 
 .picture {
   position: relative;
-  pointer-events: none;
   height: 15rem;
   overflow: hidden;
-  background: var(--board);
+  background: var(--pale);
+  box-shadow: 0 1.5rem 3.5rem rgb(10 16 36 / 0.36);
 }
 
-/* a small screenshot stays sharp beside the text, stretched over a tablet it would not */
-@media (min-width: 640px) {
-  .rail[data-picture] {
-    display: grid;
-    grid-template-columns: minmax(0, 64fr) minmax(0, 36fr);
-    gap: 0.75rem;
+@media (min-width: 760px) {
+  .lead {
+    padding-block: clamp(2.5rem, 5vw, 4.75rem);
+  }
+
+  .lead[data-picture] {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4.4fr);
+    gap: clamp(1.75rem, 4.4vw, 4.75rem);
+    align-items: center;
+    padding-bottom: 0;
+  }
+
+  .lead[data-picture] .card {
+    margin-bottom: clamp(2.5rem, 5vw, 4.75rem);
   }
 
   .picture {
+    align-self: stretch;
     height: auto;
-  }
-}
-
-@media (min-width: 860px) {
-  .rail[data-picture] {
-    grid-template-columns: minmax(0, 68fr) minmax(0, 32fr);
-    gap: clamp(0.75rem, 1.4vw, 1.75rem);
-  }
-
-  /* the tracks the boards run on */
-  .rail::before,
-  .rail::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    right: 0;
-    height: 5px;
-    background: var(--rail);
-  }
-
-  .rail::before {
-    bottom: 100%;
-  }
-
-  .rail::after {
-    top: 100%;
-  }
-
-  .board {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    min-height: min(30rem, 62svh);
-    padding: 3rem clamp(2rem, 4.5vw, 5rem) 3rem var(--gut);
-  }
-}
-
-@media (min-width: 860px) and (prefers-reduced-motion: no-preference) {
-  .rail {
-    overflow-x: clip;
-    overflow-y: visible;
-  }
-
-  .picture {
-    animation: push 900ms var(--ease-out) backwards;
+    min-height: 24rem;
   }
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .board h2 a:hover {
-    text-decoration: underline;
-    text-decoration-thickness: 0.05em;
-  }
-}
-
-@keyframes push {
-  from {
-    transform: translateX(18vw);
+  .lead:hover h2 a {
+    color: var(--blue);
   }
 }

@@ -4,40 +4,40 @@
   z-index: 50;
   display: flex;
   align-items: center;
-  gap: 1.5rem;
+  gap: 0.5rem;
   height: var(--header);
-  padding-inline: var(--gut);
-  background: var(--wall);
+  background: var(--paper);
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.65rem;
+  gap: 0.7rem;
   min-height: 48px;
   margin-right: auto;
-  font-stretch: 80%;
-  font-weight: 700;
-  font-size: 1.4rem;
+  font-size: 1.3125rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
   line-height: 1;
   text-decoration: none;
   white-space: nowrap;
 }
 
 .mark {
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   object-fit: cover;
   border-radius: 50%;
 }
 
-.nav {
+.nav,
+.header .contact {
   display: none;
 }
 
 .nav ul {
   display: flex;
-  gap: 0.35rem;
+  gap: 0.15rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -47,55 +47,38 @@
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  padding-inline: 0.75rem;
+  padding-inline: 1rem;
+  border-radius: 999px;
+  font-size: 1.125rem;
   font-weight: 500;
   text-decoration: none;
 }
 
 .nav a[aria-current] {
-  text-decoration: underline;
-  text-decoration-thickness: 0.14em;
-  text-underline-offset: 0.45em;
+  background: var(--pale);
 }
 
-.tools {
-  display: flex;
-  align-items: center;
-  gap: 0.25rem;
-}
-
-.lights {
+.theme {
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
   min-height: 44px;
-  padding: 0 0.6rem;
+  padding: 0 0.75rem;
   border: 0;
+  border-radius: 999px;
   background: none;
   color: inherit;
+  font-size: 1.125rem;
   font-weight: 500;
   cursor: pointer;
 }
 
-/* The rocker of a wall switch: the lit half is up when the lights are on. */
-.rocker {
-  position: relative;
-  width: 16px;
-  height: 26px;
-  border: 2px solid currentColor;
-  border-radius: 3px;
-}
-
-.rocker::before {
-  content: '';
-  position: absolute;
-  inset: 2px 2px 50%;
-  background: currentColor;
-  transition: transform 200ms var(--ease-out);
-}
-
-:global(.dark) .rocker::before {
-  transform: translateY(100%);
+.patch {
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--ink);
+  background: var(--other-theme);
+  background-size: 50% 50%;
 }
 
 .whenDark,
@@ -107,18 +90,42 @@
   display: inline;
 }
 
-.menuButton {
-  min-height: 44px;
-  padding: 0 0.6rem;
-  margin-right: -0.6rem;
-  border: 0;
-  background: none;
-  color: inherit;
-  font-weight: 700;
-  cursor: pointer;
+/* Small phones have no room for the word: the patch shows it, and screen readers still read it. */
+@media (max-width: 389.98px) {
+  .theme {
+    justify-content: center;
+    min-width: 48px;
+    padding: 0;
+  }
+
+  .theme .patch {
+    width: 26px;
+    height: 26px;
+  }
+
+  .whenLight,
+  .whenDark {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
 }
 
-/* Phone menu: the blue board slides in from the right, like every other board. */
+.menuButton,
+.contact {
+  min-height: 48px;
+  padding: 0.35rem 1.35rem;
+  font-size: 1.125rem;
+}
+
+.contact {
+  margin-left: 0.5rem;
+}
+
+/* Phone menu: one coloured row for each page, drawn in like threads from both sides. */
 .menu {
   width: 100%;
   max-width: none;
@@ -127,132 +134,157 @@
   margin: 0;
   padding: 0;
   border: 0;
-  background: none;
-  color: var(--on-board);
+  background: var(--paper);
+  color: var(--ink);
   overscroll-behavior: contain;
 }
 
 .menu::backdrop {
-  background: rgb(22 32 58 / 0.5);
+  background: var(--paper);
 }
 
-.menuBoard {
+.sheet {
   display: flex;
   flex-direction: column;
   min-height: 100%;
-  margin-left: auto;
-  padding: 0 var(--gut) max(1.5rem, env(safe-area-inset-bottom));
-  background: var(--board);
-}
-
-.menu a,
-.menu button {
-  --focus: #fff;
+  overflow: hidden;
+  overflow: clip;
 }
 
 .menuTop {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   height: var(--header);
 }
 
-.menuHome {
-  display: inline-flex;
+.rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rows li {
+  background: var(--pale);
+}
+
+.rows li:nth-child(even) {
+  background: var(--mid);
+}
+
+.rows a {
+  display: block;
+  padding: 0.24em var(--gut) 0.3em;
+  font-size: clamp(2.3rem, 11.5vw, 3.4rem);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1.12;
+  text-decoration: none;
+}
+
+.rows a[aria-current] {
+  text-decoration: underline;
+  text-decoration-thickness: 0.09em;
+  text-underline-offset: 0.14em;
+}
+
+.rows a:focus-visible {
+  outline-offset: -5px;
+}
+
+.menuEnd {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: end;
+  min-height: 9rem;
+}
+
+.direct {
+  position: relative;
+  display: grid;
+  width: 100%;
+  margin: 1.25rem var(--gut) max(1.25rem, env(safe-area-inset-bottom));
+  padding: 0.75rem 1.1rem;
+  background: var(--paper);
+}
+
+.direct a {
+  display: flex;
   align-items: center;
   min-height: 44px;
   font-weight: 600;
-  text-decoration: none;
-}
-
-.menuList {
-  margin: 1.5rem 0 2rem;
-  padding: 0;
-  list-style: none;
-  font-size: clamp(3.4rem, 17vw, 5.5rem);
-}
-
-.menuList a {
-  display: block;
-  padding: 0.09em 0 0.05em;
-  text-decoration: none;
-}
-
-.menuList a[aria-current] {
-  text-decoration: underline;
-  text-decoration-thickness: 0.06em;
-  text-underline-offset: 0.1em;
-}
-
-.menuContact {
-  display: grid;
-  margin: auto 0 0;
-}
-
-.menuContact a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
   overflow-wrap: anywhere;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .menu[open] .menuBoard {
-    animation: board-in 320ms var(--ease-drawer);
+  .menu[open] .rows li {
+    animation: from-left 420ms var(--ease-out) backwards;
   }
 
-  .menu[open]::backdrop {
-    animation: dim 200ms ease;
+  .menu[open] .rows li:nth-child(even) {
+    animation-name: from-right;
+  }
+
+  .menu[open] .rows li:nth-child(2) {
+    animation-delay: 30ms;
+  }
+
+  .menu[open] .rows li:nth-child(3) {
+    animation-delay: 60ms;
+  }
+
+  .menu[open] .rows li:nth-child(4) {
+    animation-delay: 90ms;
+  }
+
+  .menu[open] .rows li:nth-child(5) {
+    animation-delay: 120ms;
+  }
+
+  .menu[open] .rows li:nth-child(6) {
+    animation-delay: 150ms;
   }
 }
 
-@keyframes board-in {
+@keyframes from-left {
+  from {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes from-right {
   from {
     transform: translateX(100%);
   }
 }
 
-@keyframes dim {
-  from {
-    opacity: 0;
-  }
-}
-
 @media (max-width: 420px) {
-  .lights .whenLight,
-  .lights .whenDark {
-    font-size: 1rem;
+  .header .theme {
+    padding-inline: 0.5rem;
+  }
+
+  .header .menuButton {
+    padding-inline: 1.1rem;
   }
 }
 
-@media (min-width: 860px) {
+@media (min-width: 900px) {
   .nav {
     display: block;
   }
 
-  .tools .menuButton {
-    display: none;
+  .header .contact {
+    display: inline-flex;
   }
 
-  .lights {
-    margin-right: -0.6rem;
+  .header > .menuButton {
+    display: none;
   }
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .nav a:hover {
-    text-decoration: underline;
-    text-decoration-thickness: 0.07em;
-    text-underline-offset: 0.45em;
-  }
-
-  .nav a[aria-current]:hover {
-    text-decoration-thickness: 0.14em;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .rocker::before {
-    transition: none;
+  .nav a:hover,
+  .theme:hover {
+    color: var(--blue);
   }
 }

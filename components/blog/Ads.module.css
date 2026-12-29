@@ -1,10 +1,6 @@
-.ads {
-  padding: 0 var(--gut);
-}
-
 .ads > p {
   margin: 0 0 0.6rem;
-  color: var(--ink-soft);
+  color: var(--soft);
   font-size: 1rem;
 }
 
@@ -32,7 +28,7 @@
   display: block;
   aspect-ratio: 1;
   overflow: hidden;
-  background: var(--wall-deep);
+  background: var(--pale);
 }
 
 .picture img {
@@ -48,7 +44,7 @@
 .words span {
   display: block;
   margin-top: 0.35rem;
-  color: var(--ink-soft);
+  color: var(--soft);
   line-height: 1.45;
 }
 
@@ -61,6 +57,6 @@
 
 @media (hover: hover) and (pointer: fine) {
   .ads a:hover b {
-    text-decoration: underline;
+    color: var(--blue);
   }
 }

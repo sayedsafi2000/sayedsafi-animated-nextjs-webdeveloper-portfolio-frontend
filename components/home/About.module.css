@@ -1,76 +1,65 @@
 .about {
   display: grid;
-  gap: 2rem;
-  padding-bottom: var(--section);
+  gap: 3rem;
+  padding-block: var(--section);
 }
 
-.photo img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
-  object-position: 30% 20%;
+.about p {
+  margin: 0;
 }
 
-.text {
-  padding-inline: var(--gut);
-}
-
-.text p {
-  max-width: 36em;
-  margin: 1.25rem 0 0;
-}
-
-.text .lead {
-  max-width: 17em;
-  margin-top: 1rem;
-  font-size: clamp(1.65rem, 1.1rem + 2.1vw, 2.9rem);
-  font-stretch: 92%;
+.about .lead {
+  margin-top: 1.6rem;
+  font-size: clamp(1.5rem, 2.35vw, 2.3rem);
   font-weight: 500;
-  line-height: 1.14;
-  letter-spacing: -0.012em;
+  letter-spacing: -0.025em;
+  line-height: 1.28;
 }
 
 .whole {
   white-space: nowrap;
 }
 
-.text .numbers {
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--line);
+.about .more {
+  max-width: 36em;
+  margin-block: 1.4rem 2.6rem;
+  color: var(--soft);
 }
 
-.numbers b {
-  font-stretch: 78%;
-  font-size: 1.65em;
-  font-weight: 800;
-  line-height: 1.1;
-  white-space: nowrap;
+.link {
+  margin-top: 2rem;
 }
 
-/* The portrait runs to the left edge of the window and up to the hero. */
-@media (min-width: 860px) {
+/* The photo lies on the cloth of the kurta he wears in it. */
+.photo {
+  position: relative;
+  padding: clamp(1.5rem, 3vw, 3rem) clamp(1.5rem, 3vw, 3rem) 0 0;
+}
+
+.kurta {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 62%;
+  height: 62%;
+}
+
+.photo img {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+@media (min-width: 1000px) {
   .about {
-    grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
-    gap: 0;
-    align-items: stretch;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: clamp(2.25rem, 6.6vw, 7.5rem);
+    align-items: center;
   }
 
-  .photo {
-    position: relative;
-    min-height: 46rem;
-  }
-
-  .photo img {
-    position: absolute;
-    inset: 0;
-    height: 100%;
-    aspect-ratio: auto;
-    object-position: 35% 30%;
-  }
-
-  .text {
-    align-self: center;
-    padding: clamp(3rem, 7vw, 7rem) var(--gut) clamp(3rem, 7vw, 7rem) clamp(2rem, 6vw, 6rem);
+  .about .lead {
+    margin-top: 2.25rem;
   }
 }

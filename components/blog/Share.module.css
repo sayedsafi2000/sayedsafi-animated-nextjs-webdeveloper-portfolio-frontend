@@ -3,13 +3,13 @@
   padding: 0;
   border: 0;
   background: none;
-  color: var(--link);
+  color: var(--ink);
   font: inherit;
   font-weight: 600;
   text-align: left;
   text-decoration: underline;
-  text-decoration-thickness: 0.07em;
-  text-underline-offset: 0.18em;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
   cursor: pointer;
   touch-action: manipulation;
 }
@@ -20,6 +20,6 @@
 
 @media (hover: hover) and (pointer: fine) {
   .share:hover {
-    text-decoration-thickness: 0.14em;
+    color: var(--blue);
   }
 }

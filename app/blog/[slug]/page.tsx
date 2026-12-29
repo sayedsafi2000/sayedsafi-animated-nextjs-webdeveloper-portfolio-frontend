@@ -7,8 +7,11 @@ import BanglaFont from '@/components/blog/BanglaFont'
 import Comments from '@/components/blog/Comments'
 import Contents from '@/components/blog/Contents'
 import CountView from '@/components/blog/CountView'
+import PostRows from '@/components/blog/PostRows'
 import Share from '@/components/blog/Share'
+import Cloth from '@/components/Cloth'
 import JsonLd from '@/components/JsonLd'
+import LoadMotion from '@/components/motion/LoadMotion'
 import Shot from '@/components/Shot'
 import Closing from '@/components/site/Closing'
 import { readArticle } from '@/lib/article'
@@ -77,7 +80,7 @@ export default async function ArticlePage({ params }: Props) {
     <>
       <main id="main">
         <article className={s.article}>
-          <header className={s.head} data-picture={picture ? '' : undefined}>
+          <header className={`wrap ${s.head}`} data-picture={picture ? '' : undefined}>
             <div className={s.words}>
               <Link href="/blog" className="link tap">
                 All blog posts
@@ -107,33 +110,37 @@ export default async function ArticlePage({ params }: Props) {
               </p>
             </div>
             {picture && (
-              <div className={s.picture} data-tall={picture.height > picture.width ? '' : undefined}>
-                <ArticlePicture
-                  picture={picture}
-                  alt={post.imageAlt || ''}
-                  sizes="(min-width: 1024px) 34vw, 100vw"
-                  eager
-                />
+              <div className={s.picture} data-cloth-of={project ? '' : undefined}>
+                {project && <Cloth check={project.check} intro />}
+                <div className={project ? s.onCloth : undefined}>
+                  <ArticlePicture
+                    picture={picture}
+                    alt={post.imageAlt || ''}
+                    sizes="(min-width: 1000px) 38vw, 100vw"
+                    eager
+                  />
+                </div>
               </div>
             )}
           </header>
 
           <div className={s.strip} aria-hidden="true" />
 
-          <div className={s.body}>
+          <div className={`wrap ${s.body}`}>
             {text.parts.length > 2 ? <Contents parts={text.parts} label="In this article" /> : <div />}
             <div>
               <div className={s.text} lang={lang} dangerouslySetInnerHTML={{ __html: text.html }} />
 
               {project && (
                 <aside className={s.project} aria-label={`About ${project.name}`}>
+                  <Cloth check={project.check} />
                   <span className={s.thumb}>
                     <Shot picture={project.phone ?? project.shot} alt="" fill sizes="112px" />
                   </span>
                   <div>
                     <p lang={lang}>{bangla ? `${project.name}-এর demo দেখতে চান?` : `Want to see ${project.name}?`}</p>
                     <p className={s.actions} lang={lang}>
-                      <Link href="/contact" className="btn btn-fill">
+                      <Link href="/contact" className="btn">
                         {bangla ? 'যোগাযোগ করুন' : 'Contact me'}
                       </Link>
                       <Link href={projectHref(project)} className="link tap">
@@ -177,24 +184,18 @@ export default async function ArticlePage({ params }: Props) {
 
         {more.length > 0 && (
           <section className={s.more} aria-labelledby="more-title">
-            <h2 id="more-title" className="heading">
+            <h2 id="more-title" className="wrap heading">
               Read next
             </h2>
-            <ul>
-              {more.map((p) => (
-                <li key={p.slug}>
-                  <h3 lang={p.bangla ? 'bn' : undefined}>
-                    <Link href={`/blog/${p.slug}`}>{shown(p.title)}</Link>
-                  </h3>
-                  <p>{p.topic}</p>
-                </li>
-              ))}
-            </ul>
+            <PostRows posts={more} level="h3" />
           </section>
         )}
 
-        <Closing title="Want to work with me?" />
+        <div className={s.end}>
+          <Closing title="Want to work with me?" />
+        </div>
       </main>
+      <LoadMotion scene="page" />
       {bangla && <BanglaFont />}
       <CountView slug={post.slug} />
       <JsonLd data={articleData(post, { words: text.words, comments, image: picture?.src ?? (await postShare(post)).url, lang: lang ?? 'en' })} />

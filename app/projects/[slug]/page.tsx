@@ -2,11 +2,14 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound, permanentRedirect } from 'next/navigation'
 import type { CSSProperties } from 'react'
+import Cloth from '@/components/Cloth'
 import JsonLd from '@/components/JsonLd'
 import LoadMotion from '@/components/motion/LoadMotion'
+import Screens from '@/components/projects/Screens'
 import Shot from '@/components/Shot'
 import Closing from '@/components/site/Closing'
 import { kinds } from '@/data/kinds'
+import { patch } from '@/lib/cloth'
 import { getPosts, getProjects, type Project } from '@/lib/content'
 import { projectHref } from '@/lib/links'
 import { pageMeta } from '@/lib/meta'
@@ -47,84 +50,49 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   })
 }
 
-/** Splits a long name over two lines and returns the longest one, so the name can fill the board. */
-function nameLines(name: string) {
-  const words = name.split(' ')
-  if (name.length <= 14 || words.length === 1) return { lines: 1, chars: name.length }
-  const splits = words.slice(1).map((_, i) => {
-    const first = words.slice(0, i + 1).join(' ').length
-    return Math.max(first, name.length - first - 1)
-  })
-  return { lines: 2, chars: Math.min(...splits) }
-}
-
 export default async function ProjectPage({ params }: Props) {
   const { p, next } = await find(params.slug)
   const { what, story, did, has, stack, more, post } = p.study
-  const { lines, chars } = nameLines(p.name)
-  const small = p.shot.width < 600
   const blogPost = post && (await getPosts()).some((x) => x.slug === post.slug) ? post : null
 
   return (
     <>
       <main id="main">
         <article>
-          <header
-            className={`${s.board} ${small ? s.small : ''}`}
-            style={{ '--bg': p.board, '--on': p.on, '--chars': chars } as CSSProperties}
-          >
-            <Link href="/projects" className={`tap ${s.back}`}>
-              All projects
-            </Link>
-            <h1 className={`lettering ${lines === 2 ? s.two : ''}`} translate="no">
-              {p.name}
-            </h1>
-            <div className={s.words}>
-              <p className={s.what}>{what}</p>
-              {(p.link || p.github) && (
-                <p className={s.links}>
-                  {p.link && (
-                    <a href={p.link} className="btn" rel="noopener">
-                      {p.demo ? 'Open the demo' : 'Visit the website'}
-                    </a>
-                  )}
-                  {p.github && (
-                    <a href={p.github} className="tap" rel="noopener">
-                      See the code
-                    </a>
-                  )}
-                </p>
-              )}
-              {p.demo && (
-                <p className={s.demo}>
-                  <b>Demo.</b> Not a client project. The numbers and reviews in it are examples.
-                </p>
-              )}
-            </div>
-            <div className={s.shots}>
-              <div className={s.shot}>
-                <Shot
-                  picture={p.shot}
-                  alt={`The ${p.name} home screen on a computer`}
-                  sizes={small ? '422px' : '(min-width: 1024px) 66vw, 96vw'}
-                  eager
-                  priority="high"
-                />
+          <header className={s.top}>
+            <Cloth check={p.check} intro />
+            <div className={`wrap ${s.inner}`}>
+              <div className={s.card}>
+                <Link href="/projects" className="link tap">
+                  All projects
+                </Link>
+                <h1 translate="no">{p.name}</h1>
+                <p className={s.what}>{what}</p>
+                {(p.link || p.github) && (
+                  <p className={s.links}>
+                    {p.link && (
+                      <a href={p.link} className="btn" rel="noopener">
+                        {p.demo ? 'Open the demo' : 'Visit the website'}
+                      </a>
+                    )}
+                    {p.github && (
+                      <a href={p.github} className="link tap" rel="noopener">
+                        See the code
+                      </a>
+                    )}
+                  </p>
+                )}
+                {p.demo && (
+                  <p className={s.demo}>
+                    <b>Demo.</b> Not a client project. The numbers and reviews in it are examples.
+                  </p>
+                )}
               </div>
-              {p.phone && (
-                <div className={s.phone} data-phone>
-                  <Shot
-                    picture={p.phone}
-                    alt={`${p.name} on a phone`}
-                    sizes="(min-width: 1024px) 17vw, 28vw"
-                    eager
-                  />
-                </div>
-              )}
+              <Screens project={p} sizes="(min-width: 1000px) 58vw, 92vw" eager />
             </div>
           </header>
 
-          <div className={s.body}>
+          <div className={`wrap ${s.body}`} style={{ '--patch': patch(p.check) } as CSSProperties}>
             <div className={s.story}>
               {story.map((line) => (
                 <p key={line}>{line}</p>
@@ -173,21 +141,20 @@ export default async function ProjectPage({ params }: Props) {
           </div>
         </article>
 
-        <Link
-          href={projectHref(next)}
-          className={s.next}
-          style={{ '--bg': next.board, '--on': next.on } as CSSProperties}
-        >
+        <Link href={projectHref(next)} className={`wrap ${s.next}`} data-weave>
+          <Cloth check={next.check} />
           <span className={s.nextWords}>
             Next project
-            <b className="lettering">{next.name}</b>
+            <b translate="no">{next.name}</b>
           </span>
           <span className={s.nextShot} data-slide={12}>
-            <Shot picture={next.shot} alt="" fill sizes="(min-width: 1024px) 46vw, 50vw" />
+            <Shot picture={next.shot} alt="" fill sizes="(min-width: 760px) 54vw, 92vw" />
           </span>
         </Link>
 
-        <Closing />
+        <div className={s.end}>
+          <Closing />
+        </div>
       </main>
       <LoadMotion scene="project" />
       <JsonLd data={projectWork({ name: p.name, what, path: projectHref(p), image: p.shot.src, link: p.link })} />

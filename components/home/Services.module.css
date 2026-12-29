@@ -1,150 +1,104 @@
 .section {
-  padding-block: var(--section);
-  overflow: hidden;
-  overflow: clip;
-}
-
-.title {
-  margin: 0 0 2rem;
-  padding-inline: var(--gut);
-}
-
-/* Three boards on their own tracks, each stopped at a different place. */
-.bands {
   display: grid;
-  gap: 0.75rem;
+  gap: 2.5rem;
+  padding-bottom: var(--section);
+}
+
+.section h3,
+.section p,
+.section dl,
+.section dd {
+  margin: 0;
+}
+
+.large {
+  display: grid;
+  align-content: start;
+  gap: 2.75rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.bands li {
-  position: relative;
+.large li {
   display: grid;
-  gap: 1rem;
-  padding: 1.5rem var(--gut) 1.6rem;
+  grid-template-columns: clamp(2.25rem, 6.2vw, 6.5rem) minmax(0, 1fr);
+  gap: clamp(1.25rem, 2.8vw, 2.9rem);
 }
 
-.bands li:nth-child(1) {
-  --focus: #fff;
-  margin-right: var(--gut);
-  background: var(--board);
-  color: #fff;
+.strip {
+  position: relative;
 }
 
-.bands li:nth-child(2) {
-  margin-left: var(--gut);
-  background: var(--wall-deep);
+.large h3 {
+  font-size: clamp(2.4rem, 5vw, 5rem);
+  letter-spacing: -0.05em;
+  line-height: 1.02;
 }
 
-:global(.dark) .bands li:nth-child(2) {
-  background: var(--wall-lit);
-}
-
-.bands li:nth-child(3) {
-  --focus: #fff;
-  margin-right: calc(var(--gut) * 0.5);
-  background: var(--wood);
-  color: var(--on-wood);
-}
-
-.name {
-  font-size: clamp(3.4rem, 15vw, 6rem);
+.large h3 a {
+  display: inline-block;
+  min-height: 46px;
+  padding-bottom: 0.08em;
   text-decoration: none;
 }
 
-.name::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-}
-
-.side p {
-  max-width: 32em;
-  margin: 0;
-  line-height: 1.4;
-}
-
-.side .examples {
-  margin-top: 0.6rem;
-  font-weight: 600;
-}
-
-.more {
-  padding: clamp(2.5rem, 5vw, 4.5rem) var(--gut) 0;
-}
-
-.more h3 {
-  margin: 0 0 1rem;
-  font-size: 1.45rem;
-  font-weight: 600;
-}
-
-.more dl {
-  display: grid;
-  gap: 1.35rem 3rem;
-  margin: 0;
-}
-
-.more dt {
-  font-size: 1.25rem;
-  font-weight: 700;
-}
-
-.more dd {
-  max-width: 32em;
-  margin: 0;
-  color: var(--ink-soft);
+.large p {
+  max-width: 34em;
+  margin-top: 0.75rem;
+  font-size: clamp(1.25rem, 1.5vw, 1.45rem);
   line-height: 1.45;
 }
 
-@media (min-width: 860px) {
-  .bands li {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 21rem);
-    align-items: end;
-    gap: 2.5rem;
-    padding-block: clamp(1.75rem, 3vw, 3rem) clamp(1.5rem, 2.4vw, 2.4rem);
-  }
+.large .examples {
+  margin-top: 0.4rem;
+  color: var(--soft);
+  font-size: 1.125rem;
+}
 
-  .name {
-    font-size: clamp(4rem, 8.6vw, 9.5rem);
-    white-space: nowrap;
-  }
+.small {
+  padding: clamp(1.6rem, 2.6vw, 2.6rem);
+  background: var(--pale);
+}
 
-  .bands li:nth-child(1) {
-    margin-right: 5vw;
-  }
+.small dl {
+  display: grid;
+  gap: 1.75rem;
+}
 
-  .bands li:nth-child(2) {
-    margin-left: 9vw;
-    padding-left: 3vw;
-  }
+.small dt {
+  font-size: 1.55rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
 
-  .bands li:nth-child(3) {
-    margin-right: 13vw;
-  }
+.small dd {
+  margin-top: 0.4rem;
+  color: var(--soft);
+  font-size: 1.0625rem;
+  line-height: 1.45;
+}
 
-  .more {
-    display: grid;
-    grid-template-columns: 9vw minmax(0, 1fr);
-    column-gap: 3vw;
-    padding-left: 0;
-  }
-
-  .more h3 {
-    grid-column: 2;
-  }
-
-  .more dl {
-    grid-column: 2;
+@media (min-width: 640px) and (max-width: 999.98px) {
+  .small dl {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
+@media (min-width: 1000px) {
+  .section {
+    grid-template-columns: minmax(0, 8.6fr) minmax(0, 3.4fr);
+    gap: 3.5rem clamp(2.25rem, 6vw, 6.9rem);
+  }
+
+  .section > h2 {
+    grid-column: 1 / -1;
+  }
+}
+
 @media (hover: hover) and (pointer: fine) {
-  .bands li:hover .name {
-    text-decoration: underline;
-    text-decoration-thickness: 0.045em;
-    text-underline-offset: 0.08em;
+  .large h3 a:hover {
+    color: var(--blue);
   }
 }

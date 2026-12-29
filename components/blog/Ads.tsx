@@ -29,7 +29,7 @@ export default function Ads({ ads }: { ads: ApiAd[] }) {
 
   if (!ads.length) return null
   return (
-    <aside className={s.ads} aria-label="Advertisement">
+    <aside className={`wrap ${s.ads}`} aria-label="Advertisement">
       <p>Advertisement</p>
       <ul ref={list}>
         {ads.map((ad) => {

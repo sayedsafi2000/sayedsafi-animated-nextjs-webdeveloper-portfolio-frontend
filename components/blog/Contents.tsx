@@ -11,7 +11,7 @@ export default function Contents({ parts, label }: { parts: Part[]; label: strin
 
   // Closed on phones, so the article starts right away; open where it stands beside the text.
   useEffect(() => {
-    if (details.current && window.matchMedia('(min-width: 1024px)').matches) details.current.open = true
+    if (details.current && window.matchMedia('(min-width: 1000px)').matches) details.current.open = true
   }, [])
 
   useEffect(() => {

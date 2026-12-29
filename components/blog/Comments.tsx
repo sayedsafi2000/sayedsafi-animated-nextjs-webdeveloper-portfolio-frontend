@@ -142,7 +142,7 @@ export default function Comments({ slug, initial, total, pages, allowed }: Props
   if (!allowed && comments.length === 0) return null
 
   return (
-    <section ref={section} id="comments" className={s.comments} aria-labelledby="comments-title">
+    <section ref={section} id="comments" className={`wrap ${s.comments}`} aria-labelledby="comments-title">
       <div>
         <h2 id="comments-title" className="heading">
           {count === 0 ? 'Comments' : count === 1 ? '1 comment' : `${count} comments`}
@@ -212,10 +212,10 @@ export default function Comments({ slug, initial, total, pages, allowed }: Props
               <input type="text" name="website" tabIndex={-1} autoComplete="off" />
             </label>
           </div>
-          <button type="submit" className="btn btn-fill" disabled={state === 'sending'}>
+          <button type="submit" className="btn" disabled={state === 'sending'}>
             {state === 'sending' ? 'Posting…' : 'Post comment'}
           </button>
-          <p className={form.status} role="status">
+          <p className={form.status} role="status" data-state={state}>
             {state === 'sent' && 'Your comment is posted.'}
             {state === 'failed' && 'Your comment was not posted. Try again in a moment.'}
           </p>

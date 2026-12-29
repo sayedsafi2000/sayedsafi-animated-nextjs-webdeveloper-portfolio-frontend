@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import JsonLd from '@/components/JsonLd'
 import LoadMotion from '@/components/motion/LoadMotion'
-import Board from '@/components/services/Board'
+import Area from '@/components/services/Area'
 import Testimonials from '@/components/services/Testimonials'
 import Closing from '@/components/site/Closing'
 import { getProjects, getServices } from '@/lib/content'
@@ -28,8 +28,8 @@ export default async function ServicesPage() {
   return (
     <>
       <main id="main">
-        <div className={s.intro}>
-          <h1 className="heading">Services</h1>
+        <div className={`wrap ${s.intro}`}>
+          <h1 className="display">Services</h1>
           <p>
             I build online stores, business websites and custom software. I also help with search engines, design,
             content and marketing.
@@ -39,7 +39,7 @@ export default async function ServicesPage() {
         {mainServices.map((service) => {
           const { includes } = service
           return (
-            <Board
+            <Area
               key={service.id}
               service={service}
               points={
@@ -50,7 +50,7 @@ export default async function ServicesPage() {
           )
         })}
 
-        <section id="more" className={s.more} aria-labelledby="more-title">
+        <section id="more" className={`wrap ${s.more}`} aria-labelledby="more-title">
           <h2 id="more-title" className="heading">
             I also do
           </h2>
@@ -69,7 +69,7 @@ export default async function ServicesPage() {
 
         <Testimonials />
 
-        <section className={s.questions} aria-labelledby="questions-title">
+        <section className={`wrap ${s.questions}`} aria-labelledby="questions-title">
           <h2 id="questions-title" className="heading">
             Questions
           </h2>
@@ -85,7 +85,7 @@ export default async function ServicesPage() {
 
         <Closing title="What do you need?" />
       </main>
-      <LoadMotion scene="slides" />
+      <LoadMotion scene="page" />
       <JsonLd data={faqPage} />
       <JsonLd data={breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Services', path: '/services' }])} />
     </>

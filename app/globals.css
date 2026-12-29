@@ -3,79 +3,79 @@
 @tailwind utilities;
 
 @font-face {
-  font-family: 'Anek Bangla';
-  src: url('/fonts/anek-bangla.woff2') format('woff2');
+  font-family: 'Google Sans Bangla';
+  src: url('/fonts/google-sans-bangla.woff2') format('woff2');
   font-weight: 400 700;
   font-display: swap;
   unicode-range: U+0951-0952, U+0964-0965, U+0980-09FE, U+1CD0-1CFA, U+200C-200D, U+25CC, U+A8F1;
 }
 
 /*
-  Colours are sampled from Safi's podium photo: the grey wall, the blue board
-  behind Safi, the wooden podium and the aluminium laptop. The dark theme is the
-  same room with the lights off.
+  Everything starts at the shirt in Safi's photo: white cloth, light blue
+  squares, dark blue threads. The dark theme is the same cloth at night.
+  The cloths themselves are in data/checks.ts.
 */
 :root {
-  --wall: #dddce2;
-  --wall-deep: #cdccd4;
-  --wall-lit: #efeef2;
-  --ink: #16203a;
-  --ink-soft: #454d66;
-  --line: rgb(22 32 58 / 0.16);
-  --board: #265fa1;
-  --board-deep: #1b4576;
-  --on-board: #ffffff;
-  --on-board-soft: #dbe7f5;
-  --wood: #3c2f1f;
-  --on-wood: #f3eee7;
-  --on-wood-soft: #cdc1b1;
-  --rail: #88878d;
-  --link: #1b4576;
-  --mark: #265fa1;
-  --focus: #16203a;
+  --paper: #ffffff;
+  --pale: #e8eefb;
+  --mid: #c9d8f7;
+  --thread: #86a9f0;
+  --ink: #15203f;
+  --soft: #4b5675;
+  --blue: #2752c4;
+  --edge: #7585b3;
+  --line: rgb(21 32 63 / 0.18);
+  --fill: #15203f;
+  --on-fill: #ffffff;
+  --dim: none; /* turns the light down on the cloth of the projects in the dark theme */
   --good: #14603a;
-  --bad: #9c1f1f;
+  --bad: #a31d1d;
 
-  --gut: clamp(1.25rem, 4.45vw, 4.5rem);
+  --foot: #15203f;
+  --foot-soft: #c4cee9;
+
+  --gut: clamp(1.25rem, 3.8vw, 4rem);
+  --side: max(var(--gut), calc((100vw - 96rem) / 2));
   --header: 64px;
-  --section: clamp(5rem, 11vw, 10rem);
+  --section: clamp(4.5rem, 9.2vw, 8.5rem);
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
-  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 .dark {
-  --wall: #231a11;
-  --wall-deep: #1a130c;
-  --wall-lit: #35291b;
-  --ink: #f0ece7;
-  --ink-soft: #c4b9ab;
-  --line: rgb(240 236 231 / 0.18);
-  --board: #265fa1;
-  --board-deep: #17395f;
-  --wood: #46371f;
-  --rail: #7b7269;
-  --link: #a9c9ee;
-  --mark: #4d86c9;
-  --focus: #f0ece7;
+  --paper: #0f1833;
+  --pale: #18244a;
+  --mid: #24346a;
+  --thread: #3a5fbe;
+  --ink: #eef2fd;
+  --soft: #b6c1e0;
+  --blue: #9dbcff;
+  --edge: #7b8cc0;
+  --line: rgb(238 242 253 / 0.2);
+  --fill: #eef2fd;
+  --on-fill: #0f1833;
+  --dim: brightness(0.7);
   --good: #8fd6ac;
   --bad: #ffb0a6;
+
+  --foot: #0a1125;
+  --foot-soft: #aebadd;
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 900px) {
   :root {
-    --header: 72px;
+    --header: 80px;
   }
 }
 
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
-    background: var(--wall);
+    background: var(--paper);
     color-scheme: light;
     scroll-padding-top: calc(var(--header) + 16px);
-    -webkit-tap-highlight-color: rgb(38 95 161 / 0.18);
+    -webkit-tap-highlight-color: rgb(39 82 196 / 0.18);
   }
 
   /* No light flash below the dark footer. Phones keep "pull to refresh". */
@@ -91,20 +91,34 @@
 
   body {
     margin: 0;
-    background: var(--wall);
+    background: var(--paper);
     color: var(--ink);
-    font-family: 'Anek Bangla', var(--font-anek), 'Anek stand-in', system-ui, sans-serif;
+    font-family: 'Google Sans Bangla', var(--font-sans), 'Google Sans stand-in', system-ui, sans-serif;
     font-size: 1.125rem;
-    line-height: 1.55;
+    line-height: 1.5;
     -webkit-font-smoothing: antialiased;
     overflow-x: clip;
+  }
+
+  @media (min-width: 760px) {
+    body {
+      font-size: 1.1875rem;
+    }
   }
 
   h1,
   h2,
   h3,
   h4 {
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 1.1;
     text-wrap: balance;
+  }
+
+  /* Bangla letters hang on a line: they need their normal distance and more height. */
+  [lang='bn'] {
+    letter-spacing: 0 !important;
   }
 
   p {
@@ -113,8 +127,8 @@
 
   a {
     color: inherit;
-    text-underline-offset: 0.18em;
-    text-decoration-thickness: 0.07em;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.3em;
   }
 
   img {
@@ -127,39 +141,38 @@
   textarea,
   select {
     font: inherit;
+    letter-spacing: inherit;
   }
 
   :focus-visible {
-    outline: 3px solid var(--focus);
+    outline: 3px solid var(--blue);
     outline-offset: 3px;
   }
 
   ::selection {
-    background: var(--board);
+    background: #2752c4;
     color: #fff;
   }
 }
 
-/* Board lettering: the condensed, heavy cut of the one typeface on the site. */
-.lettering {
-  font-stretch: 75%;
-  font-weight: 800;
-  line-height: 0.88;
-  letter-spacing: -0.012em;
+/* Heading of a section */
+.heading {
+  margin: 0;
+  font-size: clamp(2.6rem, 5.4vw, 5.4rem);
+  letter-spacing: -0.04em;
+  line-height: 1.02;
 }
 
-.heading {
-  font-stretch: 80%;
-  font-weight: 700;
-  font-size: clamp(2.1rem, 1.5rem + 2.1vw, 3.5rem);
-  line-height: 0.98;
-  letter-spacing: -0.01em;
+/* The largest words on a page */
+.display {
+  margin: 0;
+  font-weight: 600;
+  letter-spacing: -0.055em;
+  line-height: 0.96;
 }
 
 .wrap {
-  padding-inline: var(--gut);
-  max-width: 100rem;
-  margin-inline: auto;
+  padding-inline: var(--side);
 }
 
 .skip {
@@ -167,9 +180,10 @@
   left: 12px;
   top: 10px;
   z-index: 100;
-  padding: 12px 18px;
-  background: var(--ink);
-  color: var(--wall);
+  padding: 12px 22px;
+  border-radius: 999px;
+  background: var(--fill);
+  color: var(--on-fill);
   transform: translateY(-200%);
 }
 
@@ -177,42 +191,44 @@
   transform: none;
 }
 
-/* Buttons: a filled one for the main action, an outlined one for the rest. */
+/* Buttons: dark for the main action, pale for the one beside it. */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 52px;
-  padding: 0.55em 1.35em 0.5em;
-  border: 2px solid currentColor;
-  border-radius: 4px;
-  font-size: 1.125rem;
+  min-height: 56px;
+  padding: 0.5rem 1.8rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--fill);
+  color: var(--on-fill);
+  font-size: 1.1875rem;
   font-weight: 600;
-  line-height: 1.2;
+  line-height: 1.15;
+  text-align: center;
   text-decoration: none;
   cursor: pointer;
   touch-action: manipulation;
   transition:
     transform 160ms var(--ease-out),
-    background-color 180ms ease,
-    color 180ms ease;
+    background-color 160ms ease,
+    color 160ms ease;
 }
 
 .btn:active {
   transform: scale(0.97);
 }
 
-.btn-fill {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--wall);
+.btn-pale {
+  background: var(--pale);
+  color: var(--ink);
 }
 
 /* Links that sit in running text or lists */
 .link {
-  color: var(--link);
   font-weight: 600;
   text-decoration: underline;
+  text-decoration-thickness: 2px;
 }
 
 .tap {
@@ -222,56 +238,37 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
+  .btn:hover {
+    background: #2752c4;
+    color: #fff;
+  }
+
   .link:hover {
-    text-decoration-thickness: 0.14em;
+    color: var(--blue);
   }
 }
 
-/* Big words to choose from: the skills on the home page and the project filter. */
-.pick {
-  min-height: 48px;
-  padding: 0.08em 0 0.02em;
-  border: 0;
-  background: none;
-  color: var(--ink-soft);
-  font: inherit;
-  letter-spacing: inherit;
-  cursor: pointer;
-  opacity: 0.8;
-  touch-action: manipulation;
-  transition: opacity 160ms ease;
-}
-
-.pick[aria-pressed='true'] {
-  color: var(--ink);
-  opacity: 1;
-  text-decoration: underline;
-  text-decoration-color: var(--mark);
-  text-decoration-thickness: 0.09em;
-  text-decoration-skip-ink: none;
-  text-underline-offset: 0.11em;
-}
-
-.pick:disabled {
-  opacity: 0.35;
-  cursor: default;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .pick:not(:disabled):hover {
-    opacity: 1;
-  }
-}
-
-/* The dimmer: only the theme switch uses it. */
+/* The other theme is drawn over the page from top to bottom, like a cloth. Only the theme switch uses it. */
 ::view-transition-old(root),
 ::view-transition-new(root) {
-  animation-duration: 260ms;
-  animation-timing-function: ease;
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  animation: unroll 480ms var(--ease-in-out);
+}
+
+@keyframes unroll {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  ::view-transition-old(root),
   ::view-transition-new(root) {
     animation: none;
   }

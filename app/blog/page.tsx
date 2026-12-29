@@ -4,6 +4,7 @@ import BanglaFont from '@/components/blog/BanglaFont'
 import Lead from '@/components/blog/Lead'
 import PostList from '@/components/blog/PostList'
 import JsonLd from '@/components/JsonLd'
+import LoadMotion from '@/components/motion/LoadMotion'
 import Closing from '@/components/site/Closing'
 import { getAds, getPosts, getProjects } from '@/lib/content'
 import { pageMeta } from '@/lib/meta'
@@ -25,16 +26,17 @@ export const metadata: Metadata = pageMeta({
 export default async function BlogPage() {
   const [posts, projects, ads] = await Promise.all([getPosts(), getProjects(), getAds()])
   const newest = posts[0]
-  const picture = newest && (await pictureOf(newest, projectOf(newest.slug, projects)))
+  const project = newest && projectOf(newest.slug, projects)
+  const picture = newest && (await pictureOf(newest, project))
 
   return (
     <>
       <main id="main">
-        <div className={s.intro}>
-          <h1 className="heading">Blog</h1>
+        <div className={`wrap ${s.intro}`}>
+          <h1 className="display">Blog</h1>
           <p>I write about software, artificial intelligence and online security, in English and Bangla.</p>
         </div>
-        <PostList posts={posts.map(listed)}>{newest && <Lead post={listed(newest)} picture={picture} />}</PostList>
+        <PostList posts={posts.map(listed)}>{newest && <Lead post={listed(newest)} picture={picture} check={project?.check} />}</PostList>
         {ads.length > 0 && (
           <div className={s.ads}>
             <Ads ads={ads} />
@@ -44,6 +46,7 @@ export default async function BlogPage() {
           <Closing title="Want to work with me?" />
         </div>
       </main>
+      <LoadMotion scene="page" />
       {newest && listed(newest).bangla && <BanglaFont />}
       <JsonLd data={blogList(posts)} />
       <JsonLd data={breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Blog', path: '/blog' }])} />

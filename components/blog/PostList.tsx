@@ -1,8 +1,7 @@
 'use client'
 
-import Link from 'next/link'
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
-import { shown } from '@/lib/text'
+import PostRows from './PostRows'
 import s from './PostList.module.css'
 
 export type ListedPost = {
@@ -75,7 +74,7 @@ export default function PostList({ posts, children }: Props) {
 
   return (
     <>
-      <form className={s.sentence} role="search" aria-label="Choose posts" onSubmit={(e) => e.preventDefault()}>
+      <form className={`wrap ${s.sentence}`} role="search" aria-label="Choose posts" onSubmit={(e) => e.preventDefault()}>
         <p>
           Show me{' '}
           <label className={s.choice}>
@@ -113,7 +112,7 @@ export default function PostList({ posts, children }: Props) {
         </p>
       </form>
 
-      <p className={chosen ? s.found : 'sr-only'} role="status">
+      <p className={chosen ? `wrap ${s.found}` : 'sr-only'} role="status">
         {visible.length === 0 ? 'No post fits this choice.' : visible.length === 1 ? '1 post' : `${visible.length} posts`}
         {chosen && (
           <button type="button" className="link" onClick={() => choose({ topic: '', order: 'new', words: '' })}>
@@ -124,23 +123,7 @@ export default function PostList({ posts, children }: Props) {
 
       {!chosen && children}
 
-      <ol className={s.list}>
-        {listed.map((p) => (
-          <li key={p.slug}>
-            <h2 lang={p.bangla ? 'bn' : undefined}>
-              <Link href={`/blog/${p.slug}`}>{shown(p.title)}</Link>
-            </h2>
-            <div className={s.side}>
-              {p.excerpt && <p lang={p.bangla ? 'bn' : undefined}>{p.excerpt}</p>}
-              <p className={s.meta}>
-                {p.topic && <span>{p.topic}</span>}
-                <time dateTime={p.iso}>{p.date}</time>
-                {p.readTime && <span>{p.readTime}</span>}
-              </p>
-            </div>
-          </li>
-        ))}
-      </ol>
+      <PostRows posts={listed} />
     </>
   )
 }

@@ -5,22 +5,30 @@ import type { ApiArticle, Picture } from '@/lib/types'
 
 /**
  * What a link shows on WhatsApp, Facebook, LinkedIn and X. Every page, project
- * and post has its own 1200 by 630 image in public/share, built from the same
- * boards as the site. A project or post that is added later shows its own
- * picture until it gets one.
+ * and post has its own 1200 by 630 image in public/share, on the same cloths as
+ * the site. A project or post that is added later shows its own picture until
+ * it gets one.
  */
 export type ShareImage = { url: string; width: number; height: number; alt: string }
 
-const made = (name: string, alt: string): ShareImage => ({ url: `/share/${name}.jpg`, width: 1200, height: 630, alt })
+/** Pictures are kept for a year by browsers and social networks. Raise this when an image is drawn anew. */
+const VERSION = 2
+
+const made = (name: string, alt: string): ShareImage => ({
+  url: `/share/${name}.jpg?v=${VERSION}`,
+  width: 1200,
+  height: 630,
+  alt,
+})
 const own = (p: Picture, alt: string): ShareImage => ({ url: p.src, width: p.width, height: p.height, alt })
 
 export const shareImages = {
-  home: made('home', 'Sayed Safi with a laptop at a wooden podium. Full-stack web developer, Sylhet, Bangladesh.'),
-  about: made('about', 'About me: Sayed Safi, full-stack web developer in Sylhet, Bangladesh.'),
+  home: made('home', 'Sayed Safi in a checked shirt behind a laptop. Full-stack web developer in Sylhet, Bangladesh.'),
+  about: made('about', 'About me: Sayed Safi in a dark red kurta. Full-stack web developer in Sylhet, Bangladesh.'),
   projects: made('projects', 'Projects by Sayed Safi: screens of online stores and websites.'),
   services: made('services', 'Online stores, business websites and custom software by Sayed Safi.'),
   blog: made('blog', 'The blog of Sayed Safi: software, artificial intelligence and online security.'),
-  contact: made('contact', 'Let’s talk about your project. Sayed Safi with a laptop at a wooden podium.'),
+  contact: made('contact', 'Let’s talk about your project. Sayed Safi in a checked shirt behind a laptop.'),
 }
 
 export function projectShare(p: Project, type: string): ShareImage {
