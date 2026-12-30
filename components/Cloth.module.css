@@ -60,13 +60,21 @@
   filter: var(--dim);
 }
 
+/* Woven once when the page opens */
 @media (prefers-reduced-motion: no-preference) {
   .intro .warp {
-    animation: down 800ms var(--ease-in-out) backwards;
+    animation: down 700ms var(--ease-in-out) backwards;
   }
 
   .intro .weft {
-    animation: across 800ms 220ms var(--ease-in-out) backwards;
+    animation: across 700ms 160ms var(--ease-in-out) backwards;
+  }
+}
+
+/* On phones only the cloth behind Safi does that. The cloth of a project is simply there, so the page is ready sooner. */
+@media (max-width: 759.98px) {
+  .intro:not(.shirt, .kurta) > * {
+    animation: none;
   }
 }
 

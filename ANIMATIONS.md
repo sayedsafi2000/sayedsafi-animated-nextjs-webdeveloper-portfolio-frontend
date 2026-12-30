@@ -6,7 +6,7 @@ The site has one idea: everything is a check. The first check is the shirt in th
 
 | Where | What happens | File |
 | --- | --- | --- |
-| Every page, top | The cloth in the first window is woven once when the page opens. This is plain CSS | `components/Cloth.module.css` |
+| Every page, top | The cloth in the first window is woven once when the page opens. On phones only the cloth behind Safi does that. This is plain CSS | `components/Cloth.module.css` |
 | Home, top | Four project screens pass behind the photo while the page scrolls. Each leaves its own threads in the shirt | `Loom` in `components/motion/HomeMotion.tsx` |
 | Home, selected projects | The cloth of the next project is woven over the last one, ribbon by ribbon, and its screens slide in. The words change in one go, so they are whole wherever the visitor stops | `ProjectScene` in `components/motion/HomeMotion.tsx` |
 | Any page: rows and columns | The line beside a row or a column is drawn like a thread. Mark it with `data-thread="left"`, `right`, `down` or `up` | `components/motion/Weaving.tsx` |
