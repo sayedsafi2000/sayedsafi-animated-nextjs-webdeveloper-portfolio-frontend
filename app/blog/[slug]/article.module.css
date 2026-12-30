@@ -1,8 +1,7 @@
 .head {
-  position: relative;
   display: grid;
   gap: 1.75rem;
-  padding-block: 0.75rem 0;
+  padding-block: 0.5rem clamp(2rem, 4vw, 3.5rem);
 }
 
 .words h1,
@@ -11,24 +10,27 @@
 }
 
 .words h1 {
-  margin-top: 0.6rem;
-  font-size: clamp(2.35rem, 5vw, 5.1rem);
-  letter-spacing: -0.05em;
-  line-height: 1;
+  max-width: 20em;
+  margin-top: 0.25rem;
+  font-size: clamp(1.875rem, 2.9vw, 2.625rem);
+  letter-spacing: -0.025em;
+  line-height: 1.18;
 }
 
 .words h1[lang='bn'] {
-  font-size: clamp(2rem, 3.7vw, 3.9rem);
-  line-height: 1.26;
+  font-size: clamp(1.625rem, 2.4vw, 2.125rem);
+  line-height: 1.45;
 }
 
 .words .excerpt {
-  max-width: 32em;
-  margin-top: 1.25rem;
-  font-size: clamp(1.25rem, 1.6vw, 1.55rem);
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  line-height: 1.42;
+  max-width: 34em;
+  margin-top: 1rem;
+  font-size: var(--sub);
+  line-height: 1.55;
+}
+
+.words .excerpt[lang='bn'] {
+  line-height: 1.7;
 }
 
 .words .meta {
@@ -36,28 +38,28 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0 1.35rem;
-  margin-top: 1.1rem;
+  margin-top: 0.9rem;
   color: var(--soft);
+  font-size: var(--small);
 }
 
-/* A photo fills its box; a screenshot stands on the cloth of its project. */
+/* A photo fills its box; a screenshot stands on a mat of the cloth of its project. */
 .picture {
   position: relative;
   aspect-ratio: 1200 / 630;
-  margin-inline: calc(var(--side) * -1);
   overflow: hidden;
   background: var(--pale);
 }
 
 .picture[data-cloth-of] {
-  aspect-ratio: 1200 / 800;
+  aspect-ratio: 5 / 4;
 }
 
 .onCloth {
   position: absolute;
-  inset: 12% 14% 0;
+  inset: 12% 13% 0;
   overflow: hidden;
-  box-shadow: 0 1.5rem 3.5rem rgb(10 16 36 / 0.4);
+  box-shadow: 0 1rem 2.5rem rgb(10 16 36 / 0.28);
 }
 
 /* A thread under the header is pulled through while the article is read. Where that is not possible it just lies there. */
@@ -65,8 +67,8 @@
   position: sticky;
   top: var(--header);
   z-index: 2;
-  height: 6px;
-  background: var(--mid);
+  height: 2px;
+  background: var(--line);
 }
 
 .strip::after {
@@ -104,14 +106,14 @@
 
 /* The text of the article */
 .text {
-  max-width: 41rem;
-  font-size: clamp(1.1875rem, 1.12rem + 0.22vw, 1.3125rem);
-  line-height: 1.62;
+  max-width: 40rem;
+  font-size: 1.0625rem;
+  line-height: 1.75;
   overflow-wrap: break-word;
 }
 
 .text[lang='bn'] {
-  line-height: 1.8;
+  line-height: 1.9;
 }
 
 .text > :first-child {
@@ -137,19 +139,19 @@
 }
 
 .text h2 {
-  padding-top: 1.35em;
-  padding-bottom: 0.4em;
-  font-size: clamp(1.75rem, 2.4vw, 2.4rem);
-  letter-spacing: -0.04em;
-  line-height: 1.1;
+  padding-top: 1.6em;
+  padding-bottom: 0.5em;
+  font-size: clamp(1.4375rem, 1.9vw, 1.75rem);
+  letter-spacing: -0.02em;
+  line-height: 1.25;
 }
 
 .text h3 {
-  padding-top: 0.75em;
+  padding-top: 0.9em;
   padding-bottom: 0.35em;
-  font-size: 1.35em;
-  letter-spacing: -0.03em;
-  line-height: 1.18;
+  font-size: 1.1875em;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
 }
 
 .text h4,
@@ -157,14 +159,14 @@
 .text h6 {
   padding-top: 0.5em;
   padding-bottom: 0.25em;
-  font-size: 1.1em;
-  letter-spacing: -0.01em;
-  line-height: 1.3;
+  font-size: 1.05em;
+  letter-spacing: 0;
+  line-height: 1.4;
 }
 
 .text[lang='bn'] h2,
 .text[lang='bn'] h3 {
-  line-height: 1.35;
+  line-height: 1.5;
   letter-spacing: 0;
 }
 
@@ -191,26 +193,25 @@
 
 .text li::marker {
   color: var(--blue);
-  font-weight: 700;
 }
 
 .text a {
   color: var(--blue);
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .text strong,
 .text b {
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .text blockquote {
   margin: 1.75em 0;
   padding: 1.1em 1.35em;
+  border-left: 2px solid var(--thread);
   background: var(--pale);
-  font-size: 1.15em;
-  font-weight: 500;
-  line-height: 1.4;
+  font-size: 1.05em;
+  line-height: 1.65;
 }
 
 .text code,
@@ -310,7 +311,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) 6.5rem;
   gap: 1.1rem;
-  max-width: 41rem;
+  max-width: 40rem;
   margin-top: 2.5rem;
   padding: 1.1rem 1.1rem 0;
   overflow: hidden;
@@ -327,14 +328,13 @@
 
 .project p {
   margin: 0;
-  font-size: clamp(1.45rem, 2vw, 1.9rem);
-  font-weight: 600;
-  letter-spacing: -0.03em;
-  line-height: 1.22;
+  font-size: var(--sub);
+  font-weight: 500;
+  line-height: 1.4;
 }
 
 .project p[lang='bn'] {
-  line-height: 1.38;
+  line-height: 1.55;
 }
 
 .project .actions {
@@ -342,9 +342,9 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0.35rem 1.35rem;
-  margin-top: 0.85rem;
-  font-size: 1.125rem;
-  letter-spacing: 0;
+  margin-top: 0.75rem;
+  font-size: 1rem;
+  font-weight: 400;
 }
 
 .thumb {
@@ -353,7 +353,7 @@
   display: block;
   min-height: 11rem;
   overflow: hidden;
-  box-shadow: 0 1rem 2.5rem rgb(10 16 36 / 0.4);
+  box-shadow: 0 0.75rem 1.75rem rgb(10 16 36 / 0.28);
 }
 
 .thumb img {
@@ -374,10 +374,10 @@
 
 .author {
   display: grid;
-  grid-template-columns: 5rem minmax(0, 1fr);
+  grid-template-columns: 4rem minmax(0, 1fr);
   align-items: center;
-  gap: 1.25rem;
-  max-width: 41rem;
+  gap: 1.1rem;
+  max-width: 40rem;
   margin-top: 3rem;
 }
 
@@ -389,6 +389,7 @@
 .author p > span {
   display: block;
   color: var(--soft);
+  font-size: var(--small);
 }
 
 .face {
@@ -406,9 +407,10 @@
 }
 
 .body .tags {
-  max-width: 41rem;
+  max-width: 40rem;
   margin-top: 1.25rem;
   color: var(--soft);
+  font-size: var(--small);
 }
 
 .ads {
@@ -423,64 +425,29 @@
   padding-top: var(--section);
 }
 
-/* A tall screenshot stands beside the title as soon as there is room. */
-@media (min-width: 640px) and (max-width: 999.98px) {
+/* The picture stands beside the title as soon as there is room. */
+@media (min-width: 760px) {
+  .head {
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: center;
+    padding-top: clamp(1rem, 2vw, 2rem);
+  }
+
   .head[data-picture] {
-    grid-template-columns: minmax(0, 62fr) minmax(0, 38fr);
-    padding-top: 0;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   }
 
-  .head[data-picture] .words {
-    padding-block: 0.75rem 1.75rem;
-  }
-
-  .picture,
-  .picture[data-cloth-of] {
-    aspect-ratio: auto;
-    margin-left: 0;
+  .picture {
+    aspect-ratio: 5 / 4;
   }
 }
 
 @media (min-width: 1000px) {
-  .head {
-    gap: clamp(2.25rem, 5vw, 5.5rem);
-    padding-top: 0;
-  }
-
-  .words {
-    max-width: 78rem;
-    padding-block: clamp(1.75rem, 3vw, 3rem) clamp(2.25rem, 4vw, 4rem);
-  }
-
-  /* the picture runs to the edge of the window, beside the title */
-  .head[data-picture] {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 4.6fr);
-  }
-
-  .head[data-picture] .words {
-    align-self: center;
-  }
-
-  .head[data-picture] h1 {
-    font-size: clamp(2.7rem, 4.3vw, 4.6rem);
-  }
-
-  .head[data-picture] h1[lang='bn'] {
-    font-size: clamp(2rem, 3.1vw, 3.4rem);
-  }
-
-  .picture,
-  .picture[data-cloth-of] {
-    min-height: 27rem;
-    aspect-ratio: auto;
-    margin-left: 0;
-  }
-
   .body {
     grid-template-columns: minmax(0, 27fr) minmax(0, 66fr);
-    gap: 7vw;
+    gap: clamp(3rem, 6vw, 6rem);
     align-items: start;
-    padding-top: clamp(2.5rem, 4vw, 4rem);
+    padding-top: clamp(2.5rem, 4vw, 3.5rem);
   }
 
   .body > nav {

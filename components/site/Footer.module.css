@@ -1,10 +1,22 @@
 .footer {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 2.5rem 1.5rem;
-  padding-block: 3.75rem 2rem;
+  gap: 2.25rem 1.5rem;
+  padding-block: 4.25rem 1.75rem;
   background: var(--foot);
   color: #fff;
+}
+
+/* a narrow hem of the shirt along the upper edge */
+.hem {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 16px;
+}
+
+.hem [data-cloth] {
+  --tile: 32px;
 }
 
 .footer :focus-visible {
@@ -19,21 +31,21 @@
 .footer p {
   margin: 0;
   color: var(--foot-soft);
+  font-size: var(--small);
 }
 
 .footer .name {
-  margin-bottom: 0.9rem;
+  margin-bottom: 0.5rem;
   color: #fff;
-  font-size: clamp(2.5rem, 3.6vw, 3.6rem);
-  font-weight: 600;
-  letter-spacing: -0.05em;
-  line-height: 1;
+  font-size: var(--sub);
+  font-weight: 500;
+  letter-spacing: -0.01em;
 }
 
 .footer h2 {
-  margin: 0 0 0.4rem;
-  font-size: 1.1875rem;
-  letter-spacing: -0.01em;
+  margin: 0 0 0.35rem;
+  font-size: var(--small);
+  letter-spacing: 0;
 }
 
 .footer ul {
@@ -47,7 +59,8 @@
   align-items: center;
   min-height: 44px;
   color: #dfe6f8;
-  line-height: 1.25;
+  font-size: var(--small);
+  line-height: 1.35;
   text-decoration: none;
   overflow-wrap: anywhere;
 }
@@ -55,17 +68,18 @@
 .who a {
   margin-right: 1.5rem;
   text-decoration: underline;
+  text-decoration-color: rgb(255 255 255 / 0.4);
 }
 
-.legal {
-  font-size: 1.0625rem;
+.footer .legal {
+  font-size: 0.875rem;
 }
 
 @media (min-width: 900px) {
   .footer {
-    grid-template-columns: minmax(0, 2.2fr) repeat(3, minmax(0, 1fr));
-    gap: 3rem 2.5rem;
-    padding-block: 4.75rem 2.4rem;
+    grid-template-columns: minmax(0, 2.4fr) repeat(3, minmax(0, 1fr));
+    gap: 2.75rem 2.5rem;
+    padding-block: 5rem 2rem;
   }
 
   .who {
@@ -74,6 +88,10 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
+  .footer li a {
+    min-height: 34px;
+  }
+
   .footer a:hover {
     color: #9dbcff;
   }

@@ -20,25 +20,33 @@ export const metadata: Metadata = pageMeta({
 export default function ContactPage() {
   return (
     <main id="main">
-      <div className={s.talk}>
-        <Cloth check="shirt" intro />
-        <div className={s.sheet}>
-          <h1 className="display">Let’s talk about your project</h1>
+      <div className={`wrap ${s.talk}`}>
+        <div>
+          <h1 className="title">Let’s talk about your project</h1>
           <p className={s.lead}>Have an idea? Write to me and let’s make it happen together.</p>
           <ContactForm />
         </div>
-        <div className={s.person}>
-          <Safi first sizes="(min-width: 1000px) 47vw, 96vw" />
+        <div className={s.frame}>
+          <Cloth check="shirt" intro />
+          <div className={s.person}>
+            <Safi first sizes="(min-width: 1000px) 38rem, 96vw" />
+          </div>
         </div>
       </div>
 
       <section className={`wrap ${s.direct}`} aria-labelledby="direct-title">
-        <h2 id="direct-title">{whatsappLink ? 'Or reach me directly' : 'Or send an email'}</h2>
-        <a href={`mailto:${profile.email}`} className={s.mail}>
-          {profile.email.split('@')[0]}
-          <wbr />@{profile.email.split('@')[1]}
-        </a>
+        <h2 id="direct-title" className="heading">
+          {whatsappLink ? 'Or reach me directly' : 'Or send an email'}
+        </h2>
         <dl>
+          <div>
+            <dt>Email</dt>
+            <dd>
+              <a href={`mailto:${profile.email}`} className="link tap">
+                {profile.email}
+              </a>
+            </dd>
+          </div>
           {whatsappLink && (
             <div>
               <dt>WhatsApp</dt>

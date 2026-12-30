@@ -8,12 +8,12 @@ import type { Project } from '@/lib/content'
 import { profile, whatsappLink } from '@/lib/profile'
 import s from './Hero.module.css'
 
-/** The projects that are woven into the cloth behind Safi, and the row each of them gets. */
+/** The projects that are woven into the cloth behind Safi. Each takes one of the white rows of the shirt. */
 const shuttles = [
-  { slug: 'musafir-store', row: 0 },
-  { slug: 'pristine-press', row: 2 },
-  { slug: 'meiselman-registry', row: 4 },
-  { slug: 'cbecbd', row: 3 },
+  { slug: 'musafir-store', row: 1 },
+  { slug: 'pristine-press', row: 5 },
+  { slug: 'meiselman-registry', row: 3 },
+  { slug: 'cbecbd', row: 7 },
 ]
 
 export default function Hero({ projects }: { projects: Project[] }) {
@@ -25,34 +25,11 @@ export default function Hero({ projects }: { projects: Project[] }) {
   return (
     <section className={s.hero} id="hero" aria-labelledby="hero-name">
       <div className={s.stage}>
-        <div className={s.loom} data-loom>
-          <Cloth check="shirt" intro />
-          {/* Decoration: every one of these projects is linked further down the page. */}
-          <div className={s.passes} aria-hidden="true">
-            {passes.map(({ project: p, row }) => (
-              <div
-                key={p.slug}
-                className={`${s.band} ${p.check.plain ? s.plain : ''}`}
-                style={{ ...clothStyle(p.check), ...row }}
-                data-band
-              />
-            ))}
-            {passes.map(({ project: p, row }) => (
-              <div key={p.slug} className={s.screen} style={row} data-screen>
-                <Shot picture={p.shot} alt="" sizes="(min-width: 760px) 32vw, 64vw" />
-                <span>{p.name}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-
         <div className={s.words}>
           <h1 id="hero-name">
-            <span className={`display ${s.name}`} translate="no">
-              {profile.name.split(' ').map((word) => (
-                <span key={word}>{word} </span>
-              ))}
-            </span>
+            <span className={s.name} translate="no">
+              {profile.name}
+            </span>{' '}
             <span className={s.role}>
               {profile.role}{' '}
               <span>
@@ -82,8 +59,30 @@ export default function Hero({ projects }: { projects: Project[] }) {
           </div>
         </div>
 
-        <div className={s.person}>
-          <Safi sizes="(min-width: 760px) 52vw, 101vw" first />
+        <div className={s.frame}>
+          <div className={s.loom} data-loom>
+            <Cloth check="shirt" intro />
+            {/* Decoration: every one of these projects is linked further down the page. */}
+            <div className={s.passes} aria-hidden="true">
+              {passes.map(({ project: p, row }) => (
+                <div
+                  key={p.slug}
+                  className={`${s.band} ${p.check.plain ? s.plain : ''}`}
+                  style={{ ...clothStyle(p.check), ...row }}
+                  data-band
+                />
+              ))}
+              {passes.map(({ project: p, row }) => (
+                <div key={p.slug} className={s.screen} style={row} data-screen>
+                  <Shot picture={p.shot} alt="" sizes="(min-width: 760px) 26vw, 56vw" />
+                  <span>{p.name}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className={s.person}>
+            <Safi sizes="(min-width: 760px) 44vw, 96vw" first />
+          </div>
         </div>
       </div>
     </section>

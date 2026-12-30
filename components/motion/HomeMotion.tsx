@@ -47,7 +47,7 @@ function Loom() {
   return null
 }
 
-/** Selected projects: the check of the next project is woven over the last one, ribbon by ribbon. */
+/** Selected projects: the check of the next project is woven over the last one, then its screens and its words come in. */
 function ProjectScene() {
   useGSAP((_, contextSafe) => {
     const scene = document.querySelector<HTMLElement>('[data-scene]')
@@ -61,7 +61,7 @@ function ProjectScene() {
       gsap
         .timeline({
           defaults: { ease: 'none', duration: 0.7 },
-          scrollTrigger: { trigger: project, start: 'top bottom', end, scrub: 0.3 },
+          scrollTrigger: { trigger: part(project, 'mat'), start: 'top bottom', end, scrub: 0.3 },
         })
         .from(part(project, 'warp'), { yPercent: -100 })
         .from(part(project, 'weft'), { xPercent: i % 2 ? -100 : 100 }, 0.3)
@@ -84,13 +84,11 @@ function ProjectScene() {
       projects.slice(1).forEach((project, k) => {
         const at = begin(k + 1)
         const ribbons = (name: string) => project.querySelectorAll(`[data-${name}] i`)
-        const outside = (el: HTMLElement) => () => {
-          const box = el.parentElement!
-          const left = el.offsetLeft + el.offsetWidth / 2 < box.clientWidth / 2
-          return left ? -(el.offsetLeft + el.offsetWidth + 100) : box.clientWidth - el.offsetLeft + 100
-        }
-        const card = part(project, 'card')
+        const mat = part(project, 'mat')
         const screens = part(project, 'screens')
+        // like a shuttle: one project comes from the right, the next from the left
+        const outside = () =>
+          k % 2 ? -(screens.offsetLeft + screens.offsetWidth + 80) : mat.clientWidth - screens.offsetLeft + 80
 
         ribbons('warp').forEach((ribbon, n) => {
           tl.fromTo(ribbon, { yPercent: n % 2 ? 101 : -101 }, { yPercent: 0, duration: 0.34 }, at + n * 0.022)
@@ -100,10 +98,15 @@ function ProjectScene() {
         })
         // the plain colour behind the threads closes the last gaps between them
         tl.fromTo(part(project, 'base'), { opacity: 0 }, { opacity: 1, duration: 0.3 }, at + 0.6)
-        tl.fromTo(screens, { x: outside(screens) }, { x: 0, duration: 0.42, ease: 'power2.out' }, at + 0.5)
-        tl.fromTo(card, { x: outside(card) }, { x: 0, duration: 0.42, ease: 'power2.out' }, at + 0.58)
+        tl.fromTo(screens, { x: outside }, { x: 0, duration: 0.5, ease: 'power2.out' }, at + 0.5)
       })
       tl.to({}, { duration: hold * 0.7 })
+
+      // The words do not hang on the scrollbar: a visitor who stops half way would see two projects mixed.
+      // Their sheet comes down in one go when the screens of the next project arrive, and goes up again on the way back.
+      const turn = () =>
+        projects.forEach((project, i) => project.toggleAttribute('data-here', i > 0 && tl.time() >= begin(i) + weaving / 2))
+      tl.eventCallback('onUpdate', turn)
       scene.dataset.woven = ''
 
       weaveIn(projects[0], 0, () => `top ${headerHeight()}px`)
@@ -119,11 +122,16 @@ function ProjectScene() {
         const time = i === 0 ? 0 : begin(i) + weaving + hold / 3
         st.scroll(st.start + (time / tl.duration()) * (st.end - st.start))
         ScrollTrigger.update()
+        scene.dataset.now = '' // no waiting for the keyboard
         st.getTween()?.progress(1)
+        turn()
+        scene.getBoundingClientRect()
+        delete scene.dataset.now
       })
       scene.addEventListener('focusin', show)
       return () => {
         delete scene.dataset.woven
+        projects.forEach((project) => project.removeAttribute('data-here'))
         scene.removeEventListener('focusin', show)
       }
     })

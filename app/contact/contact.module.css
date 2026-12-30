@@ -1,37 +1,29 @@
-/* A sheet of paper on the cloth of the shirt, and Safi beside it. */
 .talk {
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+  padding-block: clamp(1.25rem, 3vw, 2.5rem) 0;
+}
+
+.lead {
+  max-width: 26em;
+  margin: 0.9rem 0 2rem;
+  color: var(--soft);
+  font-size: var(--sub);
+}
+
+.frame {
   position: relative;
-  padding: 1.25rem 0.9rem 80vw;
+  aspect-ratio: 1 / 1.02;
   overflow: hidden;
   overflow: clip;
-}
-
-.sheet {
-  position: relative;
-  padding: 1.75rem 1.25rem 1.25rem;
-  background: var(--paper);
-}
-
-.sheet h1 {
-  font-size: clamp(2.9rem, 12.6vw, 4.6rem);
-}
-
-.sheet p {
-  margin: 0;
-}
-
-.sheet .lead {
-  margin-block: 1rem 1.75rem;
-  color: var(--soft);
-  font-size: clamp(1.1875rem, 1.6vw, 1.5rem);
-  line-height: 1.42;
 }
 
 .person {
   position: absolute;
   bottom: 0;
-  left: 0;
-  width: 96vw;
+  left: -2.5%;
+  width: 105%;
   pointer-events: none;
 }
 
@@ -39,43 +31,33 @@
   display: block;
   width: 100%;
   height: auto;
-  filter: drop-shadow(0 16px 30px rgb(21 32 63 / 0.28));
+  filter: drop-shadow(0 12px 28px rgb(21 32 63 / 0.2));
 }
 
 .direct {
+  display: grid;
+  gap: 1rem;
   padding-block: var(--section);
 }
 
-.direct h2 {
+.direct dl,
+.direct dd {
   margin: 0;
-  font-size: clamp(1.4rem, 1.9vw, 1.85rem);
 }
 
-.mail {
-  display: inline-block;
-  margin-top: 0.75rem;
-  padding-block: 0.1em 0.18em;
-  font-size: clamp(2rem, 6.3vw, 6.1rem);
-  font-weight: 600;
-  letter-spacing: -0.055em;
-  line-height: 1.02;
-  text-decoration-thickness: 0.05em;
-  text-underline-offset: 0.13em;
-}
-
-.direct dl {
+.direct dl > div {
   display: grid;
-  gap: 1.6rem 3rem;
-  margin: 2.75rem 0 0;
+  gap: 0.1rem 2rem;
+  padding-block: 0.9rem 1rem;
+  border-top: 1px solid var(--line);
 }
 
 .direct dt {
-  font-weight: 600;
+  color: var(--soft);
 }
 
 .direct dd {
-  margin: 0;
-  color: var(--soft);
+  overflow-wrap: anywhere;
 }
 
 .social {
@@ -84,35 +66,43 @@
   gap: 0 1.5rem;
 }
 
-.direct .social a {
-  color: var(--ink);
+@media (max-width: 759.98px) {
+  .frame [data-cloth] {
+    --tile: 88px;
+  }
 }
 
-@media (min-width: 760px) {
-  .direct dl {
-    grid-template-columns: repeat(auto-fit, minmax(13rem, auto));
-    justify-content: start;
+@media (min-width: 640px) {
+  .direct dl > div {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 8fr);
+    align-items: center;
+    min-height: 4rem;
+    padding-block: 0.5rem;
   }
 }
 
 @media (min-width: 1000px) {
   .talk {
-    min-height: calc(100svh - var(--header));
-    padding: clamp(1.75rem, 3.4vw, 3.25rem) var(--side);
+    grid-template-columns: minmax(0, 1fr) min(48%, calc((100svh - var(--header) - 4rem) * 0.8), 40rem);
+    gap: clamp(3rem, 8vw, 7.5rem);
   }
 
-  .sheet {
-    width: 47%;
-    padding: clamp(1.9rem, 3vw, 3.25rem) clamp(1.9rem, 3.2vw, 3.5rem) clamp(1.25rem, 2vw, 2rem);
+  .frame {
+    aspect-ratio: 4 / 5;
   }
 
-  .sheet h1 {
-    font-size: clamp(3.2rem, 5vw, 5.4rem);
+  .direct {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+    gap: clamp(2rem, 4vw, 4rem);
   }
 
-  .person {
-    left: auto;
-    right: max(1vw, calc(var(--side) - 5vw));
-    width: min(47vw, 100svh, 56rem);
+  .direct dl > div {
+    grid-template-columns: minmax(0, 2.4fr) minmax(0, 8.6fr);
+  }
+
+  .direct dl > div:first-child {
+    min-height: 0;
+    padding-block: 0 0.5rem;
+    border-top: 0;
   }
 }

@@ -4,16 +4,19 @@
   padding-block: var(--section);
 }
 
+.words {
+  container-type: inline-size;
+}
+
 .about p {
   margin: 0;
 }
 
 .about .lead {
-  margin-top: 1.6rem;
-  font-size: clamp(1.5rem, 2.35vw, 2.3rem);
-  font-weight: 500;
-  letter-spacing: -0.025em;
-  line-height: 1.28;
+  margin-top: 1.5rem;
+  font-size: var(--item);
+  letter-spacing: -0.015em;
+  line-height: 1.42;
 }
 
 .whole {
@@ -21,27 +24,28 @@
 }
 
 .about .more {
-  max-width: 36em;
-  margin-block: 1.4rem 2.6rem;
+  max-width: 38em;
+  margin-block: 1.25rem 2.75rem;
   color: var(--soft);
+  line-height: 1.7;
 }
 
 .link {
-  margin-top: 2rem;
+  margin-top: 1.75rem;
 }
 
 /* The photo lies on the cloth of the kurta he wears in it. */
 .photo {
   position: relative;
-  padding: clamp(1.5rem, 3vw, 3rem) clamp(1.5rem, 3vw, 3rem) 0 0;
+  padding: clamp(1.25rem, 2.2vw, 2rem) clamp(1.25rem, 2.2vw, 2rem) 0 0;
 }
 
 .kurta {
   position: absolute;
   top: 0;
   right: 0;
-  width: 62%;
-  height: 62%;
+  width: 58%;
+  height: 58%;
 }
 
 .photo img {
@@ -52,14 +56,10 @@
   object-fit: cover;
 }
 
-@media (min-width: 1000px) {
+@media (min-width: 760px) {
   .about {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    gap: clamp(2.25rem, 6.6vw, 7.5rem);
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4.2fr);
+    gap: clamp(2.5rem, 8vw, 7.5rem);
     align-items: center;
-  }
-
-  .about .lead {
-    margin-top: 2.25rem;
   }
 }

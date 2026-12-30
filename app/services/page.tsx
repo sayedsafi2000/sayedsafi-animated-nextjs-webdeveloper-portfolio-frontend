@@ -29,7 +29,7 @@ export default async function ServicesPage() {
     <>
       <main id="main">
         <div className={`wrap ${s.intro}`}>
-          <h1 className="display">Services</h1>
+          <h1 className="title">Services</h1>
           <p>
             I build online stores, business websites and custom software. I also help with search engines, design,
             content and marketing.

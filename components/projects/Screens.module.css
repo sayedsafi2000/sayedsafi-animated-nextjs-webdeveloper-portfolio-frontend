@@ -6,45 +6,35 @@
   display: block;
   width: 100%;
   height: auto;
-  box-shadow: 0 1.75rem 3.75rem rgb(10 16 36 / 0.36);
+  box-shadow: 0 1.25rem 2.75rem rgb(10 16 36 / 0.26);
 }
 
-.upright img {
-  max-width: 422px;
+.upright {
+  width: min(55%, 422px);
   margin-inline: auto;
 }
 
 .phone {
   position: absolute;
-  right: -3%;
-  bottom: -8%;
-  width: 27%;
+  right: -4%;
+  bottom: -9%;
+  width: 25%;
   aspect-ratio: 100 / 205;
   overflow: hidden;
-  border: 4px solid #0c1226;
-  border-radius: 15px;
+  border: 3px solid #0c1226;
+  border-radius: 12px;
   background: #0c1226;
-  box-shadow: 0 1.5rem 3rem rgb(10 16 36 / 0.42);
+  box-shadow: 0 1rem 2.25rem rgb(10 16 36 / 0.32);
 }
 
 .phone img {
   box-shadow: none;
 }
 
-.left .phone {
-  right: auto;
-  left: -3%;
-}
-
 @media (min-width: 760px) {
   .phone {
-    right: -3.5%;
-    width: 22%;
-    border-width: 6px;
-    border-radius: 24px;
-  }
-
-  .left .phone {
-    left: -3.5%;
+    width: 21%;
+    border-width: 4px;
+    border-radius: 18px;
   }
 }

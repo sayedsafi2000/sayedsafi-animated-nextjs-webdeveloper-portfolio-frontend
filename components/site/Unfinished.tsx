@@ -7,7 +7,7 @@ export default function Unfinished({ title, children }: { title: string; childre
   return (
     <main id="main" className={s.page}>
       <div className={s.words}>
-        <h1 className="display">{title}</h1>
+        <h1 className="title">{title}</h1>
         {children}
       </div>
       <div className={s.loom}>

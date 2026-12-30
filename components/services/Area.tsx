@@ -16,22 +16,17 @@ const views: Record<string, 'phones' | 'wide' | 'tall'> = {
 }
 
 const sizes = {
-  phones: '(min-width: 1000px) 16vw, 28vw',
-  wide: '(min-width: 760px) 30vw, 92vw',
-  tall: '422px',
+  phones: '(min-width: 1000px) 11rem, 24vw',
+  wide: '(min-width: 760px) 21rem, 80vw',
+  tall: '20rem',
 }
 
 type Props = { service: ServiceArea; points: string[]; examples: Project[] }
 
-/** One service on the cloth of its first example. */
+/** One service: its words on paper, and its examples on a mat of the cloth of the first one. */
 export default function Area({ service, points, examples }: Props) {
   const view = views[service.id] ?? 'wide'
   const check = examples[0]?.check
-  const cloth = check && (
-    <div className={s.cloth} data-weave>
-      <Cloth check={check} />
-    </div>
-  )
   return (
     <section
       id={service.id}
@@ -39,7 +34,6 @@ export default function Area({ service, points, examples }: Props) {
       style={check && ({ '--patch': patch(check) } as CSSProperties)}
       aria-labelledby={`${service.id}-title`}
     >
-      {view === 'phones' && cloth}
       <div className={s.words}>
         <h2 id={`${service.id}-title`} className="heading">
           {service.name}
@@ -55,12 +49,16 @@ export default function Area({ service, points, examples }: Props) {
       </div>
 
       <div className={s.board}>
-        {view !== 'phones' && cloth}
+        {check && (
+          <div className={s.cloth} data-weave>
+            <Cloth check={check} />
+          </div>
+        )}
         <ul className={s.examples} aria-label={`Examples of ${service.name.toLowerCase()}`}>
           {examples.map((p, i) => {
             const picture = view === 'phones' ? (p.phone ?? p.shot) : p.shot
             return (
-              <li key={p.slug} data-slide={view === 'tall' ? -8 : 6 + i * 5}>
+              <li key={p.slug} data-slide={view === 'tall' ? -3 : 3 + i * 3}>
                 <Link href={projectHref(p)}>
                   <span className={s.screen} style={{ aspectRatio: picture.width / picture.height }}>
                     <Shot picture={picture} alt="" fill sizes={sizes[view]} />

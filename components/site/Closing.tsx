@@ -14,7 +14,7 @@ export default function Closing({
   return (
     <section className={s.closing} aria-labelledby="closing-title">
       <div className={s.words}>
-        <h2 id="closing-title" className="heading">
+        <h2 id="closing-title" className="title">
           {title}
         </h2>
         <p>{text}</p>
@@ -32,11 +32,11 @@ export default function Closing({
           </a>
         </p>
       </div>
-      <div className={s.cloth} data-weave>
+      <div className={s.frame} data-weave>
         <Cloth check="shirt" />
-      </div>
-      <div className={s.person}>
-        <Safi sizes="(min-width: 760px) 40vw, 101vw" alt="" />
+        <div className={s.person}>
+          <Safi sizes="(min-width: 760px) 29rem, 96vw" alt="" />
+        </div>
       </div>
     </section>
   )

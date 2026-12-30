@@ -17,14 +17,13 @@
 */
 :root {
   --paper: #ffffff;
-  --pale: #e8eefb;
-  --mid: #c9d8f7;
-  --thread: #86a9f0;
+  --pale: #f4f7fd;
+  --thread: #9cb8f2;
   --ink: #15203f;
-  --soft: #4b5675;
+  --soft: #55607e;
   --blue: #2752c4;
   --edge: #7585b3;
-  --line: rgb(21 32 63 / 0.18);
+  --line: #d5ddef;
   --fill: #15203f;
   --on-fill: #ffffff;
   --dim: none; /* turns the light down on the cloth of the projects in the dark theme */
@@ -34,10 +33,18 @@
   --foot: #15203f;
   --foot-soft: #c4cee9;
 
-  --gut: clamp(1.25rem, 3.8vw, 4rem);
-  --side: max(var(--gut), calc((100vw - 96rem) / 2));
+  /* All sizes of type: six for headings and small print, and the text itself. */
+  --name: clamp(3rem, 5.4vw, 5.25rem);
+  --title: clamp(2.125rem, 3.5vw, 3.25rem);
+  --heading: clamp(1.625rem, 2.35vw, 2.125rem);
+  --item: clamp(1.3125rem, 1.8vw, 1.625rem);
+  --sub: clamp(1.125rem, 1.4vw, 1.25rem);
+  --small: 0.9375rem;
+
+  --gut: clamp(1.25rem, 5vw, 4.5rem);
+  --side: max(var(--gut), calc((100vw - 78rem) / 2));
   --header: 64px;
-  --section: clamp(4.5rem, 9.2vw, 8.5rem);
+  --section: clamp(4.5rem, 9.4vw, 8.75rem);
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
@@ -45,14 +52,13 @@
 
 .dark {
   --paper: #0f1833;
-  --pale: #18244a;
-  --mid: #24346a;
-  --thread: #3a5fbe;
+  --pale: #141f40;
+  --thread: #4a6cc4;
   --ink: #eef2fd;
-  --soft: #b6c1e0;
+  --soft: #aeb9d8;
   --blue: #9dbcff;
   --edge: #7b8cc0;
-  --line: rgb(238 242 253 / 0.2);
+  --line: #2a3860;
   --fill: #eef2fd;
   --on-fill: #0f1833;
   --dim: brightness(0.7);
@@ -65,7 +71,7 @@
 
 @media (min-width: 900px) {
   :root {
-    --header: 80px;
+    --header: 72px;
   }
 }
 
@@ -94,15 +100,15 @@
     background: var(--paper);
     color: var(--ink);
     font-family: 'Google Sans Bangla', var(--font-sans), 'Google Sans stand-in', system-ui, sans-serif;
-    font-size: 1.125rem;
-    line-height: 1.5;
+    font-size: 1rem;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     overflow-x: clip;
   }
 
   @media (min-width: 760px) {
     body {
-      font-size: 1.1875rem;
+      font-size: 1.0625rem;
     }
   }
 
@@ -110,9 +116,10 @@
   h2,
   h3,
   h4 {
-    font-weight: 600;
-    letter-spacing: -0.035em;
-    line-height: 1.1;
+    font-size: inherit;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
     text-wrap: balance;
   }
 
@@ -127,8 +134,8 @@
 
   a {
     color: inherit;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 0.3em;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.35em;
   }
 
   img {
@@ -155,20 +162,20 @@
   }
 }
 
+/* The title of a page */
+.title {
+  margin: 0;
+  font-size: var(--title);
+  letter-spacing: -0.028em;
+  line-height: 1.1;
+}
+
 /* Heading of a section */
 .heading {
   margin: 0;
-  font-size: clamp(2.6rem, 5.4vw, 5.4rem);
-  letter-spacing: -0.04em;
-  line-height: 1.02;
-}
-
-/* The largest words on a page */
-.display {
-  margin: 0;
-  font-weight: 600;
-  letter-spacing: -0.055em;
-  line-height: 0.96;
+  font-size: var(--heading);
+  letter-spacing: -0.02em;
+  line-height: 1.18;
 }
 
 .wrap {
@@ -191,20 +198,20 @@
   transform: none;
 }
 
-/* Buttons: dark for the main action, pale for the one beside it. */
+/* Buttons: dark for the main action, only an outline for the one beside it. */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 56px;
-  padding: 0.5rem 1.8rem;
-  border: 0;
+  min-height: 48px;
+  padding: 0.4rem 1.5rem;
+  border: 1px solid var(--fill);
   border-radius: 999px;
   background: var(--fill);
   color: var(--on-fill);
-  font-size: 1.1875rem;
-  font-weight: 600;
-  line-height: 1.15;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.2;
   text-align: center;
   text-decoration: none;
   cursor: pointer;
@@ -212,6 +219,7 @@
   transition:
     transform 160ms var(--ease-out),
     background-color 160ms ease,
+    border-color 160ms ease,
     color 160ms ease;
 }
 
@@ -220,15 +228,17 @@
 }
 
 .btn-pale {
-  background: var(--pale);
+  border-color: var(--edge);
+  background: transparent;
   color: var(--ink);
 }
 
 /* Links that sit in running text or lists */
 .link {
-  font-weight: 600;
+  font-weight: 500;
   text-decoration: underline;
-  text-decoration-thickness: 2px;
+  text-decoration-color: var(--thread);
+  text-decoration-thickness: 1px;
 }
 
 .tap {
@@ -239,12 +249,14 @@
 
 @media (hover: hover) and (pointer: fine) {
   .btn:hover {
+    border-color: #2752c4;
     background: #2752c4;
     color: #fff;
   }
 
   .link:hover {
     color: var(--blue);
+    text-decoration-color: currentColor;
   }
 }
 
@@ -274,7 +286,7 @@
   }
 
   .btn {
-    transition-property: background-color, color;
+    transition-property: background-color, border-color, color;
   }
 
   .btn:active {

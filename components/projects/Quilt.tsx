@@ -50,7 +50,7 @@ function cut(count: number) {
   return widths
 }
 
-/** Every project on its own check, sewn together without gaps. Picking a kind moves the matching pieces together. */
+/** Every project on a mat of its own check. Picking a kind moves the matching pieces together. */
 export default function Quilt({ items }: { items: QuiltItem[] }) {
   const [show, setShow] = useState<Show>('all')
   const [built, setBuilt] = useState<Built>('any')
@@ -156,7 +156,7 @@ export default function Quilt({ items }: { items: QuiltItem[] }) {
         </p>
       )}
 
-      <ul className={s.quilt} ref={quilt}>
+      <ul className={`wrap ${s.quilt}`} ref={quilt}>
         {visible.map((item, i) => (
           <li
             key={item.slug}
@@ -165,14 +165,16 @@ export default function Quilt({ items }: { items: QuiltItem[] }) {
             style={{ '--width': widths[i] } as CSSProperties}
           >
             <div className={s.piece}>
-              <Cloth check={item.check} />
-              <div className={s.screens}>
-                <Screens
-                  project={item}
-                  sizes={`(min-width: 1000px) ${Math.round(widths[i] * 6.6)}vw, (min-width: 640px) 42vw, 86vw`}
-                  quiet
-                  eager={i < 2}
-                />
+              <div className={s.mat}>
+                <Cloth check={item.check} />
+                <div className={s.screens}>
+                  <Screens
+                    project={item}
+                    sizes={`(min-width: 1000px) ${Math.round(widths[i] * 5.2)}rem, (min-width: 640px) 36vw, 72vw`}
+                    quiet
+                    eager={i < 2}
+                  />
+                </div>
               </div>
               <div className={s.label}>
                 <h2>

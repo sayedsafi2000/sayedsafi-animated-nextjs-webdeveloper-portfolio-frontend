@@ -1,24 +1,21 @@
 import { education, experience, years, type Stint } from '@/lib/profile'
 import s from './Rows.module.css'
 
-/** Work and study as wide rows, like the threads that run across a cloth. */
+/** Work and study. The line above each row is a thread that is pulled across while the page scrolls. */
 export default function Rows() {
   const list = (id: string, title: string, items: Stint[]) => (
-    <section id={id} aria-labelledby={`${id}-title`}>
-      <div className={s.head}>
-        <i data-thread="left" />
-        <h2 id={`${id}-title`} className="wrap">
-          {title}
-        </h2>
-      </div>
+    <section id={id} className={s.part} aria-labelledby={`${id}-title`}>
+      <h2 id={`${id}-title`} className="heading">
+        {title}
+      </h2>
       <ol className={s.rows}>
         {items.map((it, i) => (
-          <li key={it.place} className="wrap">
-            {i % 2 === 0 && <i data-thread={i % 4 ? 'left' : 'right'} />}
+          <li key={it.place}>
+            <i data-thread={i % 2 ? 'right' : 'left'} />
             <p className={s.when}>{years(it)}</p>
             <div>
               <h3>{it.title}</h3>
-              <p>{it.place}</p>
+              <p className={s.place}>{it.place}</p>
             </div>
             <p className={s.text}>{it.text}</p>
           </li>
@@ -28,7 +25,7 @@ export default function Rows() {
   )
 
   return (
-    <div className={s.all}>
+    <div className={`wrap ${s.all}`}>
       {list('experience', 'Experience', experience)}
       {list('education', 'Education', education)}
     </div>

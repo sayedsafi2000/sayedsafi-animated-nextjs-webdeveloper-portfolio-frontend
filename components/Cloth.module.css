@@ -83,26 +83,15 @@
 }
 
 /* Ribbon by ribbon */
-.warp i:nth-child(2) { left: calc(var(--tile) * 1); }
+.warp i:nth-child(2) { left: var(--tile); }
 .warp i:nth-child(3) { left: calc(var(--tile) * 2); }
 .warp i:nth-child(4) { left: calc(var(--tile) * 3); }
 .warp i:nth-child(5) { left: calc(var(--tile) * 4); }
 .warp i:nth-child(6) { left: calc(var(--tile) * 5); }
 .warp i:nth-child(7) { left: calc(var(--tile) * 6); }
 .warp i:nth-child(8) { left: calc(var(--tile) * 7); }
-.warp i:nth-child(9) { left: calc(var(--tile) * 8); }
-.warp i:nth-child(10) { left: calc(var(--tile) * 9); }
-.warp i:nth-child(11) { left: calc(var(--tile) * 10); }
-.warp i:nth-child(12) { left: calc(var(--tile) * 11); }
-.warp i:nth-child(13) { left: calc(var(--tile) * 12); }
-.warp i:nth-child(14) { left: calc(var(--tile) * 13); }
-.warp i:nth-child(15) { left: calc(var(--tile) * 14); }
-.warp i:nth-child(16) { left: calc(var(--tile) * 15); }
-.weft i:nth-child(2) { top: calc(var(--tile) * 1); }
+.weft i:nth-child(2) { top: var(--tile); }
 .weft i:nth-child(3) { top: calc(var(--tile) * 2); }
 .weft i:nth-child(4) { top: calc(var(--tile) * 3); }
 .weft i:nth-child(5) { top: calc(var(--tile) * 4); }
 .weft i:nth-child(6) { top: calc(var(--tile) * 5); }
-.weft i:nth-child(7) { top: calc(var(--tile) * 6); }
-.weft i:nth-child(8) { top: calc(var(--tile) * 7); }
-.weft i:nth-child(9) { top: calc(var(--tile) * 8); }

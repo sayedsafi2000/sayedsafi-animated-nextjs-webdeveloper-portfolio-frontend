@@ -8,12 +8,12 @@ The site has one idea: everything is a check. The first check is the shirt in th
 | --- | --- | --- |
 | Every page, top | The cloth in the first window is woven once when the page opens. This is plain CSS | `components/Cloth.module.css` |
 | Home, top | Four project screens pass behind the photo while the page scrolls. Each leaves its own threads in the shirt | `Loom` in `components/motion/HomeMotion.tsx` |
-| Home, selected projects | The cloth of the next project is woven over the last one, ribbon by ribbon | `ProjectScene` in `components/motion/HomeMotion.tsx` |
-| Any page: rows and columns | A coloured row is drawn like a thread. Mark it with `data-thread="left"`, `right`, `down` or `up` | `components/motion/Weaving.tsx` |
+| Home, selected projects | The cloth of the next project is woven over the last one, ribbon by ribbon, and its screens slide in. The words change in one go, so they are whole wherever the visitor stops | `ProjectScene` in `components/motion/HomeMotion.tsx` |
+| Any page: rows and columns | The line beside a row or a column is drawn like a thread. Mark it with `data-thread="left"`, `right`, `down` or `up` | `components/motion/Weaving.tsx` |
 | Any page: cloth further down | It is woven while it comes into view. Mark the element around it with `data-weave` | `components/motion/Weaving.tsx` |
 | Any page: screens | They slide to their place. Mark them with `data-slide="8"`: the distance in hundredths of the window width, with a minus sign from the left | `components/motion/Weaving.tsx` |
 | Project page | The phone screen scrolls a little inside its frame | `components/motion/ProjectMotion.tsx` |
-| Projects, filter | The patches move to their new places | `components/projects/Quilt.tsx` |
+| Projects, filter | The projects move to their new places | `components/projects/Quilt.tsx` |
 
 Buttons, the menu and other small reactions are plain CSS and stay under 300 ms. The change between light and dark unrolls like a cloth.
 

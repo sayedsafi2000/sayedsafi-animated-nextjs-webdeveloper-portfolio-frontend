@@ -12,7 +12,7 @@ import type { ApiArticle, Picture } from '@/lib/types'
 export type ShareImage = { url: string; width: number; height: number; alt: string }
 
 /** Pictures are kept for a year by browsers and social networks. Raise this when an image is drawn anew. */
-const VERSION = 2
+const VERSION = 3
 
 const made = (name: string, alt: string): ShareImage => ({
   url: `/share/${name}.jpg?v=${VERSION}`,

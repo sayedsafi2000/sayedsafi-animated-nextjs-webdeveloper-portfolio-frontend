@@ -6,7 +6,7 @@ import type { Project } from '@/lib/content'
 import { projectHref } from '@/lib/links'
 import s from './Selected.module.css'
 
-/** Each project lies on its own check. On computers the next check is woven over the last one while the page scrolls. */
+/** Each project lies on its own check. On computers all share one frame, and the next check is woven over the last one while the page scrolls. */
 export default function Selected({ projects, total }: { projects: Project[]; total: number }) {
   return (
     <section id="projects" aria-labelledby="projects-title">
@@ -20,9 +20,8 @@ export default function Selected({ projects, total }: { projects: Project[]; tot
             const { what, did, has, stack } = p.study
             return (
               <article key={p.slug} className={s.project} data-project>
-                <Cloth check={p.check} ribbons />
                 <div className={`wrap ${s.inner}`}>
-                  <div className={s.card} data-card>
+                  <div className={s.words} data-words>
                     <h3 translate="no">{p.name}</h3>
                     <p className={s.what}>{what}</p>
                     <ul>
@@ -42,8 +41,11 @@ export default function Selected({ projects, total }: { projects: Project[]; tot
                       )}
                     </p>
                   </div>
-                  <div className={s.screens} data-screens>
-                    <Screens project={p} sizes="(min-width: 1000px) 58vw, 92vw" />
+                  <div className={s.mat} data-mat>
+                    <Cloth check={p.check} ribbons />
+                    <div className={s.screens} data-screens>
+                      <Screens project={p} sizes="(min-width: 1000px) 40rem, 80vw" />
+                    </div>
                   </div>
                 </div>
               </article>

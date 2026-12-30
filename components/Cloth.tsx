@@ -10,10 +10,10 @@ type Props = {
   intro?: boolean
 }
 
-const WARP = 16 // ribbons of one repeat each: enough for a window of 3840 pixels
-const WEFT = 9
+const WARP = 8 // ribbons of one repeat each: enough for a frame of 1200 by 900 pixels
+const WEFT = 6
 
-/** Fills the nearest positioned parent with a woven check. It is decoration: nothing is ever written on it. */
+/** Fills the nearest positioned parent with a woven check. It lies behind pictures; nothing is ever written on it. */
 export default function Cloth({ check, ribbons, intro }: Props) {
   const own = typeof check === 'string'
   const cut = (n: number) => (ribbons ? Array.from({ length: n }, (_, i) => <i key={i} />) : null)

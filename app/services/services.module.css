@@ -1,26 +1,21 @@
 .intro {
   display: grid;
-  gap: 1.25rem 3.75rem;
-  padding-block: clamp(1.75rem, 4.4vw, 4rem) clamp(2rem, 4vw, 3.5rem);
-}
-
-.intro h1 {
-  margin-left: -0.05em;
-  font-size: clamp(4.4rem, 11.4vw, 11rem);
+  gap: 1rem 4rem;
+  padding-block: clamp(1.5rem, 4vw, 3.5rem) clamp(2.5rem, 5vw, 4.5rem);
 }
 
 .intro p {
-  max-width: 34em;
+  max-width: 38em;
   margin: 0;
   color: var(--soft);
 }
 
-/* Four smaller services on the pale side of the cloth */
+/* Four smaller services */
 .more {
   display: grid;
-  gap: 2.25rem;
+  gap: 2rem;
   margin-top: var(--section);
-  padding-block: clamp(3.5rem, 7vw, 6.5rem);
+  padding-block: clamp(3.5rem, 6.5vw, 6rem);
   background: var(--pale);
 }
 
@@ -32,18 +27,18 @@
 
 .more dl {
   display: grid;
-  gap: 2.25rem clamp(1.5rem, 3.4vw, 3.5rem);
+  gap: 2rem clamp(1.5rem, 3.2vw, 3rem);
 }
 
 .more dt {
-  font-size: clamp(1.5rem, 2vw, 2rem);
-  font-weight: 600;
-  letter-spacing: -0.035em;
-  line-height: 1.1;
+  font-size: var(--sub);
+  font-weight: 500;
+  line-height: 1.35;
 }
 
 .more dd p {
-  margin-top: 0.6rem;
+  margin-top: 0.5rem;
+  font-size: var(--small);
 }
 
 .more dd .points {
@@ -52,25 +47,28 @@
 
 .questions {
   display: grid;
-  gap: 2.25rem clamp(2.25rem, 6vw, 6.9rem);
+  gap: 2rem clamp(2rem, 4vw, 4rem);
   padding-block: var(--section);
 }
 
 .answers {
   display: grid;
-  gap: 2rem;
+}
+
+.answers > div {
+  padding-block: 1.35rem 1.45rem;
+  border-top: 1px solid var(--line);
 }
 
 .answers h3 {
   margin: 0;
-  font-size: clamp(1.4rem, 1.9vw, 1.85rem);
-  letter-spacing: -0.03em;
-  line-height: 1.15;
+  font-size: var(--sub);
+  line-height: 1.4;
 }
 
 .answers p {
-  max-width: 38em;
-  margin: 0.5rem 0 0;
+  max-width: 40em;
+  margin: 0.35rem 0 0;
   color: var(--soft);
 }
 
@@ -81,20 +79,16 @@
 }
 
 @media (min-width: 1000px) {
-  .intro {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 30em);
-    align-items: end;
-  }
-
-  .intro p {
-    padding-bottom: 0.9rem;
-  }
-
   .more dl {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
   .questions {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  }
+
+  .answers > div:first-child {
+    padding-top: 0.5rem;
+    border-top: 0;
   }
 }

@@ -39,7 +39,7 @@ export default async function ProjectsPage() {
     <>
       <main id="main">
         <div className={`wrap ${s.intro}`}>
-          <h1 className="display">Projects</h1>
+          <h1 className="title">Projects</h1>
           <p>
             Online stores, websites, learning platforms and software I have built. Each one lies on a cloth in the
             colours of its own design. Template builds are marked as demos.

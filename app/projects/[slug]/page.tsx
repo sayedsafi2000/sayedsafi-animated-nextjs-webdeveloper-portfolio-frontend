@@ -59,14 +59,17 @@ export default async function ProjectPage({ params }: Props) {
     <>
       <main id="main">
         <article>
-          <header className={s.top}>
-            <Cloth check={p.check} intro />
-            <div className={`wrap ${s.inner}`}>
-              <div className={s.card}>
+          <header className={`wrap ${s.top}`}>
+            <div className={s.words}>
+              <div>
                 <Link href="/projects" className="link tap">
                   All projects
                 </Link>
-                <h1 translate="no">{p.name}</h1>
+                <h1 className="title" translate="no">
+                  {p.name}
+                </h1>
+              </div>
+              <div>
                 <p className={s.what}>{what}</p>
                 {(p.link || p.github) && (
                   <p className={s.links}>
@@ -88,7 +91,12 @@ export default async function ProjectPage({ params }: Props) {
                   </p>
                 )}
               </div>
-              <Screens project={p} sizes="(min-width: 1000px) 58vw, 92vw" eager />
+            </div>
+            <div className={s.mat}>
+              <Cloth check={p.check} intro />
+              <div className={s.screens}>
+                <Screens project={p} sizes="(min-width: 1000px) 48rem, 80vw" eager />
+              </div>
             </div>
           </header>
 
@@ -141,15 +149,17 @@ export default async function ProjectPage({ params }: Props) {
           </div>
         </article>
 
-        <Link href={projectHref(next)} className={`wrap ${s.next}`} data-weave>
-          <Cloth check={next.check} />
+        <Link href={projectHref(next)} className={`wrap ${s.next}`}>
           <span className={s.nextWords}>
             Next project
             <b translate="no">{next.name}</b>
           </span>
-          <span className={s.nextShot} data-slide={12}>
-            <Shot picture={next.shot} alt="" fill sizes="(min-width: 760px) 54vw, 92vw" />
-          </span>
+          <div className={s.nextMat} data-weave>
+            <Cloth check={next.check} />
+            <div className={s.nextShot} data-slide={5}>
+              <Shot picture={next.shot} alt="" fill sizes="(min-width: 760px) 34rem, 76vw" />
+            </div>
+          </div>
         </Link>
 
         <div className={s.end}>

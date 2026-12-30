@@ -34,9 +34,10 @@ export default async function AboutPage() {
       <main id="main">
         <div className={`wrap ${s.top}`}>
           <div className={s.words}>
-            <h1 className="display">About me</h1>
+            <h1 className="title">About me</h1>
             <p className={s.lead}>
-              I’m {profile.fullName}, a full-stack web developer from {profile.city}, {profile.country}.
+              I’m {profile.fullName}, a <span className={s.whole}>full-stack</span> web developer from {profile.city},{' '}
+              {profile.country}.
             </p>
             <p>
               I work at Asad Snapper on Musafir Store, an <span className={s.whole}>e-commerce</span> platform, and I study
@@ -64,7 +65,7 @@ export default async function AboutPage() {
             <Shot
               picture={portrait}
               alt="Sayed Safi in a dark red kurta, sitting on a sofa in front of a peach curtain"
-              sizes="(min-width: 1000px) 42vw, 92vw"
+              sizes="(min-width: 1000px) 32rem, (min-width: 760px) 37vw, 88vw"
               eager
               priority="high"
             />
@@ -78,26 +79,26 @@ export default async function AboutPage() {
         <Rows />
         <Skills projects={projects} />
 
-        <section className={s.details} aria-labelledby="details-title">
-          <h2 id="details-title" className="wrap">
+        <section className={`wrap ${s.details}`} aria-labelledby="details-title">
+          <h2 id="details-title" className="heading">
             Details
           </h2>
           <dl>
-            <div className="wrap">
+            <div>
               <dt>Full name</dt>
               <dd>{profile.fullName}</dd>
             </div>
-            <div className="wrap">
+            <div>
               <dt>Address</dt>
               <dd>
                 {profile.address} {profile.postalCode}
               </dd>
             </div>
-            <div className="wrap">
+            <div>
               <dt>Languages</dt>
               <dd>{profile.languages.join(' and ')}</dd>
             </div>
-            <div className="wrap">
+            <div>
               <dt>Email</dt>
               <dd>
                 <a href={`mailto:${profile.email}`} className="link tap">
@@ -105,7 +106,7 @@ export default async function AboutPage() {
                 </a>
               </dd>
             </div>
-            <div className="wrap">
+            <div>
               <dt>Find me on</dt>
               <dd className={s.social}>
                 {profile.social.map((x) => (

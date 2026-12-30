@@ -8,7 +8,7 @@ import s from './About.module.css'
 export default function About() {
   return (
     <section className={`wrap ${s.about}`} id="about" aria-labelledby="about-title">
-      <div>
+      <div className={s.words}>
         <h2 id="about-title" className="heading">
           About me
         </h2>
@@ -34,7 +34,7 @@ export default function About() {
         <Shot
           picture={portrait}
           alt="Sayed Safi in a dark red kurta, sitting on a sofa in front of a peach curtain"
-          sizes="(min-width: 1000px) 38vw, 88vw"
+          sizes="(min-width: 1000px) 28rem, (min-width: 760px) 32vw, 88vw"
         />
       </div>
     </section>

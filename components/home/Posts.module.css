@@ -6,15 +6,15 @@
 .head {
   display: flex;
   flex-wrap: wrap;
-  align-items: end;
+  align-items: baseline;
   justify-content: space-between;
-  gap: 1rem 2rem;
+  gap: 0.25rem 2rem;
 }
 
 .list {
   display: grid;
-  gap: 2.5rem clamp(2rem, 4.4vw, 5rem);
-  margin: clamp(2rem, 3.9vw, 3.5rem) 0 0;
+  gap: 2.25rem clamp(2rem, 4.4vw, 4.5rem);
+  margin: clamp(1.75rem, 3vw, 2.75rem) 0 0;
   padding: 0;
   list-style: none;
 }
@@ -26,18 +26,17 @@
 
 .list h3 {
   margin: 0;
-  font-size: clamp(1.45rem, 1.95vw, 1.95rem);
-  letter-spacing: -0.03em;
-  line-height: 1.18;
+  font-size: var(--sub);
+  line-height: 1.4;
 }
 
 .list li:first-child h3 {
-  font-size: clamp(1.95rem, 3.3vw, 3.4rem);
-  line-height: 1.16;
+  font-size: var(--item);
+  letter-spacing: -0.018em;
 }
 
 .list h3[lang='bn'] {
-  line-height: 1.3;
+  line-height: 1.5;
 }
 
 .list a {
@@ -51,14 +50,14 @@
 
 .when {
   order: -1;
-  padding-bottom: 0.75rem;
-  font-size: 1.125rem;
+  padding-bottom: 0.6rem;
+  font-size: var(--small);
 }
 
 .list .excerpt {
   max-width: 34em;
-  margin-top: 1.1rem;
-  line-height: 1.6;
+  margin-top: 0.9rem;
+  line-height: 1.7;
 }
 
 @media (min-width: 1000px) {

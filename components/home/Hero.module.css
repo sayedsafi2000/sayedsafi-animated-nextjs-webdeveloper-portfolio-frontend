@@ -1,34 +1,12 @@
-/*
-  Words on white paper, Safi in front of the cloth of his own shirt. --u keeps
-  words and photo in proportion: one unit is one hundredth of the window, or
-  less when the window is low.
-*/
+/* Words on open paper, and beside them Safi in a frame of the cloth of his own shirt. */
 .hero {
   position: relative;
 }
 
 .stage {
-  --u: clamp(10.4px, min(1vw, calc((100svh - var(--header)) / 53.5)), 21px);
-  position: relative;
-  height: calc(53.5 * var(--u));
-  overflow: hidden;
-  overflow: clip;
-}
-
-.loom {
-  --row-height: 96px; /* half a check of the shirt */
-  position: absolute;
-  inset: 0 0 0 47.5%;
-  overflow: hidden;
-}
-
-.words {
-  position: absolute;
-  z-index: 3;
-  left: var(--side);
-  top: 50%;
-  width: calc(47.5% - var(--side) + 1.5 * var(--u));
-  transform: translateY(-52%);
+  display: grid;
+  align-items: center;
+  padding: 1rem var(--side) clamp(2.5rem, 5vw, 4rem);
 }
 
 .words h1,
@@ -36,48 +14,61 @@
   margin: 0;
 }
 
-.name,
-.name span,
-.role,
-.role span {
-  display: block;
+.words h1 {
+  line-height: 1.1;
 }
 
 .name {
-  margin-left: -0.05em;
-  font-size: calc(12 * var(--u));
-  letter-spacing: -0.06em;
-  line-height: 0.98;
+  display: block;
+  margin-left: -0.035em;
+  font-size: var(--name);
+  letter-spacing: -0.035em;
+  line-height: 1.04;
 }
 
 .role {
-  margin-top: 0.85em;
-  font-size: clamp(1.5rem, calc(2.35 * var(--u)), 2.9rem);
-  letter-spacing: -0.03em;
-  line-height: 1.12;
+  display: block;
+  margin-top: 1.1rem;
+  font-size: var(--sub);
+  letter-spacing: -0.01em;
+  line-height: 1.4;
 }
 
 .words .pitch {
-  max-width: 22em;
-  margin-top: 0.875rem;
+  max-width: 26em;
+  margin-top: 0.5rem;
   color: var(--soft);
-  font-size: clamp(1.1875rem, calc(1.6 * var(--u)), 1.95rem);
-  line-height: 1.42;
+  font-size: var(--sub);
+  line-height: 1.55;
 }
 
 .actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
-  margin-top: 2.1rem;
+  margin-top: 2.25rem;
 }
 
+.frame {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  overflow: clip;
+}
+
+.loom {
+  --row-height: 64px; /* half a check of the shirt */
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+/* A little wider than the frame, so that the frame cuts the photo and not the photo itself. */
 .person {
   position: absolute;
-  z-index: 2;
   bottom: 0;
-  left: 44%;
-  width: calc(52 * var(--u));
+  left: -2.5%;
+  width: 105%;
   pointer-events: none;
 }
 
@@ -85,7 +76,7 @@
   display: block;
   width: 100%;
   height: auto;
-  filter: drop-shadow(0 16px 30px rgb(21 32 63 / 0.28));
+  filter: drop-shadow(0 12px 28px rgb(21 32 63 / 0.2));
 }
 
 /*
@@ -99,7 +90,7 @@
 
 .band {
   --warp-size: calc(var(--row-height) * 2);
-  --shift: 1.5px; /* one thread: the new weft lies over three of four threads and keeps its colour */
+  --shift: 1px; /* one thread: the new weft lies over three of four threads and keeps its colour */
   position: absolute;
   left: 0;
   right: 0;
@@ -120,16 +111,16 @@
 
 .screen {
   position: absolute;
-  left: calc(100% + 5rem); /* far enough outside that not even its shadow shows */
-  top: max(1.25rem, calc((var(--row) + 0.5) * var(--row-height) - 11 * var(--u)));
-  width: calc(33 * var(--u));
+  left: calc(100% + 4rem); /* far enough outside that not even its shadow shows */
+  top: max(1.25rem, calc((var(--row) + 0.5) * var(--row-height) - 8vw));
+  width: 60%;
   background: var(--paper);
-  box-shadow: 0 1.5rem 3rem rgb(10 16 36 / 0.32);
+  box-shadow: 0 1rem 2.25rem rgb(10 16 36 / 0.2);
 }
 
 .screen:nth-child(even) {
   left: auto;
-  right: calc(100% + 5rem);
+  right: calc(100% + 4rem);
 }
 
 .screen img {
@@ -140,10 +131,10 @@
 
 .screen span {
   display: block;
-  padding: 0.5rem 0.9rem 0.6rem;
-  font-size: clamp(1rem, calc(1.35 * var(--u)), 1.5rem);
-  font-weight: 600;
-  line-height: 1.2;
+  padding: 0.4rem 0.75rem 0.5rem;
+  font-size: var(--small);
+  font-weight: 500;
+  line-height: 1.3;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -152,66 +143,24 @@
   }
 
   .person {
-    animation: rise 700ms 200ms var(--ease-out) backwards;
+    animation: rise 800ms 200ms var(--ease-out) backwards;
   }
 }
 
 @keyframes rise {
   from {
-    transform: translateY(26%);
+    transform: translateY(18%);
   }
 }
 
-@media (min-width: 760px) and (max-width: 999.98px) {
-  .actions {
-    gap: 0.5rem;
-  }
-
-  .actions :global(.btn) {
-    padding-inline: 1.15rem;
-    font-size: 1.0625rem;
-  }
-}
-
-/* Phones: the words first, then the cloth with Safi. */
+/* Phones: the words first, then the photo. */
 @media (max-width: 759.98px) {
   .stage {
-    height: auto;
-    padding: 0.75rem var(--gut) calc(86vw + 1.75rem);
-  }
-
-  .loom {
-    --row-height: 64px;
-    inset: auto 0 0;
-    height: 86vw;
-  }
-
-  .loom [data-cloth] {
-    --tile: 128px;
-  }
-
-  .words {
-    position: static;
-    width: auto;
-    transform: none;
-  }
-
-  .name {
-    font-size: 25.5vw;
-  }
-
-  .role {
-    margin-top: 1.25rem;
-    font-size: clamp(1.5rem, 6.9vw, 2.6rem);
-  }
-
-  .words .pitch {
-    margin-top: 0.5rem;
-    font-size: clamp(1.125rem, 5.2vw, 1.7rem);
+    gap: 2rem;
   }
 
   .actions {
-    margin-top: 1.4rem;
+    margin-top: 1.6rem;
   }
 
   .actions :global(.btn) {
@@ -219,21 +168,35 @@
     padding-inline: 0.9rem;
   }
 
-  .person {
-    left: -4vw;
-    width: 101vw;
+  .frame {
+    aspect-ratio: 1 / 1.02;
+  }
+
+  .loom {
+    --row-height: 44px;
+  }
+
+  .loom [data-cloth] {
+    --tile: 88px;
   }
 
   .screen {
-    top: max(0.75rem, calc((var(--row) + 0.5) * var(--row-height) - 20vw));
-    width: 60vw;
+    top: max(0.75rem, calc((var(--row) + 0.5) * var(--row-height) - 18vw));
+  }
+}
+
+@media (min-width: 760px) {
+  .stage {
+    grid-template-columns: minmax(0, 1fr) min(48%, calc((100svh - var(--header) - 4rem) * 0.8), 40rem);
+    gap: clamp(2rem, 5vw, 5rem);
   }
 }
 
 /* Computers: the stage fills the window and holds still while the cloth is woven. */
 @media (min-width: 1024px) and (min-aspect-ratio: 5 / 4) {
   .stage {
-    height: max(calc(100svh - var(--header)), calc(53.5 * var(--u)));
+    min-height: calc(100svh - var(--header));
+    padding-block: 0 2rem;
   }
 }
 
@@ -242,7 +205,7 @@
   :global(.js:not(.still)) .hero::after {
     content: '';
     display: block;
-    height: 135svh;
+    height: 120svh;
   }
 
   :global(.js:not(.still)) .stage {

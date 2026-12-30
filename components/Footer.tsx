@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { mainServices, profile, whatsappLink } from '@/lib/profile'
+import Cloth from './Cloth'
 import s from './site/Footer.module.css'
 
 const pages = [
@@ -14,6 +15,9 @@ const pages = [
 export default function Footer() {
   return (
     <footer className={`wrap ${s.footer}`}>
+      <div className={s.hem}>
+        <Cloth check="shirt" />
+      </div>
       <div className={s.who}>
         <p className={s.name} translate="no">
           {profile.name}

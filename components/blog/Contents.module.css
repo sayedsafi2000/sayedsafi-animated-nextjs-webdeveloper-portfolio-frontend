@@ -3,7 +3,7 @@
   align-items: center;
   gap: 0.65em;
   min-height: 44px;
-  font-weight: 600;
+  font-weight: 500;
   list-style: none;
   cursor: pointer;
 }
@@ -17,7 +17,7 @@
   width: 0.5em;
   height: 0.5em;
   border: solid currentColor;
-  border-width: 0 2px 2px 0;
+  border-width: 0 1.5px 1.5px 0;
   transform: translateY(-0.12em) rotate(45deg);
 }
 
@@ -43,7 +43,7 @@
 
 .contents li a[aria-current] {
   color: var(--ink);
-  font-weight: 600;
+  font-weight: 500;
 }
 
 @media (min-width: 1000px) {
@@ -57,7 +57,8 @@
   }
 
   .contents li a {
-    font-size: 1.0625rem;
+    font-size: var(--small);
+    line-height: 1.45;
   }
 }
 
@@ -65,5 +66,13 @@
   .contents li a:hover {
     color: var(--ink);
     text-decoration: underline;
+  }
+}
+
+/* with a mouse the lines may stand closer; fingers keep their 44 pixels */
+@media (min-width: 1000px) and (hover: hover) and (pointer: fine) {
+  .contents li a {
+    min-height: 0;
+    padding: 0.45rem 0;
   }
 }

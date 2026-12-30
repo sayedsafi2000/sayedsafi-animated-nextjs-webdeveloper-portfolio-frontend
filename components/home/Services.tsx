@@ -5,7 +5,7 @@ import { mainServices, smallServices } from '@/lib/profile'
 import type { ApiService } from '@/lib/types'
 import s from './Services.module.css'
 
-/** Three large services, each beside the cloth of its first example. The four small ones stand on a sheet next to them. */
+/** Three main services, each beside a piece of the cloth of its first example, and the four smaller ones next to them. */
 export default function Services({ projects, services }: { projects: Project[]; services: ApiService[] }) {
   const small = smallServices.flatMap((title) => services.find((x) => x.title === title) ?? [])
 

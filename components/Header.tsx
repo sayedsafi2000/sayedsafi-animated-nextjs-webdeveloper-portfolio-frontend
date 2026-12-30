@@ -44,7 +44,7 @@ export default function Header() {
 
   const brand = (
     <Link href="/" className={s.brand} translate="no">
-      <Image src="/logo-mark-96.webp" alt="" width={44} height={44} className={s.mark} unoptimized />
+      <Image src="/logo-mark-96.webp" alt="" width={36} height={36} className={s.mark} unoptimized />
       <span>{profile.name}</span>
     </Link>
   )

@@ -8,16 +8,17 @@ import type { CSSProperties } from 'react'
 export type Threads = readonly (readonly [colour: string, count: number])[]
 export type Check = { threads: Threads; plain?: true }
 
-/** Width of one thread in CSS pixels. */
-export const THREAD = 1.5
+/** Width of one thread in CSS pixels, and in pixels of the drawn cloth, so that it stays sharp on dense screens. */
+export const THREAD = 1
+export const THREAD_PIXELS = 2
 
 const width = (check: Check) => check.threads.reduce((sum, [, count]) => sum + count, 0)
 
-const rgb = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16))
+export const rgb = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16))
 
-/** A short name for a check. It changes with the colours, so browsers may keep the drawn cloth forever. */
+/** A short name for a check. It changes with everything that is drawn, so browsers may keep the cloth forever. */
 export function nameOf(check: Check) {
-  const text = JSON.stringify([check.threads, Boolean(check.plain)])
+  const text = JSON.stringify([check.threads, Boolean(check.plain), THREAD_PIXELS])
   let h = 2166136261
   for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 16777619)
   return (h >>> 0).toString(36)

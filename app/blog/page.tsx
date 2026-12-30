@@ -33,7 +33,7 @@ export default async function BlogPage() {
     <>
       <main id="main">
         <div className={`wrap ${s.intro}`}>
-          <h1 className="display">Blog</h1>
+          <h1 className="title">Blog</h1>
           <p>I write about software, artificial intelligence and online security, in English and Bangla.</p>
         </div>
         <PostList posts={posts.map(listed)}>{newest && <Lead post={listed(newest)} picture={picture} check={project?.check} />}</PostList>

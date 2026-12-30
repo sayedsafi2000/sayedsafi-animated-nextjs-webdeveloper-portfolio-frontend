@@ -4,7 +4,7 @@ import { formatDate, isBangla, shown, whole } from '@/lib/text'
 import type { ApiPost } from '@/lib/types'
 import s from './Posts.module.css'
 
-/** The newest post speaks loudest, the two before it stand next to it. */
+/** The newest post with its first lines, and the two before it. */
 export default function Posts({ posts }: { posts: ApiPost[] }) {
   if (!posts.length) return null
   return (

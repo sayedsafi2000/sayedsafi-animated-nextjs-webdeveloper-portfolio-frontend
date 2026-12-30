@@ -1,44 +1,41 @@
 .closing {
-  position: relative;
-  padding: 0 var(--gut) calc(86vw + 1.75rem);
-  overflow: hidden;
-  overflow: clip;
+  display: grid;
+  gap: 2.25rem;
+  align-items: center;
+  padding: clamp(3.5rem, 6vw, 5.5rem) var(--side);
+  background: var(--pale);
 }
 
 .words p {
-  margin: 0;
-}
-
-.words p {
-  max-width: 24em;
-  margin-top: 1.1rem;
+  max-width: 26em;
+  margin: 0.9rem 0 0;
   color: var(--soft);
-  font-size: clamp(1.1875rem, 1.6vw, 1.55rem);
-  line-height: 1.42;
+  font-size: var(--sub);
 }
 
 .words .actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.6rem 1.5rem;
+  gap: 0.5rem 1.5rem;
   max-width: none;
-  margin-top: 1.6rem;
+  margin-top: 1.75rem;
   color: var(--ink);
-  font-size: 1.1875rem;
+  font-size: 1rem;
 }
 
-.cloth {
-  position: absolute;
-  inset: auto 0 0;
-  height: 78vw;
+.frame {
+  position: relative;
+  aspect-ratio: 1 / 1.02;
+  overflow: hidden;
+  overflow: clip;
 }
 
 .person {
   position: absolute;
   bottom: 0;
-  left: 0;
-  width: 98vw;
+  left: -2.5%;
+  width: 105%;
   pointer-events: none;
 }
 
@@ -46,31 +43,18 @@
   display: block;
   width: 100%;
   height: auto;
-  filter: drop-shadow(0 16px 30px rgb(21 32 63 / 0.28));
+  filter: drop-shadow(0 12px 28px rgb(21 32 63 / 0.2));
 }
 
 @media (max-width: 759.98px) {
-  .cloth [data-cloth] {
-    --tile: 128px;
+  .frame [data-cloth] {
+    --tile: 88px;
   }
 }
 
 @media (min-width: 760px) {
   .closing {
-    display: flex;
-    align-items: center;
-    min-height: 38vw;
-    padding: 2.5rem 50% 2.5rem var(--side);
-  }
-
-  .cloth {
-    inset: 0 0 0 55%;
-    height: auto;
-  }
-
-  .person {
-    left: auto;
-    right: 3vw;
-    width: 38vw;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 27rem);
+    gap: clamp(2rem, 7vw, 6.5rem);
   }
 }

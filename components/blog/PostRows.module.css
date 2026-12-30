@@ -1,18 +1,20 @@
 .rows {
   margin: 0;
-  padding: 0;
   list-style: none;
 }
 
 .rows li {
   position: relative;
   display: grid;
-  gap: 0.9rem clamp(2rem, 6vw, 6.9rem);
-  padding-block: clamp(1.9rem, 3.2vw, 3rem) clamp(2rem, 3.4vw, 3.2rem);
+  gap: 0.6rem clamp(2rem, 6vw, 6rem);
+  padding-block: clamp(1.6rem, 2.6vw, 2.25rem) clamp(1.7rem, 2.8vw, 2.4rem);
 }
 
-.rows li:nth-child(odd) {
-  background: var(--pale);
+.rows i {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: var(--thread);
 }
 
 .rows h2,
@@ -23,13 +25,13 @@
 
 .rows h2,
 .rows h3 {
-  font-size: clamp(1.7rem, 2.7vw, 2.75rem);
-  letter-spacing: -0.04em;
-  line-height: 1.1;
+  max-width: 26em;
+  font-size: var(--sub);
+  line-height: 1.4;
 }
 
 .rows [lang='bn'] {
-  line-height: 1.34;
+  line-height: 1.55;
 }
 
 .rows a {
@@ -48,27 +50,26 @@
 }
 
 .rows a:focus-visible::after {
-  outline: 4px solid var(--blue);
-  outline-offset: -6px;
+  outline: 3px solid var(--blue);
+  outline-offset: -4px;
 }
 
 .rows p {
-  max-width: 38em;
+  max-width: 40em;
   color: var(--soft);
 }
 
 .rows .meta {
-  font-size: 1.0625rem;
+  font-size: var(--small);
 }
 
 .rows p + .meta {
-  margin-top: 0.7rem;
+  margin-top: 0.5rem;
 }
 
 @media (min-width: 1000px) {
   .rows li {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    align-items: center;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
 }
 

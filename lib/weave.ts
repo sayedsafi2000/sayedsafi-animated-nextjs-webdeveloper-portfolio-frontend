@@ -1,8 +1,5 @@
 import { deflateSync } from 'node:zlib'
-import type { Check } from '@/lib/cloth'
-
-/** Pixels per thread. Cloth is shown at half this size, so it stays sharp on dense screens. */
-const T = 3
+import { rgb, THREAD_PIXELS as T, type Check } from '@/lib/cloth'
 
 const crcTable = Array.from({ length: 256 }, (_, n) => {
   let c = n
@@ -23,9 +20,11 @@ function chunk(type: string, data: Buffer) {
 
 /** One repeat of a check as a PNG with only the warp or only the weft. Laid on each other they are the whole cloth. */
 export function weave(check: Check, part: 'warp' | 'weft'): Buffer {
-  // Every colour twice: the middle of a thread catches the light, its edges are darker. Entry 0 is "no thread here".
-  const colours = check.threads.map(([hex]) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)))
-  const palette = [[0, 0, 0], ...colours, ...colours.map((c) => c.map((v) => Math.round(v * 0.9)))]
+  // Every colour twice: one side of a thread catches the light, the other is darker. Entry 0 is "no thread here".
+  const colours = check.threads.map(([hex]) => rgb(hex))
+  // White gets a cool shadow, otherwise it looks grey and unwashed.
+  const shade = (c: number[]) => (Math.min(...c) > 240 ? [239, 243, 252] : c.map((v) => Math.round(v * 0.92)))
+  const palette = [[0, 0, 0], ...colours, ...colours.map(shade)]
   const thread = check.threads.flatMap(([, count], i) => Array<number>(count).fill(i + 1))
   const size = thread.length * T
   const warpOnTop = check.plain
@@ -39,7 +38,7 @@ export function weave(check: Check, part: 'warp' | 'weft'): Buffer {
       const j = Math.floor(y / T)
       if (warpOnTop(i, j) !== (part === 'warp')) continue
       const [own, across] = part === 'warp' ? [thread[i], x % T] : [thread[j], y % T]
-      rows[y * (size + 1) + 1 + x] = across === 1 ? own : own + colours.length
+      rows[y * (size + 1) + 1 + x] = across === 0 ? own : own + colours.length
     }
   }
 

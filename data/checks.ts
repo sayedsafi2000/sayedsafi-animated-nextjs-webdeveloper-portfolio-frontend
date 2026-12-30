@@ -1,4 +1,4 @@
-import type { Check, Threads } from '@/lib/cloth'
+import { rgb, type Check, type Threads } from '@/lib/cloth'
 
 /**
  * Every cloth on the site: colours, and for how many threads each of them runs
@@ -7,10 +7,20 @@ import type { Check, Threads } from '@/lib/cloth'
 const twill = (...threads: Threads): Check => ({ threads })
 const plain = (...threads: Threads): Check => ({ threads, plain: true })
 
+/** The colours below are those of the project's own design. Its cloth is a little lighter, like washed cotton. */
+const WASH = 0.14
+const washed = ({ threads, plain }: Check): Check => ({
+  plain,
+  threads: threads.map(([colour, count]) => {
+    const light = rgb(colour).map((v) => Math.round(v + (255 - v) * WASH))
+    return [`#${light.map((v) => v.toString(16).padStart(2, '0')).join('')}`, count] as const
+  }),
+})
+
 /** The shirt in the photo with the laptop. `night` is the same cloth in the dark theme. */
 export const shirt = {
-  day: plain(['#7ea2ea', 64], ['#ffffff', 64]),
-  night: plain(['#3f66c8', 64], ['#1c2850', 64]),
+  day: plain(['#9db8f2', 64], ['#ffffff', 64]),
+  night: plain(['#3a5cb0', 64], ['#1b2750', 64]),
 }
 
 /** The dark red kurta in the photo on the sofa. */
@@ -20,7 +30,7 @@ export const kurta = {
 }
 
 /** A project lies on a check in the colours of its own design. The key is the page address in data/projects.ts. */
-export const projectChecks: Record<string, Check> = {
+const checks: Record<string, Check> = {
   'musafir-store': twill(
     ['#f47a2c', 44], ['#ffffff', 10], ['#f47a2c', 6], ['#ffffff', 10],
     ['#f47a2c', 44], ['#ffffff', 20], ['#16213f', 6], ['#ffffff', 20],
@@ -92,6 +102,8 @@ export const projectChecks: Record<string, Check> = {
     ['#1f3448', 20], ['#0e1828', 40], ['#dd8d33', 10],
   ),
 }
+
+export const projectChecks = Object.fromEntries(Object.entries(checks).map(([slug, check]) => [slug, washed(check)]))
 
 /** For a project that has no check of its own yet. */
 export const spare = twill(['#c9d8f7', 72], ['#ffffff', 36], ['#2752c4', 6], ['#ffffff', 46])

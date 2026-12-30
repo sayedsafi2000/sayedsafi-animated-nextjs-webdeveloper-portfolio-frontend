@@ -1,36 +1,22 @@
 .area {
-  position: relative;
   display: grid;
-  gap: 2.25rem;
-  overflow: hidden;
-  overflow: clip;
+  gap: 2rem;
 }
 
-.cloth {
-  position: absolute;
-  inset: 0;
-}
-
-.words,
-.board,
-.examples {
-  position: relative;
-}
-
-.words h2 {
-  letter-spacing: -0.05em;
+.area + .area {
+  margin-top: var(--section);
 }
 
 .words p {
+  max-width: 34em;
   margin: 0;
-  font-size: clamp(1.25rem, 1.5vw, 1.45rem);
-  font-weight: 500;
-  line-height: 1.4;
+  font-size: var(--sub);
+  line-height: 1.5;
 }
 
 .points {
   display: grid;
-  gap: 0.6rem;
+  gap: 0.55rem;
   margin: 1.4rem 0 0;
   padding: 0;
   list-style: none;
@@ -38,41 +24,63 @@
 
 .points li {
   position: relative;
-  padding-left: 2.35rem;
+  padding-left: 1.9rem;
   color: var(--soft);
 }
 
 .points li::before {
   content: '';
   position: absolute;
-  top: 0.24em;
+  top: 0.36em;
   left: 0;
-  width: 1.25rem;
-  height: 1.25rem;
+  width: 0.9375rem;
+  height: 0.9375rem;
   background: var(--patch);
-  filter: var(--dim);
+  opacity: 0.85;
+}
+
+/* The mat ends above the names, which stand on paper below it. */
+.board {
+  --names: 3.25rem;
+  --below: clamp(1.75rem, 4vw, 3.5rem); /* cloth below the screens */
+  position: relative;
+  overflow: hidden;
+  overflow: clip;
+}
+
+.cloth {
+  position: absolute;
+  inset: 0 0 var(--names);
 }
 
 .examples {
+  position: relative;
   display: grid;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+.examples li {
+  display: grid;
+}
+
+/* screens can differ in height; the names always stand at the same one */
 .examples a {
   display: grid;
-  justify-items: start;
+  grid-template-rows: 1fr auto;
   text-decoration: none;
 }
 
 .screen {
   position: relative;
   display: block;
+  align-self: start;
   width: 100%;
+  margin-bottom: var(--below);
   overflow: hidden;
   background: var(--pale);
-  box-shadow: 0 1.5rem 3.25rem rgb(10 16 36 / 0.36);
+  box-shadow: 0 1rem 2.5rem rgb(10 16 36 / 0.26);
 }
 
 .screen img {
@@ -81,125 +89,103 @@
 }
 
 .name {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  position: relative;
-  min-height: 44px;
-  padding: 0.35rem 1rem 0.45rem;
-  background: var(--paper);
-  font-size: 1.125rem;
-  font-weight: 600;
-  line-height: 1.15;
+  min-height: var(--names);
+  font-size: var(--small);
+  font-weight: 500;
+  line-height: 1.3;
 }
 
-/* Online stores: the cloth fills the window, the words stand on a sheet, three phones beside it. */
-.phones {
-  padding-block: clamp(2.5rem, 6vw, 5.5rem);
-}
-
-.phones .words {
+/* Online stores: three phones beside the words. */
+.phones .words,
+.tall .words {
   display: grid;
-  gap: 1.25rem;
-  padding: clamp(1.6rem, 3vw, 3rem);
-  background: var(--paper);
+  align-content: center;
+  gap: 1rem;
 }
 
 .phones .examples {
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(0.6rem, 2.2vw, 2.25rem);
+  gap: clamp(0.75rem, 2.6vw, 2.25rem);
+  padding: clamp(1.5rem, 3.6vw, 3.25rem) clamp(1rem, 3.6vw, 3.25rem) 0;
 }
 
 .phones .screen {
-  border: 4px solid #0c1226;
-  border-radius: 15px;
+  border: 3px solid #0c1226;
+  border-radius: 12px;
   background: #0c1226;
 }
 
-.phones .name {
-  margin-top: 0.75rem;
-}
-
-/* The cloth under the screens runs to the edges of the window. */
-.wide .board,
-.tall .board {
-  margin-inline: calc(var(--side) * -1);
-  padding-inline: var(--side);
-}
-
-/* Business websites: words on paper, and the screens hang over the upper edge of the cloth. */
+/* Business websites: the words above, three wide screens below them. */
 .wide {
-  padding-top: var(--section);
-}
-
-.wide .board {
-  padding-bottom: clamp(2.5rem, 5vw, 4.5rem);
+  gap: clamp(2rem, 3.4vw, 3rem);
 }
 
 .wide .words {
   display: grid;
-  gap: 1.5rem clamp(2.25rem, 6vw, 6.9rem);
-}
-
-.wide .cloth {
-  top: 3.5rem;
+  gap: 1rem clamp(2rem, 6vw, 6rem);
 }
 
 .wide .examples {
-  gap: 2rem clamp(1.25rem, 2.6vw, 2.75rem);
+  gap: 0;
+  padding: clamp(1.75rem, 4.4vw, 4rem) clamp(1.25rem, 4vw, 3.5rem) 0;
 }
 
-/* Custom software: one tall dashboard on cloth, the words on the other side. */
-.tall .words {
-  display: grid;
-  gap: 1.25rem;
-  padding-top: var(--section);
-}
-
+/* Custom software: one tall dashboard, the words on the other side. */
 .tall .examples {
   justify-items: center;
-  padding-block: 2.5rem;
+  padding: clamp(1.75rem, 3.6vw, 3.25rem) 1.5rem 0;
 }
 
 .tall .examples li {
-  width: min(100%, 422px);
+  width: min(100%, 20rem);
 }
 
 @media (max-width: 759.98px) {
-  .phones {
-    padding-inline: 0.9rem;
+  /* three screens below each other, each with its name on the mat's own sheet of paper */
+  .wide .examples {
+    gap: 1.5rem;
+    padding-bottom: 1.75rem;
   }
 
-  .phones .name {
-    justify-self: stretch;
-    padding: 0.35rem 0.5rem 0.45rem;
-    font-size: 1rem;
+  .wide .cloth {
+    inset: 0;
+  }
+
+  .wide .examples a {
+    box-shadow: 0 0.75rem 2rem rgb(10 16 36 / 0.2);
+  }
+
+  .wide .screen {
+    margin: 0;
+    box-shadow: none;
+  }
+
+  .wide .name {
+    min-height: 44px;
+    padding-inline: 0.9rem;
+    background: var(--paper);
   }
 
   .tall .screen {
-    max-height: 30rem;
+    max-height: 26rem;
   }
 }
 
 @media (min-width: 760px) {
   .phones .screen {
-    border-width: 7px;
-    border-radius: 28px;
+    border-width: 4px;
+    border-radius: 18px;
   }
 
   .wide .words {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
 
-  .wide .board {
-    margin-top: clamp(1rem, 3vw, 2.5rem);
-  }
-
-  .wide .cloth {
-    top: 24%;
-  }
-
   .wide .examples {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.25rem, 2.6vw, 2.25rem);
   }
 }
 
@@ -209,34 +195,23 @@
     column-gap: 1.75rem;
   }
 
-  .phones {
+  .phones,
+  .tall {
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    gap: clamp(1.75rem, 4.4vw, 4.75rem);
-    align-items: center;
+    gap: clamp(2.5rem, 6vw, 5.5rem);
   }
 
   .tall {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: clamp(2.25rem, 6vw, 6.9rem);
-    align-items: center;
-    margin-top: var(--section);
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
   }
 
   .tall .words {
     order: 2;
-    padding-block: 3rem;
   }
 
-  .tall .board {
-    display: grid;
-    align-self: stretch;
-    align-items: center;
-    margin-right: 0;
-    padding-right: 0;
-  }
-
-  .tall .examples {
-    padding-block: clamp(3rem, 5vw, 4.5rem);
+  .phones .words,
+  .tall .words {
+    padding-bottom: 3.25rem;
   }
 }
 

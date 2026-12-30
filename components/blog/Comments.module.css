@@ -1,8 +1,8 @@
 .comments {
   display: grid;
-  gap: 3.5rem;
+  gap: 3rem;
   margin-top: var(--section);
-  padding-block: clamp(3.5rem, 7vw, 6.5rem);
+  padding-block: clamp(3.5rem, 6.5vw, 6rem);
   background: var(--pale);
 }
 
@@ -33,11 +33,12 @@
 }
 
 .who b {
-  font-size: 1.25rem;
+  font-weight: 500;
 }
 
 .who time {
   color: var(--soft);
+  font-size: var(--small);
 }
 
 .said {
@@ -49,7 +50,7 @@
 
 .problem {
   color: var(--bad);
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .form {
@@ -57,7 +58,7 @@
 }
 
 .form h3 {
-  font-size: 1.75rem;
+  font-size: var(--sub);
 }
 
 .form :global(.btn) {

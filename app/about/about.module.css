@@ -1,34 +1,25 @@
-/* Words on paper; the portrait half on paper and half on the cloth of the kurta. */
 .top {
-  position: relative;
   display: grid;
   gap: 2.5rem;
-  padding-block: clamp(1.75rem, 4.4vw, 4rem) var(--section);
-  overflow: hidden;
-  overflow: clip;
+  padding-block: clamp(1.5rem, 4vw, 3.5rem) clamp(3rem, 6vw, 5rem);
 }
 
 .top p {
   margin: 0;
 }
 
-.words h1 {
-  margin-left: -0.05em;
-  font-size: clamp(4.2rem, 9.8vw, 9.6rem);
-}
-
 .words .lead {
-  margin-block: 1.75rem 1.4rem;
-  font-size: clamp(1.5rem, 2.35vw, 2.3rem);
-  font-weight: 500;
-  letter-spacing: -0.025em;
-  line-height: 1.28;
+  margin-block: 1.4rem 1.25rem;
+  font-size: var(--item);
+  letter-spacing: -0.015em;
+  line-height: 1.42;
 }
 
 .words p + p {
-  max-width: 36em;
+  max-width: 38em;
   margin-top: 1rem;
   color: var(--soft);
+  line-height: 1.7;
 }
 
 .whole {
@@ -39,17 +30,21 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
-  padding-top: 1rem;
+  padding-top: 2rem;
 }
 
+/* The portrait lies on the cloth of the kurta he wears in it. */
 .photo {
   position: relative;
-  padding: 2.25rem 0;
+  padding: clamp(1.25rem, 2.6vw, 2.5rem) clamp(1.25rem, 2.6vw, 2.5rem) 0 0;
 }
 
 .kurta {
   position: absolute;
-  inset: 0 calc(var(--side) * -1) 0 38%;
+  top: 0;
+  right: 0;
+  width: 58%;
+  height: 58%;
 }
 
 .photo img {
@@ -61,33 +56,20 @@
 }
 
 .numbers {
-  padding-block: 0 var(--section);
+  container-type: inline-size;
+  margin-bottom: var(--section);
 }
 
 @media (min-width: 1000px) {
-  .numbers dl {
-    grid-template-columns: repeat(5, auto);
-    justify-content: space-between;
-  }
-
   .numbers dd {
-    font-size: clamp(4.5rem, 7vw, 7.25rem);
+    font-size: var(--heading);
   }
 }
 
 .details {
-  overflow: hidden;
-  overflow: clip;
-}
-
-.details > h2 {
-  position: relative;
-  margin: 0;
-  padding-block: 1.3rem 1.45rem;
-  background: var(--mid);
-  font-size: clamp(2rem, 3vw, 2.9rem);
-  letter-spacing: -0.04em;
-  line-height: 1.05;
+  display: grid;
+  gap: 1rem;
+  padding-top: var(--section);
 }
 
 .details dl,
@@ -97,17 +79,13 @@
 
 .details dl > div {
   display: grid;
-  gap: 0.2rem clamp(1.5rem, 4vw, 4.5rem);
-  padding-block: 1.05rem 1.15rem;
-}
-
-.details dl > div:nth-child(odd) {
-  background: var(--pale);
+  gap: 0.1rem 2rem;
+  padding-block: 0.9rem 1rem;
+  border-top: 1px solid var(--line);
 }
 
 .details dt {
-  font-size: 1.25rem;
-  font-weight: 600;
+  color: var(--soft);
 }
 
 .details dd {
@@ -117,38 +95,43 @@
 .social {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 1.6rem;
+  gap: 0 1.5rem;
 }
 
 .end {
   padding-top: var(--section);
 }
 
-@media (min-width: 760px) {
+@media (min-width: 640px) {
   .details dl > div {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
+    grid-template-columns: minmax(0, 3fr) minmax(0, 8fr);
+    align-items: center;
+    min-height: 4rem;
+    padding-block: 0.5rem;
+  }
+}
+
+@media (min-width: 760px) {
+  .top {
+    grid-template-columns: minmax(0, 6.6fr) minmax(0, 5fr);
+    gap: clamp(2.5rem, 7.5vw, 7rem);
     align-items: center;
   }
 }
 
 @media (min-width: 1000px) {
-  .top {
-    grid-template-columns: minmax(0, 6.6fr) minmax(0, 5.4fr);
-    gap: clamp(2.25rem, 5.4vw, 6rem);
-    align-items: center;
-    padding-block: 0;
-    margin-bottom: var(--section);
-  }
-
-  .words {
-    padding-block: 3rem;
-  }
-
-  .photo {
-    padding-block: clamp(2.5rem, 4.4vw, 4.5rem);
+  .details {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+    gap: clamp(2rem, 4vw, 4rem);
   }
 
   .details dl > div {
-    grid-template-columns: minmax(0, 2.6fr) minmax(0, 10fr);
+    grid-template-columns: minmax(0, 2.4fr) minmax(0, 8.6fr);
+  }
+
+  .details dl > div:first-child {
+    border-top: 0;
+    min-height: 0;
+    padding-block: 0.5rem 1rem;
   }
 }

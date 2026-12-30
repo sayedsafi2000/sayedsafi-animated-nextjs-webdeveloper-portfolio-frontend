@@ -32,6 +32,15 @@ The public content loads without any settings. Visitor tracking needs one, descr
 
 Changes made in the admin show up on the site within about an hour.
 
+### The look
+
+Four rules keep the pages calm. Keep them when you add something.
+
+- Words stand on plain paper. Cloth lies only behind a picture, like a mat in a frame.
+- There are six sizes besides the text itself, `--name` to `--small` in `app/globals.css`, and two weights: 400 for text, 500 for headings, buttons and links.
+- A line between two things is one pixel wide, like a thread.
+- The cloth of a project is a little lighter than the colours written down for it. `WASH` in `data/checks.ts` says how much.
+
 ### A new project
 
 A project that is added in the admin gets its page on its own, with the text and the picture from the admin. To give it the full treatment:
